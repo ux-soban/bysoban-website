@@ -20,7 +20,7 @@ export function ServicesPage() {
 
       <Container className="pb-12">
         {services.map((s) => {
-          const sample = getProject(s.projects[0])!;
+          const sample = getProject(s.projects[0]);
           return (
             <Link key={s.slug} to={`/services/${s.slug}`} className="group grid items-center gap-8 border-t border-line py-12 md:grid-cols-[1.25fr_1fr] md:gap-16">
               <div>

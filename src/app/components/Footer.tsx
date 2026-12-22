@@ -1,14 +1,13 @@
 import { Link } from "react-router";
 import logoImg from "../../mylogo.png";
-import { projects } from "../../content/projects";
 import { services } from "../../content/services";
 
 const columns = [
   { title: "Services", links: services.map((s) => ({ name: s.name, to: `/services/${s.slug}` })) },
-  { title: "Work", links: projects.map((p) => ({ name: p.name, to: `/work/${p.slug}` })) },
   {
     title: "BySoban",
     links: [
+      { name: "Work", to: "/work" },
       { name: "About", to: "/about" },
       { name: "Pricing", to: "/#pricing" },
       { name: "FAQ", to: "/#faq" },
@@ -77,7 +76,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-ink">
-      <div className="mx-auto grid w-[min(72rem,calc(100%-3rem))] gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid w-[min(72rem,calc(100%-3rem))] gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
         <div>
           <Link to="/" aria-label="BySoban home" className="inline-block">
             <img src={logoImg} alt="BySoban" width={97} height={32} className="block h-8 w-auto" />

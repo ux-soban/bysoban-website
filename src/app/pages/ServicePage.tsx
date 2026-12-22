@@ -8,7 +8,7 @@ import { NotFoundPage } from "./NotFoundPage";
 export function ServicePage() {
   const service = getService(useParams().slug);
   if (!service) return <NotFoundPage />;
-  const work = service.projects.map((slug) => getProject(slug)!);
+  const work = service.projects.map((slug) => getProject(slug));
   const contact = `/contact?type=${encodeURIComponent(service.projectType)}`;
 
   return (
@@ -27,7 +27,7 @@ export function ServicePage() {
             </div>
           </div>
           <div className="mx-auto w-full max-w-[440px] lg:max-w-none">
-            <SlashArt id={service.slug} images={[work[0].details[0].image, work[1].details[0].image]} />
+            <SlashArt id={service.slug} images={[work[0].crop!, work[1].crop!]} />
           </div>
         </Container>
       </header>

@@ -1,4 +1,4 @@
-import { getProject, projects } from "./projects";
+import { projects } from "./projects";
 import { services } from "./services";
 
 export const SITE = "https://www.bysoban.com";
@@ -23,9 +23,9 @@ const crumbs = (items: Crumb[]) => ({
   })),
 });
 
-const page = (path: string, title: string, description: string, trail: Crumb[], extra: object[] = [], image = "/og-image.jpg"): [string, Meta] => [
+const page = (path: string, title: string, description: string, trail: Crumb[], extra: object[] = []): [string, Meta] => [
   path,
-  { title, description, image, jsonLd: [crumbs(trail), ...extra] },
+  { title, description, image: "/og-image.jpg", jsonLd: [crumbs(trail), ...extra] },
 ];
 
 const person = {
@@ -77,14 +77,9 @@ export const pages: Record<string, Meta> = Object.fromEntries([
     page(`/services/${s.slug}`, s.metaTitle, s.metaDescription,
       [{ name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }],
       [{ "@type": "Service", name: s.name, serviceType: s.name, description: s.metaDescription, url: `${SITE}/services/${s.slug}`, areaServed: "Worldwide", provider: { ...person } }])),
-  page("/work", "UI/UX Design Portfolio & Case Studies | BySoban",
-    "UI/UX case studies by Soban Saeed: a chiropractic website, crypto and stock trading apps, a jewelry store, a real estate site and a shopping app.",
+  page("/work", "UI/UX Design Portfolio: Websites & Mobile Apps | BySoban",
+    "UI/UX projects by Soban Saeed: a chiropractic website, crypto and stock trading apps, a jewelry store, a real estate site and a shopping app.",
     [{ name: "Work", path: "/work" }]),
-  ...projects.map((p) =>
-    page(`/work/${p.slug}`, p.metaTitle, p.metaDescription,
-      [{ name: "Work", path: "/work" }, { name: p.name, path: `/work/${p.slug}` }],
-      [{ "@type": "CreativeWork", name: `${p.name}: ${p.kind}`, description: p.metaDescription, url: `${SITE}/work/${p.slug}`, image: SITE + p.ogImage, dateCreated: p.year, creator: { ...person } }],
-      p.ogImage)),
   page("/about", "About Soban Saeed, UI/UX Designer | BySoban",
     "Soban Saeed is a UI/UX designer based in Pakistan, working with startups, agencies and founders worldwide on SaaS, mobile app and website design.",
     [{ name: "About", path: "/about" }], [person]),
@@ -124,7 +119,6 @@ export function headHtml(path: string): string {
 /** Images worth listing in the sitemap for a page. */
 export function pageImages(path: string): string[] {
   if (path === "/work") return projects.map((p) => p.image);
-  const project = path.startsWith("/work/") ? getProject(path.slice(6)) : undefined;
-  return project ? [project.hero, ...project.details.map((d) => d.image)] : [];
+  return [];
 }
 

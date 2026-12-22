@@ -92,7 +92,7 @@ export const services: Service[] = [
     ],
     metaTitle: "Mobile App UI/UX Designer for iOS & Android | BySoban",
     metaDescription:
-      "Mobile app design for iOS and Android: user flows, polished screens and clickable prototypes. See trading, shopping and betting app case studies.",
+      "Mobile app design for iOS and Android: user flows, polished screens and clickable prototypes. See trading, shopping and betting app designs.",
   },
   {
     slug: "website-design",
@@ -129,7 +129,7 @@ export const services: Service[] = [
     ],
     metaTitle: "Website Designer for Clinics, Stores & Startups | BySoban",
     metaDescription:
-      "Website design that explains what you do and leads visitors to act. See chiropractic, jewelry and real estate case studies. Packages from $149.",
+      "Website design that explains what you do and leads visitors to act. See chiropractic, jewelry and real estate designs. Packages from $149.",
   },
 ];
 

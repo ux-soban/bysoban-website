@@ -37,6 +37,14 @@ export function Arrow() {
   );
 }
 
+function OutArrow() {
+  return (
+    <svg className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M3 11l8-8M5 3h6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function Breadcrumbs({ items }: { items: { name: string; to?: string }[] }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-8">
@@ -90,9 +98,9 @@ export function SlashArt({ images, id }: { images: [string, string]; id: string 
   );
 }
 
-export function ProjectCard({ project, eager = false, heading: Heading = "h3" }: { project: Project; eager?: boolean; heading?: "h2" | "h3" }) {
+export function ProjectCard({ project, eager = false, heading: Heading = "h3", detailed = false }: { project: Project; eager?: boolean; heading?: "h2" | "h3"; detailed?: boolean }) {
   return (
-    <Link to={`/work/${project.slug}`} className="group block">
+    <a href={project.link} target="_blank" rel="noopener noreferrer" className="group block">
       <div className="overflow-hidden rounded-2xl" style={{ backgroundColor: project.color }}>
         <img
           src={project.image}
@@ -109,9 +117,13 @@ export function ProjectCard({ project, eager = false, heading: Heading = "h3" }:
           <Heading className="text-xl font-bold leading-snug text-white transition-colors group-hover:text-brand">{project.name}</Heading>
           <p className="mt-1 text-[0.95rem] text-soft">{project.kind}</p>
         </div>
-        <span className="mt-1.5 text-white transition-colors group-hover:text-brand"><Arrow /></span>
+        <span className="mt-1 inline-flex flex-shrink-0 items-center gap-2 text-[0.95rem] font-semibold text-white transition-colors group-hover:text-brand">
+          Behance <OutArrow />
+          <span className="sr-only">(opens in a new tab)</span>
+        </span>
       </div>
-    </Link>
+      {detailed && <p className="mt-3 max-w-[52ch] leading-relaxed text-soft">{project.summary}</p>}
+    </a>
   );
 }
 
