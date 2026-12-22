@@ -105,3 +105,59 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* ==========================================
+   Brand tokens and shared page elements
+   ========================================== */
+@theme {
+  --color-brand: #c8f04e;
+  --color-ink: #080808;
+  --color-panel: #0e0e0e;
+  --color-soft: #a3a3a3;
+  --color-line: rgba(255, 255, 255, 0.09);
+}
+
+html {
+  background: #080808;
+}
+
+.site a:focus-visible,
+.site button:focus-visible,
+.site summary:focus-visible {
+  outline: 2px solid #c8f04e;
+  outline-offset: 3px;
+}
+
+.site h1,
+.site h2,
+.site h3 {
+  text-wrap: balance;
+}
+
+/* Sections reached by #anchor clear the fixed navigation */
+.site [id] {
+  scroll-margin-top: 72px;
+}
+
+.site summary::-webkit-details-marker {
+  display: none;
+}
+
+.site details[open] .faq-mark {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-pulse-ring,
+  .animate-pulse-core {
+    animation: none;
+  }
+  .animate-fade-up {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms !important;
+  }
+  .site * {
+    transition-duration: 0.01ms !important;
+  }
+}

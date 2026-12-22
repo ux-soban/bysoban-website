@@ -6,6 +6,8 @@ import { AboutSection } from "../components/AboutSection";
 import { PricingSection } from "../components/PricingSection";
 import { PortfolioSection } from "../components/PortfolioSection";
 import { ContactSection } from "../components/ContactSection";
+import { FaqSection } from "../components/site/ui";
+import { homeFaqs } from "../../content/services";
 
 export function HomePage() {
   const [selectedPackage, setSelectedPackage] = useState("");
@@ -15,26 +17,19 @@ export function HomePage() {
       <div id="home">
         <HeroSection />
       </div>
-
       <div className="mt-16">
         <MarqueeStrip />
       </div>
-
       <div id="services">
         <ServicesSection />
       </div>
-
+      <PortfolioSection />
+      <PricingSection onSelectPackage={setSelectedPackage} />
       <div id="about">
         <AboutSection />
       </div>
-
-      <PricingSection onSelectPackage={setSelectedPackage} />
-      <PortfolioSection />
-
-      <ContactSection
-        selectedPackage={selectedPackage}
-        onPackageChange={setSelectedPackage}
-      />
+      <FaqSection faqs={homeFaqs} className="" />
+      <ContactSection selectedPackage={selectedPackage} onPackageChange={setSelectedPackage} />
     </>
   );
 }

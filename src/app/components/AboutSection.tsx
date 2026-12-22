@@ -1,4 +1,5 @@
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { ArrowLink } from "./site/ui";
 import sobanPhoto from "../../images/soban.webp";
 
 const tools = [
@@ -121,18 +122,18 @@ export function AboutSection() {
 
             {/* Paragraphs */}
             <div className="flex flex-col gap-5 mb-10">
-              <p style={{ color: "#777777", fontSize: "0.9rem", lineHeight: 1.8 }}>
+              <p style={{ color: "#a3a3a3", fontSize: "0.9rem", lineHeight: 1.8 }}>
                 I'm Soban — a UI/UX designer with 4+ years of experience crafting
                 digital products that sit at the intersection of aesthetics and
                 function. I don't design to impress; I design to solve.
               </p>
-              <p style={{ color: "#777777", fontSize: "0.9rem", lineHeight: 1.8 }}>
+              <p style={{ color: "#a3a3a3", fontSize: "0.9rem", lineHeight: 1.8 }}>
                 From SaaS platforms to mobile apps and conversion-focused landing
                 pages, every pixel I push is backed by research, tested against
                 real users, and iterated until it performs. My process is
                 collaborative, transparent, and grounded in business goals.
               </p>
-              <p style={{ color: "#777777", fontSize: "0.9rem", lineHeight: 1.8 }}>
+              <p style={{ color: "#a3a3a3", fontSize: "0.9rem", lineHeight: 1.8 }}>
                 Based in Pakistan, I work with startups, agencies, and founders
                 globally to deliver experiences that users love and businesses
                 rely on. If you're building something that matters, let's talk.
@@ -158,6 +159,7 @@ export function AboutSection() {
                 </span>
               ))}
             </div>
+            <div className="mt-9"><ArrowLink to="/about">More about me</ArrowLink></div>
           </div>
         </div>
       </div>

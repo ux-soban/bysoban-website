@@ -68,7 +68,7 @@ export function HeroSection() {
         <p
           className="animate-fade-up mb-10 max-w-xl mx-auto"
           style={{
-            color: "#888888",
+            color: "#a3a3a3",
             fontSize: "1.05rem",
             lineHeight: 1.75,
             animationDelay: "200ms",
@@ -149,7 +149,7 @@ export function HeroSection() {
               </div>
               <span
                 style={{
-                  color: "#666666",
+                  color: "#8f8f8f",
                   fontSize: "0.8rem",
                   letterSpacing: "0.05em",
                   textTransform: "uppercase",

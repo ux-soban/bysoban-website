@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const plans = [
+export const plans = [
   {
     id: "starter",
     name: "Starter",
@@ -143,7 +143,7 @@ export function PricingSection({ onSelectPackage }: { onSelectPackage: (pkg: str
         <p
           className="text-center mx-auto mb-16"
           style={{
-            color: "#666666",
+            color: "#a3a3a3",
             fontSize: "0.9rem",
             lineHeight: 1.7,
             maxWidth: "460px",
@@ -209,7 +209,7 @@ export function PricingSection({ onSelectPackage }: { onSelectPackage: (pkg: str
                 {/* Plan name */}
                 <span
                   style={{
-                    color: isFeatured ? "rgba(0,0,0,0.55)" : "#555555",
+                    color: isFeatured ? "rgba(0,0,0,0.55)" : "#a3a3a3",
                     fontSize: "0.68rem",
                     fontWeight: 700,
                     letterSpacing: "0.18em",
@@ -236,7 +236,7 @@ export function PricingSection({ onSelectPackage }: { onSelectPackage: (pkg: str
 
                 <span
                   style={{
-                    color: isFeatured ? "rgba(0,0,0,0.5)" : "#444444",
+                    color: isFeatured ? "rgba(0,0,0,0.5)" : "#8f8f8f",
                     fontSize: "0.75rem",
                     fontWeight: 500,
                   }}

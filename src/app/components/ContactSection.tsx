@@ -28,7 +28,7 @@ function InfoRow({
       <div>
         <p
           style={{
-            color: "#555555",
+            color: "#a3a3a3",
             fontSize: "0.68rem",
             fontWeight: 600,
             letterSpacing: "0.12em",
@@ -57,7 +57,7 @@ function FormField({
     <div className="flex flex-col gap-2">
       <label
         style={{
-          color: "#666666",
+          color: "#a3a3a3",
           fontSize: "0.72rem",
           fontWeight: 600,
           letterSpacing: "0.1em",
@@ -154,7 +154,7 @@ function StyledSelect({
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
       >
-        <option value="" disabled style={{ backgroundColor: "#141414", color: "#555555" }}>
+        <option value="" disabled style={{ backgroundColor: "#141414", color: "#a3a3a3" }}>
           {placeholder}
         </option>
         {options.map((o) => (
@@ -221,7 +221,27 @@ function StyledTextarea({
   );
 }
 
-export function ContactSection({ selectedPackage, onPackageChange }: { selectedPackage?: string; onPackageChange?: (pkg: string) => void }) {
+type ContactProps = {
+  selectedPackage?: string;
+  onPackageChange?: (pkg: string) => void;
+  /** Preselects the project type, e.g. from a service page link. */
+  projectType?: string;
+  /** Uses an h1 when this is the main content of the page. */
+  asPage?: boolean;
+};
+
+const PROJECT_TYPES = [
+  "Mobile App Design",
+  "Website Design",
+  "Web App & SaaS",
+  "Wireframing",
+  "Prototyping",
+  "User Testing",
+  "Other",
+];
+
+export function ContactSection({ selectedPackage, onPackageChange, projectType, asPage }: ContactProps) {
+  const Heading = asPage ? "h1" : "h2";
   const [btnHovered, setBtnHovered] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", whatsapp: "", timeline: "", projectType: "", package: selectedPackage ?? "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -232,6 +252,12 @@ export function ContactSection({ selectedPackage, onPackageChange }: { selectedP
       setForm((p) => ({ ...p, package: selectedPackage }));
     }
   }, [selectedPackage]);
+
+  useEffect(() => {
+    if (projectType && PROJECT_TYPES.includes(projectType)) {
+      setForm((p) => ({ ...p, projectType }));
+    }
+  }, [projectType]);
 
   // Math CAPTCHA
   // Fixed initial values so prerendered HTML matches; randomised on mount below.
@@ -368,7 +394,7 @@ export function ContactSection({ selectedPackage, onPackageChange }: { selectedP
             </div>
 
             {/* Heading */}
-            <h2
+            <Heading
               style={{
                 color: "#ffffff",
                 fontSize: "clamp(2rem, 4vw, 3rem)",
@@ -381,12 +407,12 @@ export function ContactSection({ selectedPackage, onPackageChange }: { selectedP
               Let's build something
               <br />
               <span style={{ color: "#C8F04E" }}>great.</span>
-            </h2>
+            </Heading>
 
             {/* Paragraph */}
             <p
               style={{
-                color: "#666666",
+                color: "#a3a3a3",
                 fontSize: "0.92rem",
                 lineHeight: 1.7,
                 marginBottom: "48px",
@@ -555,15 +581,7 @@ export function ContactSection({ selectedPackage, onPackageChange }: { selectedP
                   placeholder="Select project type"
                   value={form.projectType}
                   onChange={(v) => setForm((p) => ({ ...p, projectType: v }))}
-                  options={[
-                    "Mobile App Design",
-                    "Website Design",
-                    "Web App & SaaS",
-                    "Wireframing",
-                    "Prototyping",
-                    "User Testing",
-                    "Other",
-                  ]}
+                  options={PROJECT_TYPES}
                 />
               </FormField>
               <FormField label="Package">
@@ -647,7 +665,7 @@ export function ContactSection({ selectedPackage, onPackageChange }: { selectedP
                   <span style={{ color: "#ffffff", fontSize: "0.82rem", fontWeight: 600 }}>
                     Quick check
                   </span>
-                  <span style={{ color: "#555555", fontSize: "0.72rem" }}>
+                  <span style={{ color: "#a3a3a3", fontSize: "0.72rem" }}>
                     What is {mathA} + {mathB}?
                   </span>
                 </div>

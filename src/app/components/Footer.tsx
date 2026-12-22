@@ -1,4 +1,21 @@
+import { Link } from "react-router";
 import logoImg from "../../mylogo.png";
+import { projects } from "../../content/projects";
+import { services } from "../../content/services";
+
+const columns = [
+  { title: "Services", links: services.map((s) => ({ name: s.name, to: `/services/${s.slug}` })) },
+  { title: "Work", links: projects.map((p) => ({ name: p.name, to: `/work/${p.slug}` })) },
+  {
+    title: "BySoban",
+    links: [
+      { name: "About", to: "/about" },
+      { name: "Pricing", to: "/#pricing" },
+      { name: "FAQ", to: "/#faq" },
+      { name: "Contact", to: "/contact" },
+    ],
+  },
+];
 
 export function Footer() {
   const socialLinks = [
@@ -59,66 +76,44 @@ export function Footer() {
   ];
 
   return (
-    <footer
-      style={{
-        backgroundColor: "#080808",
-        borderTop: "1px solid rgba(255,255,255,0.07)",
-      }}
-    >
-      <div
-        className="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6"
-      >
-        {/* Logo — left */}
-        <a
-          href="#home"
-          style={{ textDecoration: "none", flexShrink: 0 }}
-        >
-          <img
-            src={logoImg}
-            alt="BySoban"
-            style={{ height: "32px", width: "auto", display: "block" }}
-          />
-        </a>
-
-        {/* Copyright — center */}
-        <p
-          style={{
-            color: "#444444",
-            fontSize: "0.78rem",
-            fontWeight: 400,
-            textAlign: "center",
-          }}
-        >
-          © 2026 BySoban. All rights reserved.
-        </p>
-
-        {/* Social links — right */}
-        <nav className="flex items-center gap-5 flex-wrap justify-center sm:justify-end">
-          {socialLinks.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={social.label}
-              style={{
-                color: "#555555",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                transition: "color 0.2s ease",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color = "#C8F04E";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color = "#555555";
-              }}
-            >
-              {social.icon}
-            </a>
-          ))}
-        </nav>
+    <footer className="border-t border-line bg-ink">
+      <div className="mx-auto grid w-[min(72rem,calc(100%-3rem))] gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div>
+          <Link to="/" aria-label="BySoban home" className="inline-block">
+            <img src={logoImg} alt="BySoban" width={97} height={32} className="block h-8 w-auto" />
+          </Link>
+          <p className="mt-5 max-w-xs leading-relaxed text-soft">UI/UX design for SaaS products, mobile apps and websites.</p>
+          <ul className="mt-7 flex items-center gap-2">
+            {socialLinks.map((social) => (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-soft transition-colors hover:border-brand hover:text-brand"
+                >
+                  {social.icon}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {columns.map((col) => (
+          <nav key={col.title} aria-label={col.title}>
+            <p className="font-bold text-white">{col.title}</p>
+            <ul className="mt-4 space-y-3">
+              {col.links.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="text-[0.95rem] text-soft transition-colors hover:text-white">{l.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className="mx-auto w-[min(72rem,calc(100%-3rem))]">
+        <p className="border-t border-line py-7 text-sm text-soft">© 2026 BySoban. All rights reserved.</p>
       </div>
     </footer>
   );
