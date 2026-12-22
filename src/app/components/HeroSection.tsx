@@ -51,17 +51,17 @@ export function HeroSection() {
         <h1
           className="animate-fade-up mb-6 leading-[1.1] tracking-tight"
           style={{
-            fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
+            fontSize: "clamp(2.35rem, 6vw, 4.1rem)",
             fontWeight: 800,
             animationDelay: "100ms",
             opacity: 0,
           }}
         >
-          <span style={{ color: "#ffffff" }}>Design that </span>
-          <span style={{ color: "#555555" }}>converts,</span>
+          <span style={{ color: "#ffffff" }}>UI/UX design </span>
+          <span style={{ color: "#999999" }}>for SaaS,</span>
           <br />
-          <span style={{ color: "#C8F04E" }}>not just looks </span>
-          <span style={{ color: "#555555" }}>good.</span>
+          <span style={{ color: "#C8F04E" }}>mobile apps </span>
+          <span style={{ color: "#999999" }}>and websites</span>
         </h1>
 
         {/* Subtitle */}
@@ -75,9 +75,9 @@ export function HeroSection() {
             opacity: 0,
           }}
         >
-          I'm Soban Saeed, a UI/UX designer creating digital products that
-          drive real outcomes — from SaaS dashboards to mobile apps. Clean,
-          purposeful, and built around your users.
+          I'm Soban Saeed. I help startups and agencies turn complex workflows
+          into clear interfaces, from trading dashboards to mobile
+          checkout flows.
         </p>
 
         {/* Buttons */}

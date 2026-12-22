@@ -28,13 +28,8 @@ export function HomePage() {
         <AboutSection />
       </div>
 
-      <div id="pricing">
-        <PricingSection onSelectPackage={setSelectedPackage} />
-      </div>
-
-      <div id="work">
-        <PortfolioSection />
-      </div>
+      <PricingSection onSelectPackage={setSelectedPackage} />
+      <PortfolioSection />
 
       <ContactSection
         selectedPackage={selectedPackage}
