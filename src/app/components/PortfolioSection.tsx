@@ -6,7 +6,7 @@ import ecoHeeraImg from "../../images/ecohera.webp";
 import realEstateImg from "../../images/realestate.webp";
 import investImg from "../../images/invest.webp";
 
-const projects = [
+export const projects = [
   {
     id: 1,
     title: "SpineSync — Chiropractic Website",
@@ -243,7 +243,7 @@ export function PortfolioSection() {
                 letterSpacing: "-0.025em",
               }}
             >
-              Selected work
+              Selected UI/UX projects
             </h2>
           </div>
         </div>
