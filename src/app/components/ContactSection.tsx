@@ -234,8 +234,9 @@ export function ContactSection({ selectedPackage, onPackageChange }: { selectedP
   }, [selectedPackage]);
 
   // Math CAPTCHA
-  const [mathA, setMathA] = useState(() => Math.floor(Math.random() * 9) + 1);
-  const [mathB, setMathB] = useState(() => Math.floor(Math.random() * 9) + 1);
+  // Fixed initial values so prerendered HTML matches; randomised on mount below.
+  const [mathA, setMathA] = useState(1);
+  const [mathB, setMathB] = useState(1);
   const [mathAnswer, setMathAnswer] = useState("");
   const [mathError, setMathError] = useState(false);
   const [mathFocused, setMathFocused] = useState(false);
@@ -248,6 +249,8 @@ export function ContactSection({ selectedPackage, onPackageChange }: { selectedP
     setMathAnswer("");
     setMathError(false);
   };
+
+  useEffect(refreshMath, []);
 
   const WEBHOOK_URL = "https://discord.com/api/webhooks/1484517915473608756/ZjZWcNryr7qnBxny6pQK8wXXpu8Cuim2qsD0_ulTMtXMLGj5FLrPToSofTJRriamE6ad";
 

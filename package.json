@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "dev": "vite"
   },
   "dependencies": {
@@ -52,7 +52,6 @@
     "react-day-picker": "8.10.1",
     "react-dnd": "16.0.1",
     "react-dnd-html5-backend": "16.0.1",
-    "react-helmet-async": "^3.0.0",
     "react-hook-form": "7.55.0",
     "react-phone-input-2": "^2.15.1",
     "react-popper": "2.3.0",

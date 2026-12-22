@@ -17,6 +17,9 @@ export default defineConfig({
     },
   },
 
+  // Bundle dependencies into the prerender build so CommonJS packages load in Node
+  ssr: { noExternal: true },
+
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],
 })

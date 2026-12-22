@@ -1,5 +1,5 @@
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import sobanPhoto from "../../soban.jpg";
+import sobanPhoto from "../../images/soban.webp";
 
 const tools = [
   "Figma",
@@ -35,7 +35,11 @@ export function AboutSection() {
               >
                 <ImageWithFallback
                   src={sobanPhoto}
-                  alt="Soban — UI/UX Designer"
+                  alt="Soban Saeed, UI/UX designer"
+                  width={1680}
+                  height={1119}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full"
                   style={{ filter: "grayscale(20%)", objectFit: "cover", objectPosition: "center", scale: "1.05" }}
                 />

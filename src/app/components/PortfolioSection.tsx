@@ -1,10 +1,10 @@
 import { useState } from "react";
-import chiropracticImg from "../../chiropractic.jpg";
-import xlyAppImg from "../../xly.jpg";
-import shoplifyImg from "../../shoplify.jpg";
-import ecoHeeraImg from "../../ecohera.jpg";
-import realEstateImg from "../../realestate.jpg";
-import investImg from "../../invest.jpg";;
+import chiropracticImg from "../../images/chiropractic.webp";
+import xlyAppImg from "../../images/xly.webp";
+import shoplifyImg from "../../images/shoplify.webp";
+import ecoHeeraImg from "../../images/ecohera.webp";
+import realEstateImg from "../../images/realestate.webp";
+import investImg from "../../images/invest.webp";
 
 const projects = [
   {
@@ -84,7 +84,11 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
       <div className="relative" style={{ height: "240px", overflow: "hidden" }}>
         <img
           src={project.image}
-          alt={project.title}
+          alt={`${project.title}: ${project.category} by Soban Saeed`}
+          width={1200}
+          height={721}
+          loading="lazy"
+          decoding="async"
           style={{
             width: "100%",
             height: "100%",

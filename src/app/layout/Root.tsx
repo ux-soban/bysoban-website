@@ -1,17 +1,10 @@
 import logoImg from "../../mylogo.png";
-import faviconImg from "../../imports/Group_3.svg";
 import { Outlet, Link, useLocation } from "react-router";
 import { Footer } from "../components/Footer";
-import { useEffect } from "react";
-import { Helmet } from "react-helmet-async";
 
 export function Root() {
   const location = useLocation();
   const isHome = location.pathname === "/";
-
-  useEffect(() => {
-    document.title = "BySoban";
-  }, []);
 
   const navHref = (section: string) =>
     isHome ? `#${section}` : `/#${section}`;
@@ -21,10 +14,6 @@ export function Root() {
       className="min-h-screen w-full"
       style={{ backgroundColor: "#080808", fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
-      <Helmet>
-        <title>BySoban</title>
-        <link rel="icon" type="image/svg+xml" href={faviconImg} />
-      </Helmet>
       {/* Sticky nav */}
       <nav
         className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 border-b border-white/5"

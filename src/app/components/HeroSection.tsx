@@ -75,9 +75,9 @@ export function HeroSection() {
             opacity: 0,
           }}
         >
-          I design digital products that drive real outcomes — from SaaS
-          dashboards to mobile apps. Clean, purposeful, and built around your
-          users.
+          I'm Soban Saeed, a UI/UX designer creating digital products that
+          drive real outcomes — from SaaS dashboards to mobile apps. Clean,
+          purposeful, and built around your users.
         </p>
 
         {/* Buttons */}

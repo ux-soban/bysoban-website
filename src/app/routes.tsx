@@ -1,8 +1,8 @@
-import { createBrowserRouter } from "react-router";
+import type { RouteObject } from "react-router";
 import { Root } from "./layout/Root";
 import { HomePage } from "./pages/HomePage";
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     path: "/",
     Component: Root,
@@ -35,4 +35,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+];
