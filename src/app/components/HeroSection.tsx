@@ -129,7 +129,7 @@ export function HeroSection() {
           style={{ animationDelay: "400ms", opacity: 0 }}
         >
           {[
-            { number: "3", suffix: "+", label: "Years Experience" },
+            { number: "4", suffix: "+", label: "Years Experience" },
             { number: "150", suffix: "+", label: "Projects Delivered" },
             { number: "100", suffix: "%", label: "Client Satisfaction" },
           ].map((stat, i) => (
