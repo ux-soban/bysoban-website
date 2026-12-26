@@ -3,8 +3,8 @@ import { Orbit } from "./HeroOrbit";
 
 export function HeroSection() {
   return (
-    <section className="hero-d relative overflow-hidden bg-ink text-white">
-      <div aria-hidden="true" className="hero-d-glow" />
+    <section className="hero relative overflow-hidden bg-ink text-white">
+      <div aria-hidden="true" className="hero-glow" />
 
       <div className="relative z-10 px-5 text-center">
         <h1 className="uppercase leading-[0.96] tracking-[-0.055em]">
@@ -17,11 +17,11 @@ export function HeroSection() {
       </div>
 
       <Orbit side="back" />
-      <img src={portrait} alt="Soban Saeed, UI/UX designer" width={960} height={1240} {...{ fetchpriority: "high" }} className="hero-d-portrait sharpen" />
+      <img src={portrait} alt="Soban Saeed, UI/UX designer" width={960} height={1240} {...{ fetchpriority: "high" }} className="hero-portrait sharpen" />
       <Orbit side="front" />
-      <div aria-hidden="true" className="hero-d-fade" />
+      <div aria-hidden="true" className="hero-fade" />
 
-      <div className="hero-d-card is-left sharpen" style={{ animationDelay: "700ms" }}>
+      <div className="hero-card is-left sharpen" style={{ animationDelay: "700ms" }}>
         <svg aria-hidden="true" viewBox="0 0 200 120" fill="none"><path d="M2 0C4 70 80 112 198 116" stroke="currentColor" /></svg>
         <div>
           <span aria-hidden="true" className="flex gap-1 text-[1.5rem] text-brand"><i className="slash" /><i className="slash" /></span>
@@ -30,7 +30,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="hero-d-card is-right sharpen" style={{ animationDelay: "850ms" }}>
+      <div className="hero-card is-right sharpen" style={{ animationDelay: "850ms" }}>
         <svg aria-hidden="true" viewBox="0 0 200 120" fill="none"><path d="M198 0C196 70 120 112 2 116" stroke="currentColor" /></svg>
         <div>
           <span aria-hidden="true" className="orbit-switch is-on text-[1.25rem]"><i /></span>
@@ -39,7 +39,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="hero-d-badge sharpen" style={{ animationDelay: "1000ms" }}>
+      <div aria-hidden="true" className="hero-badge sharpen" style={{ animationDelay: "1000ms" }}>
         <svg viewBox="0 0 120 120">
           <defs><path id="badge-ring" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0" /></defs>
           <text><textPath href="#badge-ring" textLength="292">OPEN FOR NEW PROJECTS • OPEN FOR NEW PROJECTS • </textPath></text>
@@ -47,8 +47,8 @@ export function HeroSection() {
         <span><i className="slash" /><i className="slash" /></span>
       </div>
 
-      <p className="hero-d-note is-left sharpen" style={{ animationDelay: "1000ms" }}><strong>4+ years</strong>designing SaaS, apps and websites</p>
-      <p className="hero-d-note is-right sharpen" style={{ animationDelay: "1000ms" }}><strong>24 hours</strong>is the longest you’ll wait for a reply</p>
+      <p className="hero-note is-left sharpen" style={{ animationDelay: "1000ms" }}><strong>4+ years</strong>designing SaaS, apps and websites</p>
+      <p className="hero-note is-right sharpen" style={{ animationDelay: "1000ms" }}><strong>24 hours</strong>is the longest you’ll wait for a reply</p>
     </section>
   );
 }

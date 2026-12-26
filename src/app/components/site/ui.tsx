@@ -132,25 +132,27 @@ type CardProps = {
   eager?: boolean;
   heading?: "h2" | "h3";
   detailed?: boolean;
-  /** Use the close-up in a tall frame instead of the full artwork. */
-  tall?: boolean;
+  /** Narrow cards show the close-up instead of the full artwork. */
+  narrow?: boolean;
 };
 
 /** Framed project shot with a caption bar. Opens the project on Behance. */
-export function ProjectCard({ project, eager = false, heading: Heading = "h3", detailed = false, tall = false }: CardProps) {
-  const crop = tall && project.crop;
+export function ProjectCard({ project, eager = false, heading: Heading = "h3", detailed = false, narrow = false }: CardProps) {
+  const crop = narrow && project.crop;
   return (
-    <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="Open on Behance" className="group block bg-card p-2.5 md:p-3">
-      <div className="overflow-hidden" style={{ backgroundColor: project.color }}>
-        <img
-          src={crop || project.image}
-          alt={`${project.name}, ${project.kind.toLowerCase()} design by Soban Saeed`}
-          width={crop ? 1058 : 1200}
-          height={crop ? 1270 : 721}
-          loading={eager ? "eager" : "lazy"}
-          decoding="async"
-          className={`block w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 ${crop ? "aspect-[5/6]" : "h-auto"}`}
-        />
+    <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="Open on Behance" className="group flex h-full flex-col bg-card p-2.5 md:p-3">
+      <div className="project-shot" style={{ backgroundColor: project.color }}>
+        <Drift amount={36} className="h-full">
+          <img
+            src={crop || project.image}
+            alt={`${project.name}, ${project.kind.toLowerCase()} design by Soban Saeed`}
+            width={crop ? 1058 : 1200}
+            height={crop ? 1270 : 721}
+            loading={eager ? "eager" : "lazy"}
+            decoding="async"
+            className={crop ? "object-top" : "object-center"}
+          />
+        </Drift>
       </div>
       <div className="mt-2.5 flex items-center justify-between gap-4 bg-[#1f1f1f] py-2 pl-4 pr-2 transition-colors duration-300 group-hover:bg-brand md:mt-3">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-4">
@@ -160,29 +162,21 @@ export function ProjectCard({ project, eager = false, heading: Heading = "h3", d
         <span className="sr-only">Opens on Behance in a new tab</span>
         <ArrowTile className="h-9 w-9 bg-brand text-ink group-hover:bg-ink group-hover:text-brand" />
       </div>
-      {detailed && <p className="max-w-[52ch] px-1 pt-5 pb-3 leading-relaxed text-soft">{project.summary}</p>}
+      {detailed && <p className="max-w-[56ch] px-1 pt-5 pb-3 leading-relaxed text-soft">{project.summary}</p>}
     </a>
   );
 }
 
-/** Staggered two-column arrangement whose cards drift at different speeds. */
+/** Even mosaic: every row holds one wide and one narrow card of the same height, swapping sides. */
 export function WorkGrid({ projects, heading, detailed = false }: { projects: Project[]; heading?: "h2" | "h3"; detailed?: boolean }) {
-  const slots = [
-    { cls: "lg:col-span-7", amount: 30, tall: false },
-    { cls: "lg:col-span-4 lg:col-start-9 lg:mt-44", amount: 130, tall: true },
-    { cls: "lg:col-span-4 lg:col-start-2 lg:mt-8", amount: 110, tall: true },
-    { cls: "lg:col-span-6 lg:col-start-7 lg:mt-52", amount: 40, tall: false },
-    { cls: "lg:col-span-7 lg:mt-10", amount: 30, tall: false },
-    { cls: "lg:col-span-4 lg:col-start-9 lg:mt-40", amount: 110, tall: true },
-  ];
   return (
-    <div className="grid gap-5 sm:grid-cols-2 sm:items-start lg:grid-cols-12 lg:gap-x-6 lg:gap-y-10">
+    <div className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-12">
       {projects.map((p, i) => {
-        const s = slots[i % slots.length];
+        const narrow = i % 4 === 1 || i % 4 === 2;
         return (
-          <Drift key={p.slug} amount={s.amount} className={s.cls}>
-            <Reveal><ProjectCard project={p} tall={s.tall} heading={heading} detailed={detailed} eager={heading === "h2" && i < 1} /></Reveal>
-          </Drift>
+          <Reveal key={p.slug} delay={(i % 2) * 90} className={narrow ? "lg:col-span-5" : "lg:col-span-7"}>
+            <ProjectCard project={p} narrow={narrow} heading={heading} detailed={detailed} eager={heading === "h2" && i < 1} />
+          </Reveal>
         );
       })}
     </div>
