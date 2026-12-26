@@ -3,7 +3,7 @@ import { getProject } from "../../content/projects";
 import { getService } from "../../content/services";
 import { plans } from "../components/PricingSection";
 import { Reveal, Statement, Title } from "../components/site/motion";
-import { Breadcrumbs, Button, Container, CtaBand, FaqSection, ProcessSection, ProjectCard, SectionHead, SlashArt } from "../components/site/ui";
+import { Breadcrumbs, Button, Container, CtaBand, FaqSection, ProcessSection, WorkGrid, SectionHead, SlashArt } from "../components/site/ui";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function ServicePage() {
@@ -23,7 +23,7 @@ export function ServicePage() {
               <p className="mt-9 max-w-[50ch] text-lg leading-relaxed text-soft">{service.intro}</p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Button to={contact}>Start a project</Button>
-                <Button to="/work" look="quiet">See my work</Button>
+                <Button to="/portfolio" look="quiet">See my portfolio</Button>
               </div>
             </div>
             <Reveal className="mx-auto w-full max-w-[440px] lg:col-span-5 lg:max-w-none">
@@ -61,10 +61,8 @@ export function ServicePage() {
       <section className="py-24 md:py-36">
         <Container>
           <SectionHead label="Work" text={service.workTitle} />
-          <div className={`mt-14 grid gap-5 md:mt-20 ${work.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-            {work.map((p, i) => <Reveal key={p.slug} delay={i * 90}><ProjectCard project={p} /></Reveal>)}
-          </div>
-          <div className="mt-12"><Button to="/work" look="quiet">All projects</Button></div>
+          <div className="mt-14 md:mt-20"><WorkGrid projects={work} columns={work.length === 3 ? 3 : 2} /></div>
+          <div className="mt-12"><Button to="/portfolio" look="quiet">See the full portfolio</Button></div>
         </Container>
       </section>
 

@@ -1,4 +1,4 @@
-import { AboutPoster } from "../components/AboutPoster";
+import { AboutCanvas } from "../components/AboutCanvas";
 import { Reveal } from "../components/site/motion";
 import { Button, Container, CtaBand, PageHead, ProcessSection, SectionHead } from "../components/site/ui";
 
@@ -18,10 +18,10 @@ export function AboutPage() {
         intro="For 4+ years I’ve designed digital products where looks and function pull in the same direction, from SaaS platforms and mobile apps to websites built to win customers. If you’re building something that matters to you, I’d like to hear about it."
       >
         <Button to="/contact">Work with me</Button>
-        <Button to="/work" look="quiet">See my work</Button>
+        <Button to="/portfolio" look="quiet">See my portfolio</Button>
       </PageHead>
 
-      <AboutPoster link={false} />
+      <AboutCanvas photo link={false} head={false} />
 
       <ProcessSection />
 

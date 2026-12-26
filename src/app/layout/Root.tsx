@@ -7,7 +7,7 @@ import { Footer } from "../components/Footer";
 import { Cursor } from "../components/site/motion";
 
 const links = [
-  { name: "Work", to: "/work" },
+  { name: "Portfolio", to: "/portfolio" },
   { name: "Services", to: "/services" },
   { name: "About", to: "/about" },
   { name: "Pricing", to: "/#pricing" },

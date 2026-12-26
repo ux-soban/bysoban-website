@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { getProject } from "../../content/projects";
 import { services } from "../../content/services";
 import { Reveal } from "./site/motion";
-import { ArrowTile, Container, SectionHead } from "./site/ui";
+import { ArrowTile, Container, SectionHead, Shot } from "./site/ui";
 
 /** Numbered service rows; used on the home page and the services overview. */
 export function ServiceRows({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
@@ -26,9 +26,9 @@ export function ServiceRows({ heading: Heading = "h3" }: { heading?: "h2" | "h3"
                   ))}
                 </ul>
               </div>
-              <div className="relative overflow-hidden lg:col-span-4 lg:col-start-9" style={{ backgroundColor: front.color }}>
-                <img src={front.image} alt={`${front.name}, ${front.kind.toLowerCase()} design`} width={1200} height={721} loading="lazy" decoding="async" className="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-105" />
-                <img src={back.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-[clip-path] duration-700 ease-out [clip-path:polygon(0_0,0_0,-40%_100%,-40%_100%)] group-hover:[clip-path:polygon(0_0,140%_0,100%_100%,-40%_100%)]" />
+              <div className="relative self-center lg:col-span-4 lg:col-start-9">
+                <Shot project={front} />
+                <div aria-hidden="true" className="is-lime absolute inset-0 transition-[clip-path] duration-700 ease-out [clip-path:polygon(0_0,0_0,-40%_100%,-40%_100%)] group-hover:[clip-path:polygon(0_0,140%_0,100%_100%,-40%_100%)]"><Shot project={back} eager /></div>
               </div>
             </Link>
           </Reveal>

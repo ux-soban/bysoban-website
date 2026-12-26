@@ -91,12 +91,6 @@ function useTravel<T extends HTMLElement>(onMove: (el: T, t: number) => void) {
   return ref;
 }
 
-/** Drifts its children by up to `amount` pixels while scrolling (desktop only, see CSS). */
-export function Drift({ children, amount, className = "" }: { children: ReactNode; amount: number; className?: string }) {
-  const ref = useTravel<HTMLDivElement>((el, t) => el.style.setProperty("--drift", `${((0.5 - t) * amount).toFixed(1)}px`));
-  return <div ref={ref} className={`drift ${className}`}>{children}</div>;
-}
-
 /** Paragraph that lights up word by word as it is scrolled past. */
 export function Statement({ text, as: Tag = "p", className = "" }: { text: string; as?: "p" | "h2"; className?: string }) {
   const words = text.split(" ");

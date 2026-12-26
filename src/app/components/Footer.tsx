@@ -4,7 +4,7 @@ import { social } from "../../content/social";
 import { Container } from "./site/ui";
 
 const pageLinks = [
-  { name: "Work", to: "/work" },
+  { name: "Portfolio", to: "/portfolio" },
   { name: "Services", to: "/services" },
   ...services.map((s) => ({ name: s.name, to: `/services/${s.slug}` })),
   { name: "About", to: "/about" },

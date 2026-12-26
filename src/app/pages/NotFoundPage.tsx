@@ -8,7 +8,7 @@ export function NotFoundPage() {
       <p className="mb-9 mt-5 text-lg text-soft">It may have moved. You can head home or look through my work.</p>
       <div className="flex flex-wrap gap-3">
         <Button to="/">Go home</Button>
-        <Button to="/work" look="quiet">See my work</Button>
+        <Button to="/portfolio" look="quiet">See my portfolio</Button>
       </div>
     </Container>
   );

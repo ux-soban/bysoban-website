@@ -1,98 +1,69 @@
-import chiropracticImg from "../images/chiropractic.webp";
-import chiropracticCrop from "../images/work/chiropractic-a.webp";
-import xlyImg from "../images/xly.webp";
-import xlyCrop from "../images/work/xly-a.webp";
-import ecoheraImg from "../images/ecohera.webp";
-import ecoheraCrop from "../images/work/ecohera-a.webp";
-import investImg from "../images/invest.webp";
-import investCrop from "../images/work/invest-a.webp";
-import realestateImg from "../images/realestate.webp";
-import shoplifyImg from "../images/shoplify.webp";
-import shoplifyCrop from "../images/work/shoplify-a.webp";
+const art = import.meta.glob<string>("../images/portfolio/*.webp", { eager: true, import: "default" });
+const crops = import.meta.glob<string>("../images/work/*.webp", { eager: true, import: "default" });
+
+export type ProjectType = "Website" | "Mobile app" | "Dashboard";
 
 export type Project = {
   slug: string;
   name: string;
   kind: string;
-  /** Background color of the project artwork, shown while the image loads. */
-  color: string;
+  type: ProjectType;
   summary: string;
-  image: string;
+  /** Glow behind the screens on dark tiles. */
+  accent: string;
+  /** Dark designs always sit on a lime tile, so they stand out. */
+  onLime: boolean;
+  /** The screens, cut out in two layers so the front one can lift on hover. */
+  back: string;
+  front: string;
   /** Close-up used inside the slanted bars on service pages. */
   crop?: string;
-  /** Behance page the project card opens. */
+  /** Behance page the project opens. */
   link: string;
 };
 
-// Swap this for the project's own Behance URL on each entry when available.
-const BEHANCE = "https://www.behance.net/sobansaeed";
+/** Used until a project has its own case study URL in `links`. */
+const PROFILE = "https://www.behance.net/sobansaeed";
 
-export const projects: Project[] = [
-  {
-    slug: "spinesync",
-    name: "SpineSync",
-    kind: "Chiropractic website",
-    color: "#283a35",
-    summary:
-      "A calm, multi-page website for a chiropractic clinic, with treatment pages, a wellness blog and an appointment button always in reach.",
-    image: chiropracticImg,
-    crop: chiropracticCrop,
-    link: BEHANCE,
-  },
-  {
-    slug: "xly",
-    name: "XLY",
-    kind: "Crypto betting app",
-    color: "#04130c",
-    summary:
-      "A dark, focused mobile app for a crypto sports betting platform, covering sign-in, a Bitcoin wallet and full bet history.",
-    image: xlyImg,
-    crop: xlyCrop,
-    link: BEHANCE,
-  },
-  {
-    slug: "eco-heera",
-    name: "Eco Heera",
-    kind: "Lab-grown diamond store",
-    color: "#00957d",
-    summary:
-      "An online store for a sustainable diamond brand, with a filterable catalogue, a step-by-step ring builder and an editorial brand story.",
-    image: ecoheraImg,
-    crop: ecoheraCrop,
-    link: BEHANCE,
-  },
-  {
-    slug: "1invest",
-    name: "1Invest",
-    kind: "Stock trading app",
-    color: "#3878fb",
-    summary:
-      "A bright, readable trading app for stocks and crypto, with a portfolio dashboard, live-style charts and simple buy and sell flows.",
-    image: investImg,
-    crop: investCrop,
-    link: BEHANCE,
-  },
-  {
-    slug: "realtora",
-    name: "Realtora",
-    kind: "Real estate website",
-    color: "#5ba7a4",
-    summary:
-      "A property website with filterable listings, detailed property pages and easy ways to reach an agent.",
-    image: realestateImg,
-    link: BEHANCE,
-  },
-  {
-    slug: "shoplify",
-    name: "Shoplify",
-    kind: "E-commerce app",
-    color: "#272526",
-    summary:
-      "A mobile shopping app that covers the full journey, from discovering products to reviewing the cart and checking out.",
-    image: shoplifyImg,
-    crop: shoplifyCrop,
-    link: BEHANCE,
-  },
+/** Behance case study of each project: slug → https://www.behance.net/gallery/… */
+const links: Record<string, string> = {};
+
+type Row = [slug: string, name: string, type: ProjectType, kind: string, accent: string, summary: string, extra?: { onLime?: boolean; crop?: string }];
+
+const rows: Row[] = [
+  ["spinesync", "SpineSync", "Website", "Chiropractic website", "#4d6b5f", "A calm clinic website with treatment pages, a podcast and an appointment button always in reach.", { crop: "chiropractic-a" }],
+  ["1invest", "1Invest", "Mobile app", "Stock trading app", "#3878fb", "Stocks and crypto in one bright app, with a portfolio view, live-style charts and simple buy and sell flows.", { crop: "invest-a" }],
+  ["shoplify", "Shoplify", "Mobile app", "E-commerce app", "#8a8f80", "The full shopping journey, from discovering a look to reviewing the cart and checking out.", { crop: "shoplify-a" }],
+  ["eco-heera", "Eco Heera", "Website", "Lab-grown diamond store", "#00957d", "An online store for a sustainable diamond brand, with categories, a ring builder and an editorial story.", { crop: "ecohera-a" }],
+  ["xly", "XLY", "Mobile app", "Crypto betting app", "#1f7a4a", "Sign-in, a Bitcoin wallet and full bet history for a crypto sports betting platform.", { onLime: true, crop: "xly-a" }],
+  ["realtora", "Realtora", "Website", "Real estate website", "#5ba7a4", "Filterable listings, detailed property pages and easy ways to reach an agent."],
+  ["brokerage-space", "Brokerage Space", "Website", "SaaS website for brokers", "#2b8a8a", "A landing page for an all-in-one platform covering transactions, CRM and CMS for real estate brokers."],
+  ["kubefinance", "KubeFinance", "Mobile app", "Business finance app", "#8b46f5", "Balances, payment links, transactions and loyalty points for small businesses."],
+  ["anew", "Anew", "Dashboard", "Divorce planning dashboard", "#1c7a4a", "Finances, court filings and support groups brought together in one calm workspace."],
+  ["kugula", "Kugula", "Mobile app", "Marketplace app", "#e11d3a", "Cars, homes, electronics and jobs in one marketplace, with uploads and order updates."],
+  ["brokerspc-john", "BrokerSpc John", "Website", "Luxury realtor website", "#c8f04e", "A dark, editorial site for a realtor with a curated collection of homes.", { onLime: true }],
+  ["space-visualizer", "Space Visualizer", "Website", "Interior design SaaS website", "#3b82f6", "A landing page for a tool that lets people restyle a room before buying anything."],
+  ["fooders", "Fooders", "Mobile app", "Home food app", "#ffa62b", "Finds home cooks, caterers and food events nearby, with ordering built in."],
+  ["v2gconnect", "V2Gconnect", "Dashboard", "EV energy dashboard", "#2fae4a", "Shows EV owners their energy use, carbon footprint and what they earn by selling power back to the grid."],
+  ["ethan-realty", "Ethan Realty", "Website", "Realtor website", "#8a8f80", "A light, photo-led site for a realtor, with listings by type and client stories."],
+  ["ranch-addict", "Ranch Addict", "Mobile app", "Restaurant review app", "#f2432f", "Find restaurants on a map, browse the menu and leave a rating."],
+  ["smoengi", "Smoengi", "Website", "Skincare store", "#7d9f63", "A fresh online store for natural beauty and skincare products."],
+  ["brokerspc", "BrokerSpc", "Website", "Property website", "#ffb938", "A dark property site that puts large photography and featured estates first.", { onLime: true }],
+  ["lemonade", "Lemonade", "Mobile app", "Drink ordering app", "#ffa62b", "Pick a flavor, customize it, pay and follow the delivery."],
+  ["property-hub", "Property Hub", "Website", "Real estate website", "#6aa9e6", "Rent or buy search right in the header, with clear property details below."],
+  ["skincare-routine", "Skincare Routine", "Mobile app", "Skincare app", "#8fc262", "Builds morning and evening routines, tracks each step and suggests products."],
+  ["ideal-home", "Ideal Home", "Website", "Real estate website", "#a5dc6a", "Search by location, type and price, with neighborhoods shown on a map."],
+  ["a3get", "a3get", "Website", "Development agency website", "#1f9a3a", "A clean site for a development agency, built around trust and a quick way to chat."],
+  ["strategic-property", "Strategic Property", "Website", "Property investment website", "#b8941f", "Presents a property investment company through its track record and collection."],
 ];
+
+export const projects: Project[] = rows.map(([slug, name, type, kind, accent, summary, extra]) => ({
+  slug, name, type, kind, accent, summary,
+  onLime: !!extra?.onLime,
+  back: art[`../images/portfolio/${slug}-back.webp`],
+  front: art[`../images/portfolio/${slug}-front.webp`],
+  crop: extra?.crop && crops[`../images/work/${extra.crop}.webp`],
+  link: links[slug] ?? PROFILE,
+}));
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug)!;

@@ -1,9 +1,9 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router";
 import type { Faq } from "../../../content/services";
 import { process } from "../../../content/services";
 import type { Project } from "../../../content/projects";
-import { Drift, Reveal, Title } from "./motion";
+import { Reveal, Title } from "./motion";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-[min(84rem,calc(100%-2.5rem))] md:w-[min(84rem,calc(100%-5rem))] ${className}`}>{children}</div>;
@@ -127,58 +127,46 @@ export function SlashArt({ images, id }: { images: [string, string]; id: string 
   );
 }
 
-type CardProps = {
-  project: Project;
-  eager?: boolean;
-  heading?: "h2" | "h3";
-  detailed?: boolean;
-  /** Narrow cards show the close-up instead of the full artwork. */
-  narrow?: boolean;
-};
+type Heading = "h2" | "h3";
 
-/** Framed project shot with a caption bar. Opens the project on Behance. */
-export function ProjectCard({ project, eager = false, heading: Heading = "h3", detailed = false, narrow = false }: CardProps) {
-  const crop = narrow && project.crop;
+/** The whole mockup on a brand-colored tile, never cropped. */
+export function Shot({ project, eager = false, className = "" }: { project: Project; eager?: boolean; className?: string }) {
+  const load = { loading: eager ? "eager" : "lazy", decoding: "async" } as const;
   return (
-    <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="Open on Behance" className="group flex h-full flex-col bg-card p-2.5 md:p-3">
-      <div className="project-shot" style={{ backgroundColor: project.color }}>
-        <Drift amount={36} className="h-full">
-          <img
-            src={crop || project.image}
-            alt={`${project.name}, ${project.kind.toLowerCase()} design by Soban Saeed`}
-            width={crop ? 1058 : 1200}
-            height={crop ? 1270 : 721}
-            loading={eager ? "eager" : "lazy"}
-            decoding="async"
-            className={crop ? "object-top" : "object-center"}
-          />
-        </Drift>
-      </div>
-      <div className="mt-2.5 flex items-center justify-between gap-4 bg-[#1f1f1f] py-2 pl-4 pr-2 transition-colors duration-300 group-hover:bg-brand md:mt-3">
-        <div className="flex min-w-0 flex-wrap items-baseline gap-x-4">
-          <Heading className="text-lg font-bold uppercase tracking-[-0.03em] text-white transition-colors duration-300 group-hover:text-ink">{project.name}</Heading>
-          <p className="text-[0.9rem] text-soft transition-colors duration-300 group-hover:text-ink">{project.kind}</p>
+    <div className={`shot ${className}`} style={{ "--accent": project.accent } as CSSProperties}>
+      <img src={project.back} alt="" {...load} />
+      <img src={project.front} alt={`${project.name}, ${project.kind.toLowerCase()} design by Soban Saeed`} {...load} />
+    </div>
+  );
+}
+
+/** Project tile with its name. Opens the project on Behance. */
+export function ProjectCard({ project, eager = false, heading: Tag = "h3", detailed = false }: { project: Project; eager?: boolean; heading?: Heading; detailed?: boolean }) {
+  return (
+    <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="Open on Behance" className={`shot-card group flex h-full flex-col ${project.onLime ? "is-lime" : ""}`}>
+      <Shot project={project} eager={eager} />
+      <div className="flex flex-1 items-start justify-between gap-4 pt-4 pb-2">
+        <div>
+          <Tag className="text-[1.35rem] font-bold uppercase leading-tight tracking-[-0.04em] text-white transition-colors duration-300 group-hover:text-brand">{project.name}</Tag>
+          <p className="mt-1 text-soft">{project.kind}</p>
+          {detailed && <p className="mt-3 max-w-[44ch] text-[0.95rem] leading-relaxed text-soft">{project.summary}</p>}
         </div>
         <span className="sr-only">Opens on Behance in a new tab</span>
-        <ArrowTile className="h-9 w-9 bg-brand text-ink group-hover:bg-ink group-hover:text-brand" />
+        <ArrowTile className="h-10 w-10 bg-brand text-ink group-hover:bg-white" />
       </div>
-      {detailed && <p className="max-w-[56ch] px-1 pt-5 pb-3 leading-relaxed text-soft">{project.summary}</p>}
     </a>
   );
 }
 
-/** Even mosaic: every row holds one wide and one narrow card of the same height, swapping sides. */
-export function WorkGrid({ projects, heading, detailed = false }: { projects: Project[]; heading?: "h2" | "h3"; detailed?: boolean }) {
+/** Even grid: every tile is the same size, with lime and dark tiles alternating. */
+export function WorkGrid({ projects, heading, detailed = false, columns = 2 }: { projects: Project[]; heading?: Heading; detailed?: boolean; columns?: 2 | 3 }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-12">
-      {projects.map((p, i) => {
-        const narrow = i % 4 === 1 || i % 4 === 2;
-        return (
-          <Reveal key={p.slug} delay={(i % 2) * 90} className={narrow ? "lg:col-span-5" : "lg:col-span-7"}>
-            <ProjectCard project={p} narrow={narrow} heading={heading} detailed={detailed} eager={heading === "h2" && i < 1} />
-          </Reveal>
-        );
-      })}
+    <div className={`shot-grid grid gap-x-4 gap-y-9 sm:grid-cols-2 md:gap-x-5 md:gap-y-12 ${columns === 3 ? "has-three lg:grid-cols-3" : ""}`}>
+      {projects.map((p, i) => (
+        <Reveal key={p.slug} delay={(i % columns) * 90}>
+          <ProjectCard project={p} heading={heading} detailed={detailed} eager={heading === "h2" && i < 1} />
+        </Reveal>
+      ))}
     </div>
   );
 }

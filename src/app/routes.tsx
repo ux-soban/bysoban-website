@@ -4,9 +4,9 @@ import { AboutPage } from "./pages/AboutPage";
 import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { PortfolioPage } from "./pages/PortfolioPage";
 import { ServicePage } from "./pages/ServicePage";
 import { ServicesPage } from "./pages/ServicesPage";
-import { WorkPage } from "./pages/WorkPage";
 
 // When adding a page, also add it to src/content/seo.ts so it is prerendered.
 export const routes: RouteObject[] = [
@@ -17,7 +17,7 @@ export const routes: RouteObject[] = [
       { index: true, Component: HomePage },
       { path: "services", Component: ServicesPage },
       { path: "services/:slug", Component: ServicePage },
-      { path: "work", Component: WorkPage },
+      { path: "portfolio", Component: PortfolioPage },
       { path: "about", Component: AboutPage },
       { path: "contact", Component: ContactPage },
       { path: "*", Component: NotFoundPage },

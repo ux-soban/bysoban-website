@@ -77,9 +77,9 @@ export const pages: Record<string, Meta> = Object.fromEntries([
     page(`/services/${s.slug}`, s.metaTitle, s.metaDescription,
       [{ name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }],
       [{ "@type": "Service", name: s.name, serviceType: s.name, description: s.metaDescription, url: `${SITE}/services/${s.slug}`, areaServed: "Worldwide", provider: { ...person } }])),
-  page("/work", "UI/UX Design Portfolio: Websites & Mobile Apps | BySoban",
-    "UI/UX projects by Soban Saeed: a chiropractic website, crypto and stock trading apps, a jewelry store, a real estate site and a shopping app.",
-    [{ name: "Work", path: "/work" }]),
+  page("/portfolio", "UI/UX Design Portfolio: Websites & Mobile Apps | BySoban",
+    "UI/UX projects by Soban Saeed: websites, mobile apps and dashboards for real estate, finance, health, food and e-commerce, all on Behance.",
+    [{ name: "Portfolio", path: "/portfolio" }]),
   page("/about", "About Soban Saeed, UI/UX Designer | BySoban",
     "Soban Saeed is a UI/UX designer based in Pakistan, working with startups, agencies and founders worldwide on SaaS, mobile app and website design.",
     [{ name: "About", path: "/about" }], [person]),
@@ -118,7 +118,7 @@ export function headHtml(path: string): string {
 
 /** Images worth listing in the sitemap for a page. */
 export function pageImages(path: string): string[] {
-  if (path === "/work") return projects.map((p) => p.image);
+  if (path === "/portfolio") return projects.map((p) => p.front);
   return [];
 }
 
