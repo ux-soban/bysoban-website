@@ -1,72 +1,54 @@
-import { useEffect, useRef, type CSSProperties } from "react";
-import cutout from "../../images/soban-cutout.webp";
-import { HeroKit } from "./HeroKit";
-
-const NAME = ["Soban", "Saeed"];
-
-function Name() {
-  let n = 0;
-  return (
-    <>
-      {NAME.map((word, i) => (
-        <span key={word} className="block lg:inline">
-          {i > 0 && <span className="hidden lg:inline-block lg:w-[0.24em]" />}
-          {[...word].map((letter) => (
-            <span key={n} style={{ animationDelay: `${250 + n++ * 45}ms` }}>{letter}</span>
-          ))}
-        </span>
-      ))}
-    </>
-  );
-}
+import portrait from "../../images/soban-orbit.webp";
+import { Orbit } from "./HeroOrbit";
 
 export function HeroSection() {
-  const ref = useRef<HTMLElement>(null);
-
-  // The portrait shifts gently with the mouse, and the lime lettering stays locked to it.
-  useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
-    const el = ref.current!;
-    let frame = 0, target = 0, now = 0;
-    const step = () => {
-      now += (target - now) * 0.08;
-      el.style.setProperty("--px", `${now.toFixed(2)}px`);
-      frame = Math.abs(target - now) > 0.05 ? requestAnimationFrame(step) : 0;
-    };
-    const move = (e: PointerEvent) => {
-      target = (e.clientX / innerWidth - 0.5) * -44;
-      frame ||= requestAnimationFrame(step);
-    };
-    el.addEventListener("pointermove", move);
-    return () => {
-      el.removeEventListener("pointermove", move);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-
   return (
-    <section ref={ref} className="hero relative overflow-hidden" style={{ "--cutout": `url("${cutout}")` } as CSSProperties}>
-      <div aria-hidden="true" className="hero-lines absolute inset-0" />
-      <div aria-hidden="true" className="hero-glow absolute inset-0" />
-      <span aria-hidden="true" className="hero-slash left-[24%] top-[-14%] h-[92%] w-[13vw] min-w-20" />
-      <span aria-hidden="true" className="hero-slash left-[60%] top-[6%] h-[92%] w-[13vw] min-w-20" style={{ animationDelay: "120ms" }} />
+    <section className="hero-d relative overflow-hidden bg-ink text-white">
+      <div aria-hidden="true" className="hero-d-glow" />
 
-      <p className="hero-name"><Name /></p>
-      <img src={cutout} alt="Soban Saeed, UI/UX designer" width={960} height={1240} {...{ fetchpriority: "high" }} className="hero-portrait sharpen" />
-      <div aria-hidden="true" className="hero-name-front pointer-events-none absolute inset-0">
-        <div className="hero-name"><Name /></div>
-      </div>
-
-      <div className="absolute left-5 top-24 right-5 lg:right-auto lg:left-10 lg:top-[27%] lg:max-w-[17rem] xl:max-w-[21rem]">
-        <h1 className="sharpen max-w-[13em] text-white text-[1.6rem] sm:text-[2.6rem] lg:text-[1.6rem] font-bold uppercase leading-[1.04] tracking-[-0.045em] xl:text-[2rem]" style={{ animationDelay: "500ms" }}>
-          UI/UX design for SaaS, mobile apps and websites
+      <div className="relative z-10 px-5 text-center">
+        <h1 className="uppercase leading-[0.96] tracking-[-0.055em]">
+          <span className="lift"><span>UI/UX design</span></span>{" "}
+          <span className="lift font-normal text-brand"><span style={{ animationDelay: "110ms" }}>that feels simple</span></span>
         </h1>
-        <p className="sharpen mt-5 hidden max-w-[17rem] font-medium leading-relaxed text-[#c4c4c4] lg:block" style={{ animationDelay: "620ms" }}>
-          I help startups and agencies turn complex workflows into clear interfaces.
+        <p className="sharpen mx-auto mt-4 max-w-[34rem] text-[1.05rem] leading-relaxed text-[#c9c9c9]" style={{ animationDelay: "400ms" }}>
+          I’m Soban Saeed. I design SaaS products, mobile apps and websites, turning complex workflows into clear interfaces.
         </p>
       </div>
 
-      <HeroKit />
+      <Orbit side="back" />
+      <img src={portrait} alt="Soban Saeed, UI/UX designer" width={960} height={1240} {...{ fetchpriority: "high" }} className="hero-d-portrait sharpen" />
+      <Orbit side="front" />
+      <div aria-hidden="true" className="hero-d-fade" />
+
+      <div className="hero-d-card is-left sharpen" style={{ animationDelay: "700ms" }}>
+        <svg aria-hidden="true" viewBox="0 0 200 120" fill="none"><path d="M2 0C4 70 80 112 198 116" stroke="currentColor" /></svg>
+        <div>
+          <span aria-hidden="true" className="flex gap-1 text-[1.5rem] text-brand"><i className="slash" /><i className="slash" /></span>
+          <p className="mt-5 text-[1.15rem] font-semibold leading-tight">Turn complex into clear.</p>
+          <p className="mt-2 text-[0.92rem] leading-snug text-soft">Workflows people pick up quickly.</p>
+        </div>
+      </div>
+
+      <div className="hero-d-card is-right sharpen" style={{ animationDelay: "850ms" }}>
+        <svg aria-hidden="true" viewBox="0 0 200 120" fill="none"><path d="M198 0C196 70 120 112 2 116" stroke="currentColor" /></svg>
+        <div>
+          <span aria-hidden="true" className="orbit-switch is-on text-[1.25rem]"><i /></span>
+          <p className="mt-5 text-[1.15rem] font-semibold leading-tight">Try it before it’s built.</p>
+          <p className="mt-2 text-[0.92rem] leading-snug text-soft">A clickable prototype in Figma.</p>
+        </div>
+      </div>
+
+      <div aria-hidden="true" className="hero-d-badge sharpen" style={{ animationDelay: "1000ms" }}>
+        <svg viewBox="0 0 120 120">
+          <defs><path id="badge-ring" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0" /></defs>
+          <text><textPath href="#badge-ring" textLength="292">OPEN FOR NEW PROJECTS • OPEN FOR NEW PROJECTS • </textPath></text>
+        </svg>
+        <span><i className="slash" /><i className="slash" /></span>
+      </div>
+
+      <p className="hero-d-note is-left sharpen" style={{ animationDelay: "1000ms" }}><strong>4+ years</strong>designing SaaS, apps and websites</p>
+      <p className="hero-d-note is-right sharpen" style={{ animationDelay: "1000ms" }}><strong>24 hours</strong>is the longest you’ll wait for a reply</p>
     </section>
   );
 }

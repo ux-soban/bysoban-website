@@ -682,3 +682,221 @@ html {
     transition-delay: 0ms !important;
   }
 }
+
+/* ---------- Hero D: orbit ---------- */
+.hero-d {
+  --tall: clamp(680px, 100svh, 1150px);
+  --title: clamp(2.35rem, 10.6vw, 5rem);
+  --photo: min(var(--tall) - 6.2rem - var(--title) * 2 - 7.4rem, 128vw);
+  height: var(--tall);
+  padding-top: 6.2rem;
+}
+
+.hero-d h1 {
+  font-size: var(--title);
+  font-weight: 800;
+}
+
+.lift {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+
+.lift > span {
+  display: block;
+  animation: letter-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.hero-d-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 44vmax 50% at 50% 68%, rgba(200, 240, 78, 0.4), rgba(200, 240, 78, 0.1) 55%, transparent 78%);
+}
+
+.hero-d-portrait {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: var(--photo);
+  width: auto;
+  max-width: none;
+  translate: -50% 0;
+}
+
+.hero-d-fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 14%;
+  background: linear-gradient(transparent, #080808);
+}
+
+/* The ring is sized in em and centered on the neck, tilted so it passes below the face in front
+   and behind the head at the back. */
+.orbit {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--photo) * 0.52);
+  width: 0;
+  height: 0;
+  font-size: calc(var(--photo) * 0.0355);
+  perspective: 62em;
+  pointer-events: none;
+  animation: sharpen 1.2s ease 0.6s backwards;
+}
+
+.orbit-back { opacity: 0.55; }
+
+.orbit-tilt,
+.orbit-row {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.orbit-tilt { transform: rotateX(-17deg) rotateZ(-4deg); }
+
+.orbit-row { animation: orbit-spin 48s linear infinite var(--spin); }
+.orbit-row.is-upper { --h: 5.2em; top: -2.6em; }
+.orbit-row.is-lower { --h: 2.7em; top: 3.2em; animation-direction: reverse; animation-duration: 60s; }
+
+@keyframes orbit-spin {
+  from { transform: rotateY(-14deg); }
+  to { transform: rotateY(-374deg); }
+}
+
+.orbit-strip {
+  position: absolute;
+  height: var(--h);
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.orbit-panel {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  height: 100%;
+  padding: 0.9em;
+  border-radius: 1em;
+  white-space: nowrap;
+}
+
+.orbit-panel.is-dark { background: linear-gradient(#2b2f22, #14160f); color: #fff; }
+.orbit-panel.is-slate { background: linear-gradient(#3f4a22, #232a12); color: #fff; }
+.orbit-panel.is-lime { background: #c8f04e; color: #080808; }
+.orbit-panel.is-white { background: #f4f6ec; color: #080808; }
+
+.orbit-panel strong { display: block; font-size: 1em; font-weight: 700; letter-spacing: -0.02em; }
+.orbit-panel small { display: block; margin-top: 0.2em; font-size: 0.56em; font-weight: 500; opacity: 0.8; }
+.orbit-panel:has(small) { justify-content: flex-start; }
+.orbit-panel:has(> strong:only-child), .orbit-panel:has(> .orbit-type) { justify-content: center; }
+
+.orbit-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 0.6em;
+  background: #c8f04e;
+  color: #080808;
+}
+
+.orbit-type { font-size: 2.7em; font-weight: 800; letter-spacing: -0.06em; }
+
+.orbit-bars { display: flex; flex: 1; align-items: flex-end; justify-content: space-between; height: 100%; padding-inline: 0.7em; }
+.orbit-bars i { width: 0.75em; border-radius: 9em; background: #080808; transform: skewX(-14deg); }
+.is-slate .orbit-bars i { background: #c8f04e; }
+
+.orbit-dots { display: flex; flex: 1; justify-content: center; gap: 0.6em; }
+.orbit-dots i { width: 1.3em; height: 1.3em; border-radius: 9em; background: #c8f04e; }
+.orbit-dots i:nth-child(2) { background: #fff; }
+.orbit-dots i:nth-child(3) { background: #5c7612; }
+
+.orbit-switch { display: inline-flex; justify-content: flex-end; width: 2.3em; height: 1.3em; padding: 0.2em; border-radius: 9em; background: #c8f04e; }
+.orbit-switch i { width: 0.9em; height: 0.9em; border-radius: 9em; background: #080808; }
+
+.orbit-slider { position: relative; width: 3.6em; height: 0.2em; border-radius: 9em; background: #55603a; }
+.orbit-slider i { position: absolute; top: -0.4em; left: 60%; width: 1em; height: 1em; border-radius: 9em; background: #c8f04e; }
+
+.hero-d-card, .hero-d-badge, .hero-d-note { display: none; }
+
+@media (min-width: 1024px) {
+  .hero-d {
+    --title: clamp(3.2rem, min(5.9vw, 9.4svh), 6.6rem);
+    --photo: min(var(--tall) - 6.2rem - var(--title) * 2 - 5.3rem, 48vw);
+  }
+
+  .hero-d-card {
+    position: absolute;
+    display: block;
+    width: clamp(11.5rem, 15.5vw, 15rem);
+    rotate: -6deg;
+  }
+  .hero-d-card.is-left { left: 5.5vw; top: 34%; }
+  .hero-d-card.is-right { right: 5.5vw; top: 42%; rotate: 7deg; }
+  .hero-d-card > div {
+    position: relative;
+    padding: 1.4rem;
+    border: 1px solid #34382a;
+    border-radius: 1.6rem;
+    background: #14160f;
+  }
+  .hero-d-card > svg {
+    position: absolute;
+    top: 100%;
+    width: 92%;
+    color: rgba(200, 240, 78, 0.5);
+  }
+  .hero-d-card.is-left > svg { left: 50%; rotate: 6deg; transform-origin: 0 0; }
+  .hero-d-card.is-right > svg { right: 50%; rotate: -7deg; transform-origin: 100% 0; }
+
+  .hero-d-badge {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    right: 5.5vw;
+    top: 15%;
+    width: clamp(6.2rem, 8vw, 8rem);
+    aspect-ratio: 1;
+  }
+  .hero-d-badge > * { grid-area: 1 / 1; }
+  .hero-d-badge svg { width: 100%; animation: badge-turn 24s linear infinite; }
+  .hero-d-badge text { fill: #fff; font-size: 10.5px; font-weight: 600; }
+  .hero-d-badge > span { display: flex; gap: 0.12em; font-size: 1.7rem; color: #c8f04e; }
+
+  .hero-d-note {
+    position: absolute;
+    bottom: 2.5rem;
+    display: block;
+    max-width: 12.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid #3a3f2c;
+    line-height: 1.4;
+    color: #a8a8a8;
+  }
+  .hero-d-note.is-left { left: 5.5vw; }
+  .hero-d-note.is-right { right: 5.5vw; }
+  .hero-d-note strong { display: block; font-size: 1.3rem; letter-spacing: -0.03em; color: #fff; }
+}
+
+@keyframes badge-turn {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1023px) {
+  .orbit-row.is-lower { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-d * { animation: none !important; }
+}
+
+/* The intro takes a fourth line on the narrowest phones */
+@media (max-width: 380px) {
+  .hero-d { --photo: min(var(--tall) - 6.2rem - var(--title) * 2 - 9.4rem, 128vw); }
+}
