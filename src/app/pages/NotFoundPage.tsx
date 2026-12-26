@@ -1,15 +1,15 @@
-import { Button } from "../components/site/ui";
+import { Container, Button } from "../components/site/ui";
 
 export function NotFoundPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-      <p className="text-[5rem] font-extrabold leading-none text-brand">404</p>
-      <h1 className="mt-4 text-2xl font-bold text-white">This page doesn’t exist</h1>
-      <p className="mb-8 mt-3 text-soft">It may have moved. You can head home or look through my work.</p>
-      <div className="flex flex-wrap justify-center gap-4">
+    <Container className="flex min-h-screen flex-col justify-center py-32">
+      <p aria-hidden="true" className="title text-[clamp(8rem,32vw,28rem)] leading-none text-brand">404</p>
+      <h1 className="title mt-4 text-[clamp(1.8rem,4vw,3.4rem)] text-white">This page doesn’t exist</h1>
+      <p className="mb-9 mt-5 text-lg text-soft">It may have moved. You can head home or look through my work.</p>
+      <div className="flex flex-wrap gap-3">
         <Button to="/">Go home</Button>
-        <Button to="/work" variant="outline">See my work</Button>
+        <Button to="/work" look="quiet">See my work</Button>
       </div>
-    </div>
+    </Container>
   );
 }

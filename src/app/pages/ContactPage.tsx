@@ -6,9 +6,9 @@ import { homeFaqs } from "../../content/services";
 export function ContactPage() {
   const [params] = useSearchParams();
   return (
-    <div className="pt-16">
+    <div>
       <ContactSection asPage projectType={params.get("type") ?? undefined} />
-      <FaqSection faqs={homeFaqs} title="Before you write" onContactPage />
+      <FaqSection faqs={homeFaqs} text="Before" muted="you write" onContactPage />
     </div>
   );
 }

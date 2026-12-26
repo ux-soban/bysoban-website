@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!--seo-start--><!-- Titles and metadata live in src/content/seo.ts and are added at build time --><title>BySoban</title><!--seo-end-->
+    <script>
+      // Entrance effects start hidden only while scripts work; the timer undoes that if the app never loads.
+      document.documentElement.classList.add("js");
+      setTimeout(function () { window.appReady || document.documentElement.classList.remove("js"); }, 5000);
+    </script>
     <meta name="theme-color" content="#080808" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -1,175 +1,105 @@
-export function HeroSection() {
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Link } from "react-router";
+import { projects } from "../../content/projects";
+import cutout from "../../images/soban-cutout.webp";
+import { ArrowTile } from "./site/ui";
+
+const NAME = ["Soban", "Saeed"];
+
+function Name() {
+  let n = 0;
   return (
-    <section
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6 pt-24"
-      style={{ backgroundColor: "#080808" }}
-    >
-      {/* Grid background */}
-      <div className="hero-grid-bg absolute inset-0 pointer-events-none" />
-
-      {/* Radial glow at center */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(200,240,78,0.05) 0%, transparent 70%)",
-        }}
-      />
-
-      {/* Content */}
-      <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
-
-        {/* Badge */}
-        <div
-          className="animate-fade-up inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border"
-          style={{
-            backgroundColor: "rgba(200,240,78,0.06)",
-            borderColor: "#C8F04E",
-            animationDelay: "0ms",
-          }}
-        >
-          {/* Pulsing dot */}
-          <span className="relative flex h-2 w-2">
-            <span
-              className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full"
-              style={{ backgroundColor: "#4ade80" }}
-            />
-            <span
-              className="animate-pulse-core relative inline-flex rounded-full h-2 w-2"
-              style={{ backgroundColor: "#C8F04E" }}
-            />
-          </span>
-          <span
-            className="text-xs tracking-widest uppercase"
-            style={{ color: "#C8F04E" }}
-          >
-            Available for new projects
-          </span>
-        </div>
-
-        {/* Headline */}
-        <h1
-          className="animate-fade-up mb-6 leading-[1.1] tracking-tight"
-          style={{
-            fontSize: "clamp(2.35rem, 6vw, 4.1rem)",
-            fontWeight: 800,
-            animationDelay: "100ms",
-            opacity: 0,
-          }}
-        >
-          <span style={{ color: "#ffffff" }}>UI/UX design </span>
-          <span style={{ color: "#999999" }}>for SaaS,</span>
-          <br />
-          <span style={{ color: "#C8F04E" }}>mobile apps </span>
-          <span style={{ color: "#999999" }}>and websites</span>
-        </h1>
-
-        {/* Subtitle */}
-        <p
-          className="animate-fade-up mb-10 max-w-xl mx-auto"
-          style={{
-            color: "#a3a3a3",
-            fontSize: "1.05rem",
-            lineHeight: 1.75,
-            animationDelay: "200ms",
-            opacity: 0,
-          }}
-        >
-          I'm Soban Saeed. I help startups and agencies turn complex workflows
-          into clear interfaces, from trading dashboards to mobile
-          checkout flows.
-        </p>
-
-        {/* Buttons */}
-        <div
-          className="animate-fade-up flex flex-wrap items-center justify-center gap-4 mb-16"
-          style={{ animationDelay: "300ms", opacity: 0 }}
-        >
-          <a
-            href="#work"
-            className="px-7 py-3.5 rounded-full transition-all duration-300 hover:opacity-90 hover:scale-[1.03] active:scale-[0.98]"
-            style={{
-              backgroundColor: "#C8F04E",
-              color: "#080808",
-              fontWeight: 700,
-              fontSize: "0.95rem",
-              letterSpacing: "0.01em",
-            }}
-          >
-            View My Work
-          </a>
-          <a
-            href="#pricing"
-            className="px-7 py-3.5 rounded-full transition-all duration-300 hover:opacity-90 hover:scale-[1.03] active:scale-[0.98]"
-            style={{
-              border: "1.5px solid rgba(255,255,255,0.2)",
-              color: "#ffffff",
-              fontWeight: 600,
-              fontSize: "0.95rem",
-              backgroundColor: "transparent",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                "#C8F04E";
-              (e.currentTarget as HTMLAnchorElement).style.color = "#C8F04E";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                "rgba(255,255,255,0.2)";
-              (e.currentTarget as HTMLAnchorElement).style.color = "#ffffff";
-            }}
-          >
-            See Packages
-          </a>
-        </div>
-
-        {/* Stats */}
-        <div
-          className="animate-fade-up w-full flex flex-col sm:flex-row items-center justify-center gap-px"
-          style={{ animationDelay: "400ms", opacity: 0 }}
-        >
-          {[
-            { number: "4", suffix: "+", label: "Years Experience" },
-            { number: "150", suffix: "+", label: "Projects Delivered" },
-            { number: "100", suffix: "%", label: "Client Satisfaction" },
-          ].map((stat, i) => (
-            <div
-              key={i}
-              className="flex flex-col items-center justify-center px-10 py-6 sm:border-r last:border-r-0 border-b sm:border-b-0"
-              style={{ borderColor: "rgba(255,255,255,0.08)" }}
-            >
-              <div
-                className="flex items-baseline gap-0.5 mb-1"
-                style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 800 }}
-              >
-                <span className="stat-number">{stat.number}</span>
-                <span style={{ color: "#C8F04E", fontWeight: 800 }}>
-                  {stat.suffix}
-                </span>
-              </div>
-              <span
-                style={{
-                  color: "#8f8f8f",
-                  fontSize: "0.8rem",
-                  letterSpacing: "0.05em",
-                  textTransform: "uppercase",
-                }}
-              >
-                {stat.label}
-              </span>
-            </div>
+    <>
+      {NAME.map((word, i) => (
+        <span key={word} className="block lg:inline">
+          {i > 0 && <span className="hidden lg:inline-block lg:w-[0.24em]" />}
+          {[...word].map((letter) => (
+            <span key={n} style={{ animationDelay: `${250 + n++ * 45}ms` }}>{letter}</span>
           ))}
-        </div>
+        </span>
+      ))}
+    </>
+  );
+}
+
+export function HeroSection() {
+  const ref = useRef<HTMLElement>(null);
+  const [shown, setShown] = useState(0);
+  const project = projects[shown];
+
+  // The portrait shifts gently with the mouse, and the lime lettering stays locked to it.
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+    const el = ref.current!;
+    let frame = 0, target = 0, now = 0;
+    const step = () => {
+      now += (target - now) * 0.08;
+      el.style.setProperty("--px", `${now.toFixed(2)}px`);
+      frame = Math.abs(target - now) > 0.05 ? requestAnimationFrame(step) : 0;
+    };
+    const move = (e: PointerEvent) => {
+      target = (e.clientX / innerWidth - 0.5) * -44;
+      frame ||= requestAnimationFrame(step);
+    };
+    el.addEventListener("pointermove", move);
+    return () => {
+      el.removeEventListener("pointermove", move);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setShown((n) => (n + 1) % projects.length), 2600);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <section ref={ref} className="hero on-lime relative overflow-hidden" style={{ "--cutout": `url("${cutout}")` } as CSSProperties}>
+      <div aria-hidden="true" className="hero-lines absolute inset-0" />
+      <span aria-hidden="true" className="hero-slash left-[24%] top-[-14%] h-[92%] w-[13vw] min-w-20 bg-[#b9e23c]" />
+      <span aria-hidden="true" className="hero-slash left-[60%] top-[6%] h-[92%] w-[13vw] min-w-20 bg-[#b9e23c]" style={{ animationDelay: "120ms" }} />
+
+      <p className="hero-name"><Name /></p>
+      <img src={cutout} alt="Soban Saeed, UI/UX designer" width={962} height={1240} {...{ fetchpriority: "high" }} className="hero-portrait sharpen" />
+      <div aria-hidden="true" className="hero-name-front pointer-events-none absolute inset-0">
+        <div className="hero-name"><Name /></div>
       </div>
 
-      {/* Bottom fade */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(to bottom, transparent, rgba(8,8,8,0.8))",
-        }}
-      />
+      <div className="absolute left-5 top-24 right-5 lg:right-auto lg:left-10 lg:top-[27%] lg:max-w-[17rem] xl:max-w-[21rem]">
+        <h1 className="sharpen max-w-[13em] text-[1.6rem] sm:text-[2.6rem] lg:text-[1.6rem] font-bold uppercase leading-[1.04] tracking-[-0.045em] xl:text-[2rem]" style={{ animationDelay: "500ms" }}>
+          UI/UX design for SaaS, mobile apps and websites
+        </h1>
+        <p className="sharpen mt-5 hidden max-w-[17rem] font-medium leading-relaxed lg:block" style={{ animationDelay: "620ms" }}>
+          I help startups and agencies turn complex workflows into clear interfaces.
+        </p>
+      </div>
+
+      <div className="absolute right-10 top-[21%] hidden w-[clamp(9rem,min(17vw,26svh),17rem)] flex-col gap-3 lg:flex">
+        <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="Open on Behance" className="sharpen block rotate-3 bg-white p-2.5 transition-transform duration-500 hover:rotate-0" style={{ animationDelay: "700ms" }}>
+          <div className="relative aspect-[5/6] overflow-hidden bg-ink">
+            {projects.map((p, i) => (
+              <img key={p.slug} src={p.crop ?? p.image} alt="" loading={i ? "lazy" : "eager"} className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${i === shown ? "opacity-100" : "opacity-0"}`} />
+            ))}
+          </div>
+          <span className="mt-2.5 flex justify-between gap-2 text-[0.85rem] font-bold">
+            {project.name}
+            <span className="font-medium text-[#555]">Behance</span>
+          </span>
+          <span className="sr-only">Opens in a new tab</span>
+        </a>
+      </div>
+
+      <Link to="/contact" className="group sharpen absolute left-5 top-[12.75rem] sm:top-[17rem] flex items-center gap-3 bg-ink p-1.5 text-white lg:left-auto lg:right-10 lg:top-auto lg:bottom-[calc(var(--name)*0.9+1.5rem)] lg:gap-4 lg:p-2" style={{ animationDelay: "800ms" }}>
+        <span className="hidden h-14 w-14 overflow-hidden bg-brand lg:block">
+          <img src={cutout} alt="" className="w-[150%] max-w-none -translate-x-[18%]" />
+        </span>
+        <span className="pl-2 text-[0.9rem] font-bold leading-tight lg:pl-0 lg:pr-6">
+          Let’s talk
+          <span className="mt-1 hidden font-medium text-soft lg:block">Open for new projects</span>
+        </span>
+        <ArrowTile className="h-9 w-9 self-end bg-brand text-ink" />
+      </Link>
     </section>
   );
 }

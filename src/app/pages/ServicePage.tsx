@@ -1,8 +1,9 @@
 import { useParams } from "react-router";
 import { getProject } from "../../content/projects";
 import { getService } from "../../content/services";
-import { ArrowLink, Breadcrumbs, Button, Container, CtaBand, FaqSection, H2, ProcessSection, ProjectCard, SlashArt } from "../components/site/ui";
 import { plans } from "../components/PricingSection";
+import { Reveal, Statement, Title } from "../components/site/motion";
+import { Breadcrumbs, Button, Container, CtaBand, FaqSection, ProcessSection, ProjectCard, SectionHead, SlashArt } from "../components/site/ui";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function ServicePage() {
@@ -13,92 +14,94 @@ export function ServicePage() {
 
   return (
     <>
-      <header className="overflow-hidden pt-36 pb-20">
-        <Container className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
-          <div>
-            <Breadcrumbs items={[{ name: "Services", to: "/services" }, { name: service.name }]} />
-            <h1 className="text-[clamp(2.3rem,5vw,3.9rem)] font-extrabold leading-[1.07] tracking-[-0.03em] text-white">
-              {service.h1[0]} <span className="text-brand">{service.h1[1]}</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft">{service.intro}</p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Button to={contact}>Start a project</Button>
-              <Button to="/work" variant="outline">See my work</Button>
+      <header className="overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
+        <Container>
+          <Breadcrumbs items={[{ name: "Services", to: "/services" }, { name: service.name }]} />
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Title as="h1" text={service.h1[0]} muted={service.h1[1]} mutedClass="text-brand" className="text-[clamp(2.5rem,6.1vw,6rem)] text-white" />
+              <p className="mt-9 max-w-[50ch] text-lg leading-relaxed text-soft">{service.intro}</p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Button to={contact}>Start a project</Button>
+                <Button to="/work" look="quiet">See my work</Button>
+              </div>
             </div>
-          </div>
-          <div className="mx-auto w-full max-w-[440px] lg:max-w-none">
-            <SlashArt id={service.slug} images={[work[0].crop!, work[1].crop!]} />
+            <Reveal className="mx-auto w-full max-w-[440px] lg:col-span-5 lg:max-w-none">
+              <SlashArt id={service.slug} images={[work[0].crop!, work[1].crop!]} />
+            </Reveal>
           </div>
         </Container>
       </header>
 
-      <section className="bg-panel py-24">
-        <Container className="grid gap-8 lg:grid-cols-2 lg:gap-20">
-          <H2>{service.fitTitle}</H2>
-          <p className="max-w-[60ch] text-[1.05rem] leading-[1.8] text-soft">{service.fit}</p>
+      <section className="border-t border-line py-24 md:py-36">
+        <Container>
+          <Statement as="h2" text={service.fitTitle} className="max-w-[18ch] text-[clamp(2.1rem,5.6vw,5.2rem)] text-white" />
+          <div className="mt-10 grid lg:grid-cols-12">
+            <p className="max-w-[56ch] text-lg leading-[1.75] text-soft lg:col-span-6 lg:col-start-7">{service.fit}</p>
+          </div>
         </Container>
       </section>
 
-      <section className="py-24">
+      <section className="bg-panel py-24 md:py-36">
         <Container>
-          <H2>What I can design for you</H2>
-          <dl className="mt-12 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-            {service.designs.map((d) => (
-              <div key={d.title} className="border-t border-line py-7">
-                <dt className="text-lg font-bold text-white">{d.title}</dt>
-                <dd className="mt-2 leading-relaxed text-soft">{d.body}</dd>
-              </div>
+          <SectionHead label="Included" text="What I can" muted="design for you" />
+          <dl className="mt-14 grid gap-2 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
+            {service.designs.map((d, i) => (
+              <Reveal key={d.title} delay={(i % 3) * 80} className="flex">
+                <div className="step group flex min-h-56 w-full flex-col justify-between p-7 text-white">
+                  <dt className="text-[1.5rem] font-bold uppercase leading-none tracking-[-0.045em]">{d.title}</dt>
+                  <dd className="mt-10 leading-relaxed text-soft transition-colors duration-300 group-hover:text-ink">{d.body}</dd>
+                </div>
+              </Reveal>
             ))}
           </dl>
         </Container>
       </section>
 
-      <section className="bg-panel py-24">
+      <section className="py-24 md:py-36">
         <Container>
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <H2>{service.workTitle}</H2>
-            <ArrowLink to="/work">All projects</ArrowLink>
+          <SectionHead label="Work" text={service.workTitle} />
+          <div className={`mt-14 grid gap-5 md:mt-20 ${work.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+            {work.map((p, i) => <Reveal key={p.slug} delay={i * 90}><ProjectCard project={p} /></Reveal>)}
           </div>
-          <div className={`grid gap-x-8 gap-y-12 ${work.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-            {work.map((p) => <ProjectCard key={p.slug} project={p} />)}
-          </div>
+          <div className="mt-12"><Button to="/work" look="quiet">All projects</Button></div>
         </Container>
       </section>
 
       <ProcessSection />
 
-      <section className="border-t border-line py-24">
-        <Container className="grid gap-14 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <H2>What you’ll receive</H2>
-            <ul className="mt-9 space-y-4">
+      <section className="py-24 md:py-36">
+        <Container className="grid gap-16 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <Title text="What you’ll" muted="receive" className="text-[clamp(2.3rem,4.4vw,4.2rem)] text-white" />
+            <ul className="mt-10 max-w-2xl border-t border-line">
               {service.deliverables.map((d) => (
-                <li key={d} className="flex gap-4 leading-relaxed text-white">
-                  <span aria-hidden="true" className="mt-1 h-4 w-1.5 flex-shrink-0 rotate-[32deg] rounded-full bg-brand" />
+                <li key={d} className="flex items-center gap-5 border-b border-line py-5 text-lg font-medium text-white">
+                  <span aria-hidden="true" className="slash text-brand" />
                   {d}
                 </li>
               ))}
             </ul>
           </div>
-          <div>
-            <h2 className="text-xl font-bold text-white">Packages</h2>
-            <ul className="mt-6 border-t border-line">
+          <Reveal className="on-lime self-start bg-brand p-7 text-ink md:p-9 lg:col-span-5">
+            <h2 className="text-2xl font-bold uppercase tracking-[-0.045em]">Packages</h2>
+            <ul className="mb-9 mt-6 border-t border-ink/25">
               {plans.map((plan) => (
-                <li key={plan.id} className="flex items-baseline justify-between gap-4 border-b border-line py-5">
+                <li key={plan.id} className="flex items-center justify-between gap-4 border-b border-ink/25 py-5">
                   <span>
-                    <span className="font-semibold text-white">{plan.name}</span>
-                    <span className="mt-1 block text-sm text-soft">{plan.features.find((f) => f.startsWith("Up to"))}</span>
+                    <span className="font-bold">{plan.name}</span>
+                    <span className="block font-medium">{plan.features.find((f) => f.startsWith("Up to"))}</span>
                   </span>
-                  <span className="text-2xl font-extrabold tracking-tight text-white">{plan.price}</span>
+                  <span className="title text-[2.6rem]">{plan.price}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-7"><ArrowLink to="/#pricing">Compare packages</ArrowLink></div>
-          </div>
+            <Button to="/#pricing" look="lime">Compare packages</Button>
+          </Reveal>
         </Container>
       </section>
 
-      <FaqSection faqs={service.faqs} title="Good to know" />
+      <div className="border-t border-line"><FaqSection faqs={service.faqs} text="Good" muted="to know" /></div>
       <CtaBand to={contact} />
     </>
   );

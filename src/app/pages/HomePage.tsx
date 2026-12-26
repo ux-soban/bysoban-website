@@ -1,12 +1,12 @@
 import { useState } from "react";
+import { AboutSection, StatementSection } from "../components/AboutSection";
+import { ContactSection } from "../components/ContactSection";
 import { HeroSection } from "../components/HeroSection";
 import { MarqueeStrip } from "../components/MarqueeStrip";
-import { ServicesSection } from "../components/ServicesSection";
-import { AboutSection } from "../components/AboutSection";
-import { PricingSection } from "../components/PricingSection";
 import { PortfolioSection } from "../components/PortfolioSection";
-import { ContactSection } from "../components/ContactSection";
-import { FaqSection } from "../components/site/ui";
+import { PricingSection } from "../components/PricingSection";
+import { ServicesSection } from "../components/ServicesSection";
+import { FaqSection, ProcessSection } from "../components/site/ui";
 import { homeFaqs } from "../../content/services";
 
 export function HomePage() {
@@ -14,21 +14,17 @@ export function HomePage() {
 
   return (
     <>
-      <div id="home">
-        <HeroSection />
-      </div>
-      <div className="mt-16">
-        <MarqueeStrip />
-      </div>
-      <div id="services">
-        <ServicesSection />
-      </div>
-      <PortfolioSection />
-      <PricingSection onSelectPackage={setSelectedPackage} />
+      <div id="home"><HeroSection /></div>
+      <MarqueeStrip />
       <div id="about">
+        <StatementSection />
         <AboutSection />
       </div>
-      <FaqSection faqs={homeFaqs} className="" />
+      <PortfolioSection />
+      <div id="services" className="bg-panel"><ServicesSection /></div>
+      <ProcessSection />
+      <PricingSection onSelectPackage={setSelectedPackage} />
+      <FaqSection faqs={homeFaqs} />
       <ContactSection selectedPackage={selectedPackage} onPackageChange={setSelectedPackage} />
     </>
   );

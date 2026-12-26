@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
 import logoImg from "../../mylogo.png";
 import { NOT_FOUND_TITLE, SITE, pages } from "../../content/seo";
+import { EMAIL, social } from "../../content/social";
 import { Footer } from "../components/Footer";
+import { Cursor } from "../components/site/motion";
 
 const links = [
   { name: "Work", to: "/work" },
@@ -14,6 +16,12 @@ const links = [
 export function Root() {
   const { pathname, hash, key } = useLocation();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(true);
+  const firstPath = useRef(pathname);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const navigated = useRef(false);
+  if (pathname !== firstPath.current) navigated.current = true;
 
   // Page metadata is in the prerendered HTML; keep it in step on in-app navigation.
   useEffect(() => {
@@ -26,79 +34,113 @@ export function Root() {
 
   useEffect(() => setOpen(false), [key]);
 
+  // The header is lime while it sits on the home page hero, dark everywhere else.
+  useEffect(() => {
+    const read = () => {
+      const hero = document.querySelector<HTMLElement>(".hero");
+      setScrolled(scrollY > 30);
+      setOverHero(!!hero && scrollY < hero.offsetHeight - 72);
+    };
+    read();
+    addEventListener("scroll", read, { passive: true });
+    addEventListener("resize", read);
+    return () => {
+      removeEventListener("scroll", read);
+      removeEventListener("resize", read);
+    };
+  }, [pathname]);
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
+    addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
+      removeEventListener("keydown", onKey);
     };
   }, [open]);
 
-  const linkClass = (to: string) => ({ isActive }: { isActive: boolean }) => {
-    const active = to.includes("#") ? pathname === "/" && hash === to.slice(1) : isActive;
-    return active ? "text-white" : "text-soft hover:text-white";
-  };
+  const lime = pathname === "/" && overHero && !open;
+  const isActive = (to: string, active: boolean) => (to.includes("#") ? pathname === "/" && hash === to.slice(1) : active);
+  const linkClass = (to: string) => ({ isActive: a }: { isActive: boolean }) =>
+    `font-semibold transition-opacity hover:opacity-100 ${isActive(to, a) ? (lime ? "underline decoration-2 underline-offset-8" : "text-brand") : lime ? "opacity-100 hover:underline underline-offset-8 decoration-2" : "opacity-80"}`;
 
   return (
     <div className="site min-h-screen w-full bg-ink">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand focus:px-5 focus:py-3 focus:font-bold focus:text-ink">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-ink focus:px-5 focus:py-3 focus:font-bold focus:text-brand">
         Skip to content
       </a>
 
-      <div className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-ink/90 backdrop-blur-lg">
-        <div className="flex items-center justify-between px-6 py-4 md:px-8">
-          <Link to="/" aria-label="BySoban home">
-            <img src={logoImg} alt="BySoban" width={97} height={32} className="block h-8 w-auto" />
+      <div
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${lime ? "on-lime text-ink" : "text-white"} ${
+          open ? "bg-transparent" : lime ? (scrolled ? "bg-brand" : "bg-transparent") : "bg-ink"
+        }`}
+      >
+        <div className="mx-auto grid h-[72px] grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[1fr_auto_1fr] md:px-10">
+          <Link to="/" aria-label="BySoban home" className="justify-self-start">
+            <img src={logoImg} alt="BySoban" width={97} height={32} className={`block h-8 w-auto ${lime ? "brightness-0" : ""}`} />
           </Link>
-
-          <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
-            {links.map((l) => (
-              <NavLink key={l.to} to={l.to} className={(s) => `text-[0.9rem] font-medium transition-colors ${linkClass(l.to)(s)}`}>
-                {l.name}
-              </NavLink>
-            ))}
+          <nav aria-label="Main" className={`hidden items-center gap-10 transition-opacity md:flex ${open ? "invisible opacity-0" : ""}`}>
+            {links.map((l) => <NavLink key={l.to} to={l.to} className={linkClass(l.to)}>{l.name}</NavLink>)}
           </nav>
-
-          <div className="flex items-center gap-3">
-            <Link to="/contact" className="rounded-full bg-brand px-5 py-2.5 text-[0.85rem] font-bold text-ink transition-colors hover:bg-[#d6f872]">
-              Let’s talk
-            </Link>
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen(!open)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white md:hidden"
-            >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d={open ? "M5 5l10 10M15 5L5 15" : "M3 7h14M3 13h14"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </button>
-          </div>
+          <button
+            ref={toggle}
+            type="button"
+            aria-expanded={open}
+            aria-controls="menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(!open)}
+            className="-mr-2 flex h-12 w-14 cursor-pointer flex-col items-center justify-center gap-[9px] justify-self-end"
+          >
+            <span className={`h-[2.5px] w-9 bg-current transition-transform duration-300 ${open ? "translate-y-[5.75px] rotate-45" : ""}`} />
+            <span className={`h-[2.5px] w-9 bg-current transition-transform duration-300 ${open ? "-translate-y-[5.75px] -rotate-45" : ""}`} />
+          </button>
         </div>
-
-        <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="h-[calc(100dvh-77px)] overflow-y-auto border-t border-white/5 bg-ink px-6 py-6 md:hidden">
-          <ul>
-            {[{ name: "Home", to: "/" }, ...links, { name: "Contact", to: "/contact" }].map((l) => (
-              <li key={l.to} className="border-b border-line">
-                <Link to={l.to} onClick={() => setOpen(false)} className="block py-5 text-2xl font-bold tracking-tight text-white">
-                  {l.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
 
+      <div id="menu" className={`menu fixed inset-0 z-40 overflow-y-auto bg-card ${open ? "open" : ""}`}>
+        <div className="grid min-h-full gap-12 px-5 pb-10 pt-28 md:px-10 lg:grid-cols-[1fr_22rem] lg:items-end lg:gap-20">
+          <nav aria-label="Menu">
+            <ul>
+              {[{ name: "Home", to: "/" }, ...links, { name: "Contact", to: "/contact" }].map((l) => (
+                <li key={l.to} className="border-b border-line">
+                  <Link to={l.to} onClick={() => setOpen(false)} className="group title flex items-center justify-between py-3 text-[clamp(2.4rem,min(8vw,11svh),6rem)] text-white transition-colors hover:text-brand">
+                    <span className="transition-transform duration-300 group-hover:translate-x-4">{l.name}</span>
+                    <svg className="h-6 w-6 transition-transform duration-300 group-hover:rotate-90 md:h-8 md:w-8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 1v18M1 10h18" stroke="currentColor" strokeWidth="1.4" /></svg>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="space-y-7 lg:pb-4">
+            <div>
+              <p className="text-soft">Email</p>
+              <a href={`mailto:${EMAIL}`} className="mt-1 block break-all text-lg font-semibold text-white hover:text-brand">{EMAIL}</a>
+            </div>
+            <div>
+              <p className="text-soft">Availability</p>
+              <p className="mt-1 text-lg font-semibold text-white">Open for new projects</p>
+            </div>
+            <ul className="flex flex-wrap gap-x-6 gap-y-3">
+              {social.map((s) => <li key={s.name}><a href={s.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-brand">{s.name}</a></li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {navigated.current && <div key={pathname} className="wipe" aria-hidden="true" />}
+
       <main id="main">
-        <Outlet />
+        <Outlet key={pathname} />
       </main>
 
       <Footer />
+      <Cursor />
       <ScrollRestoration />
     </div>
   );
