@@ -284,6 +284,11 @@ html {
   transition: background-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s;
 }
 
+.step-dark {
+  background-color: #080808;
+  background-image: linear-gradient(#fff, #fff);
+}
+
 @media (hover: hover) {
   .step:hover {
     background-size: 100% 100%;

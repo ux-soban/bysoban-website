@@ -55,12 +55,12 @@ export function Label({ children, className = "text-soft" }: { children: ReactNo
 }
 
 /** Section opening: name on the left, big two-tone headline offset to the right. */
-export function SectionHead({ label, text, muted, children }: { label: string; text: string; muted?: string; children?: ReactNode }) {
+export function SectionHead({ label, text, muted, onLime = false, children }: { label: string; text: string; muted?: string; onLime?: boolean; children?: ReactNode }) {
   return (
     <div className="grid gap-x-10 gap-y-7 lg:grid-cols-12">
-      <Label className="self-start text-soft lg:col-span-3 lg:pt-4">{label}</Label>
+      <Label className={`self-start lg:col-span-3 lg:pt-4 ${onLime ? "text-ink [&_.slash]:text-ink" : "text-soft"}`}>{label}</Label>
       <div className="lg:col-span-9">
-        <Title text={text} muted={muted} className="max-w-[17ch] text-[clamp(2.3rem,5.6vw,5.2rem)] text-white" />
+        <Title text={text} muted={muted} mutedClass={onLime ? "text-[#5c7612]" : undefined} className={`max-w-[17ch] text-[clamp(2.3rem,5.6vw,5.2rem)] ${onLime ? "text-ink" : "text-white"}`} />
         {children}
       </div>
     </div>
@@ -221,15 +221,15 @@ export function FaqSection({ faqs, muted = "answered", text = "Questions,", onCo
   );
 }
 
-export function ProcessSection({ className = "bg-panel" }: { className?: string }) {
+export function ProcessSection() {
   return (
-    <section className={`py-24 md:py-36 ${className}`}>
+    <section className="on-lime bg-brand py-24 md:py-36">
       <Container>
-        <SectionHead label="Process" text="How we’ll" muted="work together" />
+        <SectionHead onLime label="Process" text="How we’ll" muted="work together" />
         <ol className="mt-14 grid gap-2 sm:grid-cols-2 md:mt-20 lg:grid-cols-5">
           {process.map((step, i) => (
             <Reveal as="li" key={step.title} delay={i * 90} className="flex">
-              <div className="step group flex min-h-[13.5rem] sm:min-h-[17rem] w-full flex-col p-6 text-white lg:min-h-[24rem]">
+              <div className="step step-dark group flex min-h-[13.5rem] sm:min-h-[17rem] w-full flex-col p-6 text-white lg:min-h-[24rem]">
                 <span aria-hidden="true" className="flex gap-[0.42em] text-[2rem] text-brand transition-colors duration-300 group-hover:text-ink">
                   {Array.from({ length: i + 1 }, (_, n) => <span key={n} className="slash" />)}
                 </span>
