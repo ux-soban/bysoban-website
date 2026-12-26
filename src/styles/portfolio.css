@@ -241,18 +241,6 @@ html {
   transform: none;
 }
 
-/* Dark band with a lime glow rising from one corner */
-.glow {
-  background: radial-gradient(ellipse 60% 110% at 92% 100%, rgba(200, 240, 78, 0.22), transparent 70%) #101010;
-}
-
-.bar {
-  position: absolute;
-  border-radius: 999px;
-  rotate: 32deg;
-  background: linear-gradient(rgba(200, 240, 78, 0.2), rgba(200, 240, 78, 0.03));
-}
-
 .cursor-tag {
   position: fixed;
   left: 0;
@@ -332,7 +320,7 @@ html {
   transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
-/* Wipe between pages */
+/* Lime wipe between pages */
 @keyframes wipe {
   from { clip-path: inset(0); }
   to { clip-path: inset(0 0 100% 0); }
@@ -342,7 +330,7 @@ html {
   position: fixed;
   inset: 0;
   z-index: 45;
-  background: #161616;
+  background: #c8f04e;
   pointer-events: none;
   animation: wipe 0.65s cubic-bezier(0.7, 0, 0.2, 1) forwards;
 }

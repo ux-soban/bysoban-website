@@ -167,24 +167,24 @@ export function ContactSection({ selectedPackage, onPackageChange, projectType, 
   return (
     <section id="contact" className={asPage ? "pt-28 pb-10 md:pt-36" : "bg-ink pb-24 md:pb-36"}>
       <Container>
-        <div className="glow relative overflow-hidden p-3 md:p-6">
-          <span aria-hidden="true" className="bar -top-32 left-[2%] h-[46rem] w-40" />
-          <span aria-hidden="true" className="bar left-[20%] top-40 h-[46rem] w-40" />
+        <div className="on-lime relative overflow-hidden bg-brand p-3 md:p-6">
+          <span aria-hidden="true" className="absolute -top-32 left-[2%] h-[46rem] w-40 rotate-[32deg] rounded-full bg-[#b9e23c]" />
+          <span aria-hidden="true" className="absolute left-[20%] top-40 h-[46rem] w-40 rotate-[32deg] rounded-full bg-[#b9e23c]" />
 
           <div className="relative grid gap-10 lg:grid-cols-12">
-            <div className="flex flex-col px-3 pb-2 pt-8 text-white md:px-6 lg:col-span-6 lg:py-10">
+            <div className="flex flex-col px-3 pb-2 pt-8 text-ink md:px-6 lg:col-span-6 lg:py-10">
               <Title
                 as={asPage ? "h1" : "h2"}
-                text={asPage ? "Hire a UI/UX designer" : "Let’s build"}
-                muted={asPage ? "for your next project" : "something great"}
-                mutedClass="text-brand"
+                text={asPage ? "Hire a UI/UX designer" : "Let’s build something great"}
+                muted={asPage ? "for your next project" : undefined}
+                mutedClass="text-[#5c7612]"
                 className="max-w-[11ch] text-[clamp(2.6rem,6vw,5.8rem)]"
               />
-              <p className="mt-8 max-w-[40ch] text-lg leading-relaxed text-[#c4c4c4]">
+              <p className="mt-8 max-w-[40ch] text-lg font-medium leading-relaxed">
                 Tell me about your project, or just the idea you have so far. You’ll hear back from me within 24 hours.
               </p>
               <div className="mt-12 lg:mt-auto">
-                <p className="text-soft">Prefer email?</p>
+                <p className="font-medium">Prefer email?</p>
                 <a href={`mailto:${EMAIL}`} className="mt-1 inline-block break-all text-[clamp(1.1rem,2vw,1.6rem)] font-bold tracking-[-0.03em] underline decoration-2 underline-offset-4 hover:no-underline">{EMAIL}</a>
               </div>
             </div>
@@ -240,9 +240,9 @@ export function ContactSection({ selectedPackage, onPackageChange, projectType, 
                 {status === "success" && <p className="font-semibold text-brand">Message sent. I’ll get back to you within 24 hours.</p>}
                 {status === "error" && <p className="font-semibold text-[#ff8f8f]">That didn’t send. Please try again or email me directly.</p>}
               </div>
-              <button type="button" onClick={handleSubmit} disabled={status === "sending"} className="group flex w-full cursor-pointer items-center justify-between bg-brand p-1.5 pl-5 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-70">
+              <button type="button" onClick={handleSubmit} disabled={status === "sending"} className="group flex w-full cursor-pointer items-center justify-between bg-white p-1.5 pl-5 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-70">
                 {status === "sending" ? "Sending…" : "Send message"}
-                <ArrowTile className="h-11 w-11 bg-ink text-brand" />
+                <ArrowTile className="h-11 w-11 bg-brand text-ink" />
               </button>
             </Reveal>
           </div>

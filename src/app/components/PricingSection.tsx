@@ -55,7 +55,7 @@ const HIDDEN = ["1 month support", "User testing session", "Priority delivery"];
 
 export function PricingSection({ onSelectPackage }: { onSelectPackage: (pkg: string) => void }) {
   return (
-    <section id="pricing" className="bg-panel py-24 md:py-36">
+    <section id="pricing" className="bg-ink py-24 md:py-36">
       <Container>
         <SectionHead label="Pricing" text="Simple plans," muted="clear prices">
           <p className="mt-8 max-w-[48ch] text-lg leading-relaxed text-soft">Pay once per project. Pick the package that fits your number of screens, and I’ll take it from there.</p>
@@ -83,7 +83,7 @@ export function PricingSection({ onSelectPackage }: { onSelectPackage: (pkg: str
                   </ul>
                   <button
                     type="button"
-                    className={`group mt-auto flex w-full cursor-pointer items-center justify-between p-1.5 pl-5 font-bold ${lime ? "bg-ink text-white" : "bg-[#262626] text-white"}`}
+                    className={`group mt-auto flex w-full cursor-pointer items-center justify-between p-1.5 pl-5 font-bold ${lime ? "bg-ink text-white" : "bg-white text-ink"}`}
                     onClick={() => {
                       onSelectPackage(`${plan.name} — ${plan.price}`);
                       document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });

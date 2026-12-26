@@ -33,7 +33,7 @@ export function Root() {
 
   useEffect(() => setOpen(false), [key]);
 
-  // Clear over the top of the page, solid once scrolled.
+  // The header is clear over the top of the home page hero, solid everywhere else.
   useEffect(() => {
     const read = () => setScrolled(scrollY > 30);
     read();
@@ -58,7 +58,7 @@ export function Root() {
 
   const isActive = (to: string, active: boolean) => (to.includes("#") ? pathname === "/" && hash === to.slice(1) : active);
   const linkClass = (to: string) => ({ isActive: a }: { isActive: boolean }) =>
-    `font-semibold transition-opacity hover:opacity-100 ${isActive(to, a) ? "text-brand" : "opacity-85"}`;
+    `font-semibold transition-opacity hover:opacity-100 ${isActive(to, a) ? "text-brand" : "opacity-80"}`;
 
   return (
     <div className="site min-h-screen w-full bg-ink">
@@ -67,7 +67,7 @@ export function Root() {
       </a>
 
       <div
-        className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${scrolled && !open ? "bg-ink" : "bg-transparent"}`}
+        className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${open || (pathname === "/" && !scrolled) ? "bg-transparent" : "bg-ink"}`}
       >
         <div className="mx-auto grid h-[72px] grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[1fr_auto_1fr] md:px-10">
           <Link to="/" aria-label="BySoban home" className="justify-self-start">

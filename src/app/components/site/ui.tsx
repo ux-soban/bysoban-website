@@ -28,14 +28,15 @@ export function ArrowTile({ className = "h-9 w-9 bg-brand text-ink" }: { classNa
 }
 
 const looks = {
-  solid: { box: "bg-brand text-ink", tile: "h-9 w-9 bg-ink text-brand" },
+  dark: { box: "bg-white text-ink", tile: "h-9 w-9 bg-brand text-ink" },
   quiet: { box: "bg-[#1f1f1f] text-white", tile: "h-9 w-9 bg-white text-ink" },
+  lime: { box: "bg-ink text-white", tile: "h-9 w-9 bg-brand text-ink" },
 };
 
-export const buttonClass = (look: keyof typeof looks = "solid") =>
+export const buttonClass = (look: keyof typeof looks = "dark") =>
   `group inline-flex items-center justify-between gap-6 p-1.5 pl-5 text-[0.95rem] font-bold ${looks[look].box}`;
 
-export function Button({ to, children, look = "solid" }: { to: string; children: ReactNode; look?: keyof typeof looks }) {
+export function Button({ to, children, look = "dark" }: { to: string; children: ReactNode; look?: keyof typeof looks }) {
   return (
     <Link to={to} className={buttonClass(look)}>
       {children}
@@ -244,16 +245,16 @@ export function ProcessSection() {
   );
 }
 
-export function CtaBand({ text = "Have a project", muted = "in mind?", body = "Tell me what you’re building. I’ll reply within 24 hours with ideas and the package that fits.", to = "/contact" }: { text?: string; muted?: string; body?: string; to?: string }) {
+export function CtaBand({ text = "Have a project in mind?", body = "Tell me what you’re building. I’ll reply within 24 hours with ideas and the package that fits.", to = "/contact" }: { text?: string; body?: string; to?: string }) {
   return (
-    <section className="glow relative overflow-hidden py-24 text-white md:py-32">
-      <span aria-hidden="true" className="bar -top-40 right-[12%] hidden h-[34rem] w-32 md:block" />
-      <span aria-hidden="true" className="bar right-[2%] top-24 hidden h-[34rem] w-32 md:block" />
+    <section className="on-lime relative overflow-hidden bg-brand py-24 text-ink md:py-32">
+      <span aria-hidden="true" className="absolute -top-40 right-[12%] hidden h-[34rem] w-32 rotate-[32deg] rounded-full bg-[#b9e23c] md:block" />
+      <span aria-hidden="true" className="absolute right-[2%] top-24 hidden h-[34rem] w-32 rotate-[32deg] rounded-full bg-[#b9e23c] md:block" />
       <Container className="relative">
-        <Title text={text} muted={muted} mutedClass="text-brand" className="max-w-[12ch] text-[clamp(2.6rem,7.4vw,7rem)] text-white" />
+        <Title text={text} className="max-w-[12ch] text-[clamp(2.6rem,7.4vw,7rem)] text-ink" />
         <div className="mt-12 flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-[42ch] text-lg leading-relaxed text-soft">{body}</p>
-          <Button to={to}>Start a project</Button>
+          <p className="max-w-[42ch] text-lg font-medium leading-relaxed">{body}</p>
+          <Button to={to} look="lime">Start a project</Button>
         </div>
       </Container>
     </section>
