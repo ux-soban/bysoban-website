@@ -1,4 +1,4 @@
-import { AboutGrid } from "../components/AboutSection";
+import { AboutPoster } from "../components/AboutPoster";
 import { Reveal } from "../components/site/motion";
 import { Button, Container, CtaBand, PageHead, ProcessSection, SectionHead } from "../components/site/ui";
 
@@ -21,7 +21,7 @@ export function AboutPage() {
         <Button to="/work" look="quiet">See my work</Button>
       </PageHead>
 
-      <Container className="pb-24 md:pb-36"><AboutGrid link={false} /></Container>
+      <AboutPoster link={false} />
 
       <ProcessSection />
 

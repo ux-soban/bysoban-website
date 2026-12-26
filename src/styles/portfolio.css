@@ -96,6 +96,225 @@ html {
   animation: sharpen 0.9s ease backwards;
 }
 
+/* ---------- About poster ---------- */
+.about {
+  --u: 1vw;
+  --photo: 132vw;
+  position: relative;
+  overflow: hidden;
+  background: #080808;
+  color: #fff;
+}
+
+.about-stage {
+  position: relative;
+  height: 150vw;
+}
+
+.about-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 46% 52% at 50% 56%, rgba(200, 240, 78, 0.34), rgba(200, 240, 78, 0.09) 58%, transparent 80%);
+}
+
+.about-line {
+  position: absolute;
+  left: 0;
+  display: flex;
+  width: max-content;
+  font-size: 27vw;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: marquee-scroll 46s linear infinite;
+}
+
+.about-line > span { display: flex; align-items: center; }
+.about-line .slash { margin-inline: 0.16em 0.22em; color: #c8f04e; font-size: 0.8em; }
+.about-line.is-top { top: 6vw; }
+.about-line.is-low { top: 92vw; animation-direction: reverse; animation-duration: 54s; }
+
+.about-photo {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: var(--photo);
+  width: auto;
+  max-width: none;
+  translate: -50% 0;
+}
+
+/* The same moving line in lime, visible only where it crosses the portrait */
+.about-front {
+  position: absolute;
+  inset: 0;
+  color: #c8f04e;
+  -webkit-mask: var(--about-cutout) 50% 100% / auto var(--photo) no-repeat;
+  mask: var(--about-cutout) 50% 100% / auto var(--photo) no-repeat;
+}
+
+.about-front .slash { color: #fff; }
+
+.about-fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(transparent, #080808);
+}
+
+.about-notes {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: -7vw;
+  padding: 0 1.25rem 1rem;
+}
+
+.about-card.is-place,
+.about-card.is-belief,
+.about-chips { grid-column: 1 / -1; }
+
+.about-tilt {
+  position: relative;
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: 1.4rem;
+  background: #161812;
+  border: 1px solid #34382a;
+}
+
+.is-years .about-tilt { background: #c8f04e; border-color: #c8f04e; color: #080808; }
+.is-belief .about-tilt { background: #f4f6ec; border-color: #f4f6ec; color: #080808; }
+
+.about-big { font-size: 4.2rem; line-height: 0.95; }
+.about-mid { font-size: 1.8rem; line-height: 1; }
+
+.about-live {
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 99px;
+  background: #c8f04e;
+  animation: about-pulse 2s ease-out infinite;
+}
+
+@keyframes about-pulse {
+  from { box-shadow: 0 0 0 0 rgba(200, 240, 78, 0.6); }
+  to { box-shadow: 0 0 0 0.45em rgba(200, 240, 78, 0); }
+}
+
+.about-arrow { display: none; }
+
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.about-chip > span {
+  display: block;
+  padding: 0.6em 1.1em;
+  border-radius: 99px;
+  background: #262b17;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip-1 > span, .chip-5 > span { background: #c8f04e; color: #080808; }
+.chip-3 > span { background: #fff; color: #080808; }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .about { --photo: 104vw; }
+  .about-stage { height: 118vw; }
+  .about-line { font-size: 22vw; }
+  .about-line.is-low { top: 74vw; }
+  .about-notes { padding-inline: 2.5rem; }
+  .about-card.is-place, .about-card.is-belief { grid-column: auto; }
+}
+
+/* Desktop: everything sits on one poster, sized in --u */
+@media (min-width: 1024px) {
+  .about {
+    --u: min(1vw, 17.5px);
+    --photo: calc(var(--u) * 56);
+    height: calc(var(--u) * 64);
+    font-size: clamp(0.84rem, calc(var(--u) * 1.18), 1.2rem);
+  }
+  .about-stage { height: 100%; }
+  .about-line { font-size: calc(var(--u) * 14); }
+  .about-line.is-top { top: calc(var(--u) * 5.5); }
+  .about-line.is-low { top: calc(var(--u) * 36.5); }
+
+  .about-notes {
+    position: absolute;
+    inset: 0;
+    left: 50%;
+    display: block;
+    width: min(100%, calc(var(--u) * 100));
+    margin: 0;
+    padding: 0;
+    translate: -50% 0;
+  }
+  .about-card { position: absolute; }
+  .about-card.is-years { left: calc(var(--u) * 5); top: calc(var(--u) * 20.5); width: calc(var(--u) * 23); rotate: -5deg; }
+  .about-card.is-reply { right: calc(var(--u) * 5); top: calc(var(--u) * 21); width: calc(var(--u) * 21); rotate: 5deg; }
+  .about-card.is-place { left: calc(var(--u) * 4); top: calc(var(--u) * 49.5); width: calc(var(--u) * 24); rotate: 3deg; }
+  .about-card.is-belief { right: calc(var(--u) * 4); top: calc(var(--u) * 49.5); width: calc(var(--u) * 23); rotate: -4deg; }
+
+  .about-tilt {
+    padding: calc(var(--u) * 1.6);
+    transform: perspective(900px)
+      translate3d(calc(var(--mx, 0) * var(--depth) * 1px), calc(var(--my, 0) * var(--depth) * 0.6px), 0)
+      rotateX(calc(var(--my, 0) * -5deg)) rotateY(calc(var(--mx, 0) * 7deg));
+  }
+  .is-years .about-tilt { display: flex; align-items: center; gap: calc(var(--u) * 1.4); }
+  .about-big { font-size: calc(var(--u) * 7); }
+  .about-mid { font-size: calc(var(--u) * 2.9); }
+
+  .about-arrow {
+    position: absolute;
+    display: block;
+    width: calc(var(--u) * 7.5);
+    stroke: #c8f04e;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .about-arrow.to-right { left: 102%; top: 12%; }
+  .about-arrow.to-left { right: 102%; top: 40%; }
+  .about-arrow path { stroke-dasharray: 1; }
+  .js .rise .about-arrow path { stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s ease 0.6s; }
+  .js .rise .about-arrow path + path { transition: stroke-dashoffset 0.35s ease 1.4s; }
+  .js .rise.in .about-arrow path { stroke-dashoffset: 0; }
+
+  .about-chips { position: absolute; inset: 0; pointer-events: none; }
+  .js .about-chips.rise { opacity: 1; transform: none; }
+  .about-chip {
+    position: absolute;
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+  }
+  .about-chip.held { cursor: grabbing; z-index: 3; }
+  .about-chip > span { box-shadow: 0 0.6em 1.6em rgba(0, 0, 0, 0.45); }
+  .chip-1 { left: 33%; top: 81%; rotate: -8deg; }
+  .chip-2 { left: 42.5%; top: 79.5%; rotate: 5deg; }
+  .chip-3 { left: 55%; top: 81.5%; rotate: -4deg; }
+  .chip-4 { left: 31.5%; top: 89%; rotate: 6deg; }
+  .chip-5 { left: 43%; top: 88.5%; rotate: -5deg; }
+  .chip-6 { left: 57%; top: 89.5%; rotate: 7deg; }
+  .js .about-chips:not(.in) .about-chip > span { opacity: 0; }
+  .about-chips.in .about-chip > span { animation: about-fall 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+}
+
+@keyframes about-fall {
+  from { opacity: 0; transform: translateY(-22em) rotate(-24deg); }
+}
+
 /* ---------- Project shots ---------- */
 .project-shot {
   overflow: hidden;
@@ -347,6 +566,7 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .wipe,
+  .about *,
   .hero * {
     animation: none !important;
   }

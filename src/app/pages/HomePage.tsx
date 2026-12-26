@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { AboutSection, StatementSection } from "../components/AboutSection";
+import { AboutPoster } from "../components/AboutPoster";
+import { StatementSection } from "../components/AboutSection";
 import { ContactSection } from "../components/ContactSection";
 import { HeroSection } from "../components/HeroSection";
 import { MarqueeStrip } from "../components/MarqueeStrip";
@@ -18,7 +19,7 @@ export function HomePage() {
       <MarqueeStrip />
       <div id="about">
         <StatementSection />
-        <AboutSection />
+        <AboutPoster />
       </div>
       <PortfolioSection />
       <div id="services" className="bg-panel"><ServicesSection /></div>
