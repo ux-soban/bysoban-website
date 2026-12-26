@@ -61,7 +61,7 @@ export function HeroSection() {
       <span aria-hidden="true" className="hero-slash left-[60%] top-[6%] h-[92%] w-[13vw] min-w-20 bg-[#b9e23c]" style={{ animationDelay: "120ms" }} />
 
       <p className="hero-name"><Name /></p>
-      <img src={cutout} alt="Soban Saeed, UI/UX designer" width={962} height={1240} {...{ fetchpriority: "high" }} className="hero-portrait sharpen" />
+      <img src={cutout} alt="Soban Saeed, UI/UX designer" width={960} height={1240} {...{ fetchpriority: "high" }} className="hero-portrait sharpen" />
       <div aria-hidden="true" className="hero-name-front pointer-events-none absolute inset-0">
         <div className="hero-name"><Name /></div>
       </div>

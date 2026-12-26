@@ -27,7 +27,7 @@ export function AboutGrid({ link = true }: { link?: boolean }) {
         <p className="max-w-[26ch] text-lg font-semibold leading-snug">Years designing SaaS platforms, mobile apps and websites</p>
       </Reveal>
       <Reveal delay={80} className="relative min-h-[28rem] overflow-hidden bg-card lg:col-span-5 lg:row-span-2">
-        <img src={sobanPhoto} alt="Soban Saeed, UI/UX designer based in Pakistan" width={1680} height={1119} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover grayscale transition-[filter] duration-700 hover:grayscale-0" />
+        <img src={sobanPhoto} alt="Soban Saeed, UI/UX designer based in Pakistan" width={1680} height={1119} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       </Reveal>
       <Reveal delay={160} className="flex min-h-56 flex-col justify-between bg-card p-7 lg:col-span-3">
         <p className="title text-[clamp(2.6rem,4vw,3.8rem)] text-white">24 hours</p>

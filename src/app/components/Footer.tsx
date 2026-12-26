@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { services } from "../../content/services";
 import { social } from "../../content/social";
@@ -13,29 +12,16 @@ const pageLinks = [
   { name: "FAQ", to: "/#faq" },
 ];
 
-/** Giant contact link with the two logo bars as glass sliding over the lettering. */
+/** Giant contact link. The logo bars sit behind the lettering, never over it. */
 function GetInTouch() {
-  const ref = useRef<HTMLAnchorElement>(null);
-  useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
-    const el = ref.current!;
-    const [a, b] = el.querySelectorAll<HTMLElement>(".glass");
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      a.style.translate = `${x * 160}px ${y * 50}px`;
-      b.style.translate = `${x * -110}px ${y * -50}px`;
-    };
-    el.addEventListener("pointermove", move);
-    return () => el.removeEventListener("pointermove", move);
-  }, []);
   return (
-    <Link ref={ref} to="/contact" data-cursor="Start a project" className="relative block py-[9vw] text-center">
-      <span className="whitespace-nowrap text-[15.2vw] font-bold leading-none tracking-[-0.07em] [word-spacing:0.1em] text-white">Get in touch</span>
-      <span aria-hidden="true" className="glass left-[39%] top-[2%] h-[74%] w-[7.5vw]" />
-      <span aria-hidden="true" className="glass left-[52%] top-[24%] h-[74%] w-[7.5vw]" />
-    </Link>
+    <div className="relative py-[8vw]">
+      <span aria-hidden="true" className="absolute left-[37%] top-[4%] h-[78%] w-[8vw] rotate-[32deg] rounded-full bg-[#1b2010]" />
+      <span aria-hidden="true" className="absolute left-[53%] top-[18%] h-[78%] w-[8vw] rotate-[32deg] rounded-full bg-[#1b2010]" />
+      <Link to="/contact" data-cursor="Start a project" className="relative mx-auto block w-fit whitespace-nowrap text-[15.2vw] font-bold leading-none tracking-[-0.07em] text-white transition-colors duration-300 [word-spacing:0.1em] hover:text-brand">
+        Get in touch
+      </Link>
+    </div>
   );
 }
 
