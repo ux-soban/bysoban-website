@@ -55,10 +55,11 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section ref={ref} className="hero on-lime relative overflow-hidden" style={{ "--cutout": `url("${cutout}")` } as CSSProperties}>
+    <section ref={ref} className="hero relative overflow-hidden" style={{ "--cutout": `url("${cutout}")` } as CSSProperties}>
       <div aria-hidden="true" className="hero-lines absolute inset-0" />
-      <span aria-hidden="true" className="hero-slash left-[24%] top-[-14%] h-[92%] w-[13vw] min-w-20 bg-[#b9e23c]" />
-      <span aria-hidden="true" className="hero-slash left-[60%] top-[6%] h-[92%] w-[13vw] min-w-20 bg-[#b9e23c]" style={{ animationDelay: "120ms" }} />
+      <div aria-hidden="true" className="hero-glow absolute inset-0" />
+      <span aria-hidden="true" className="hero-slash left-[24%] top-[-14%] h-[92%] w-[13vw] min-w-20" />
+      <span aria-hidden="true" className="hero-slash left-[60%] top-[6%] h-[92%] w-[13vw] min-w-20" style={{ animationDelay: "120ms" }} />
 
       <p className="hero-name"><Name /></p>
       <img src={cutout} alt="Soban Saeed, UI/UX designer" width={960} height={1240} {...{ fetchpriority: "high" }} className="hero-portrait sharpen" />
@@ -67,22 +68,22 @@ export function HeroSection() {
       </div>
 
       <div className="absolute left-5 top-24 right-5 lg:right-auto lg:left-10 lg:top-[27%] lg:max-w-[17rem] xl:max-w-[21rem]">
-        <h1 className="sharpen max-w-[13em] text-[1.6rem] sm:text-[2.6rem] lg:text-[1.6rem] font-bold uppercase leading-[1.04] tracking-[-0.045em] xl:text-[2rem]" style={{ animationDelay: "500ms" }}>
+        <h1 className="sharpen max-w-[13em] text-white text-[1.6rem] sm:text-[2.6rem] lg:text-[1.6rem] font-bold uppercase leading-[1.04] tracking-[-0.045em] xl:text-[2rem]" style={{ animationDelay: "500ms" }}>
           UI/UX design for SaaS, mobile apps and websites
         </h1>
-        <p className="sharpen mt-5 hidden max-w-[17rem] font-medium leading-relaxed lg:block" style={{ animationDelay: "620ms" }}>
+        <p className="sharpen mt-5 hidden max-w-[17rem] font-medium leading-relaxed text-[#c4c4c4] lg:block" style={{ animationDelay: "620ms" }}>
           I help startups and agencies turn complex workflows into clear interfaces.
         </p>
       </div>
 
-      <div className="absolute right-10 top-[21%] hidden w-[clamp(9rem,min(17vw,26svh),17rem)] flex-col gap-3 lg:flex">
+      <div className="absolute z-10 right-10 top-[21%] hidden w-[clamp(9rem,min(17vw,26svh),17rem)] flex-col gap-3 lg:flex">
         <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="Open on Behance" className="sharpen block rotate-3 bg-white p-2.5 transition-transform duration-500 hover:rotate-0" style={{ animationDelay: "700ms" }}>
           <div className="relative aspect-[5/6] overflow-hidden bg-ink">
             {projects.map((p, i) => (
               <img key={p.slug} src={p.crop ?? p.image} alt="" loading={i ? "lazy" : "eager"} className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${i === shown ? "opacity-100" : "opacity-0"}`} />
             ))}
           </div>
-          <span className="mt-2.5 flex justify-between gap-2 text-[0.85rem] font-bold">
+          <span className="mt-2.5 flex justify-between gap-2 text-[0.85rem] font-bold text-ink">
             {project.name}
             <span className="font-medium text-[#555]">Behance</span>
           </span>
@@ -90,8 +91,8 @@ export function HeroSection() {
         </a>
       </div>
 
-      <Link to="/contact" className="group sharpen absolute left-5 top-[12.75rem] sm:top-[17rem] flex items-center gap-3 bg-ink p-1.5 text-white lg:left-auto lg:right-10 lg:top-auto lg:bottom-[calc(var(--name)*0.9+1.5rem)] lg:gap-4 lg:p-2" style={{ animationDelay: "800ms" }}>
-        <span className="hidden h-14 w-14 overflow-hidden bg-brand lg:block">
+      <Link to="/contact" className="group sharpen absolute z-10 left-5 top-[12.75rem] sm:top-[17rem] flex items-center gap-3 bg-[#1c1c1c] p-1.5 text-white lg:left-auto lg:right-10 lg:top-auto lg:bottom-[calc(var(--name)*0.9+1.5rem)] lg:gap-4 lg:p-2" style={{ animationDelay: "800ms" }}>
+        <span className="hidden h-14 w-14 overflow-hidden bg-[#3a4720] lg:block">
           <img src={cutout} alt="" className="w-[150%] max-w-none -translate-x-[18%]" />
         </span>
         <span className="pl-2 text-[0.9rem] font-bold leading-tight lg:pl-0 lg:pr-6">

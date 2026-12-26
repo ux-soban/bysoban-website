@@ -17,7 +17,6 @@ export function Root() {
   const { pathname, hash, key } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [overHero, setOverHero] = useState(true);
   const firstPath = useRef(pathname);
   const toggle = useRef<HTMLButtonElement>(null);
   const navigated = useRef(false);
@@ -34,21 +33,13 @@ export function Root() {
 
   useEffect(() => setOpen(false), [key]);
 
-  // The header is lime while it sits on the home page hero, dark everywhere else.
+  // Clear over the top of the page, solid once scrolled.
   useEffect(() => {
-    const read = () => {
-      const hero = document.querySelector<HTMLElement>(".hero");
-      setScrolled(scrollY > 30);
-      setOverHero(!!hero && scrollY < hero.offsetHeight - 72);
-    };
+    const read = () => setScrolled(scrollY > 30);
     read();
     addEventListener("scroll", read, { passive: true });
-    addEventListener("resize", read);
-    return () => {
-      removeEventListener("scroll", read);
-      removeEventListener("resize", read);
-    };
-  }, [pathname]);
+    return () => removeEventListener("scroll", read);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -65,10 +56,9 @@ export function Root() {
     };
   }, [open]);
 
-  const lime = pathname === "/" && overHero && !open;
   const isActive = (to: string, active: boolean) => (to.includes("#") ? pathname === "/" && hash === to.slice(1) : active);
   const linkClass = (to: string) => ({ isActive: a }: { isActive: boolean }) =>
-    `font-semibold transition-opacity hover:opacity-100 ${isActive(to, a) ? (lime ? "underline decoration-2 underline-offset-8" : "text-brand") : lime ? "opacity-100 hover:underline underline-offset-8 decoration-2" : "opacity-80"}`;
+    `font-semibold transition-opacity hover:opacity-100 ${isActive(to, a) ? "text-brand" : "opacity-85"}`;
 
   return (
     <div className="site min-h-screen w-full bg-ink">
@@ -77,13 +67,11 @@ export function Root() {
       </a>
 
       <div
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${lime ? "on-lime text-ink" : "text-white"} ${
-          open ? "bg-transparent" : lime ? (scrolled ? "bg-brand" : "bg-transparent") : "bg-ink"
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${scrolled && !open ? "bg-ink" : "bg-transparent"}`}
       >
         <div className="mx-auto grid h-[72px] grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[1fr_auto_1fr] md:px-10">
           <Link to="/" aria-label="BySoban home" className="justify-self-start">
-            <img src={logoImg} alt="BySoban" width={97} height={32} className={`block h-8 w-auto ${lime ? "brightness-0" : ""}`} />
+            <img src={logoImg} alt="BySoban" width={97} height={32} className="block h-8 w-auto" />
           </Link>
           <nav aria-label="Main" className={`hidden items-center gap-10 transition-opacity md:flex ${open ? "invisible opacity-0" : ""}`}>
             {links.map((l) => <NavLink key={l.to} to={l.to} className={linkClass(l.to)}>{l.name}</NavLink>)}

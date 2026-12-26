@@ -83,20 +83,20 @@ export function ServicePage() {
               ))}
             </ul>
           </div>
-          <Reveal className="on-lime self-start bg-brand p-7 text-ink md:p-9 lg:col-span-5">
+          <Reveal className="self-start bg-card p-7 text-white md:p-9 lg:col-span-5">
             <h2 className="text-2xl font-bold uppercase tracking-[-0.045em]">Packages</h2>
-            <ul className="mb-9 mt-6 border-t border-ink/25">
+            <ul className="mb-9 mt-6 border-t border-line">
               {plans.map((plan) => (
-                <li key={plan.id} className="flex items-center justify-between gap-4 border-b border-ink/25 py-5">
+                <li key={plan.id} className="flex items-center justify-between gap-4 border-b border-line py-5">
                   <span>
                     <span className="font-bold">{plan.name}</span>
-                    <span className="block font-medium">{plan.features.find((f) => f.startsWith("Up to"))}</span>
+                    <span className="block text-soft">{plan.features.find((f) => f.startsWith("Up to"))}</span>
                   </span>
-                  <span className="title text-[2.6rem]">{plan.price}</span>
+                  <span className="title text-[2.6rem] text-brand">{plan.price}</span>
                 </li>
               ))}
             </ul>
-            <Button to="/#pricing" look="lime">Compare packages</Button>
+            <Button to="/#pricing">Compare packages</Button>
           </Reveal>
         </Container>
       </section>

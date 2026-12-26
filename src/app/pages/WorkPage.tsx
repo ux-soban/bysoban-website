@@ -13,7 +13,7 @@ export function WorkPage() {
       <Container className="pb-28 md:pb-44">
         <WorkGrid projects={projects} heading="h2" detailed />
       </Container>
-      <CtaBand text="Want yours on this page?" />
+      <CtaBand text="Want yours" muted="on this page?" />
     </>
   );
 }

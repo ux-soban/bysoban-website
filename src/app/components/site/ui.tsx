@@ -28,15 +28,14 @@ export function ArrowTile({ className = "h-9 w-9 bg-brand text-ink" }: { classNa
 }
 
 const looks = {
-  dark: { box: "bg-white text-ink", tile: "h-9 w-9 bg-brand text-ink" },
+  solid: { box: "bg-brand text-ink", tile: "h-9 w-9 bg-ink text-brand" },
   quiet: { box: "bg-[#1f1f1f] text-white", tile: "h-9 w-9 bg-white text-ink" },
-  lime: { box: "bg-ink text-white", tile: "h-9 w-9 bg-brand text-ink" },
 };
 
-export const buttonClass = (look: keyof typeof looks = "dark") =>
+export const buttonClass = (look: keyof typeof looks = "solid") =>
   `group inline-flex items-center justify-between gap-6 p-1.5 pl-5 text-[0.95rem] font-bold ${looks[look].box}`;
 
-export function Button({ to, children, look = "dark" }: { to: string; children: ReactNode; look?: keyof typeof looks }) {
+export function Button({ to, children, look = "solid" }: { to: string; children: ReactNode; look?: keyof typeof looks }) {
   return (
     <Link to={to} className={buttonClass(look)}>
       {children}
@@ -56,12 +55,12 @@ export function Label({ children, className = "text-soft" }: { children: ReactNo
 }
 
 /** Section opening: name on the left, big two-tone headline offset to the right. */
-export function SectionHead({ label, text, muted, onLime = false, children }: { label: string; text: string; muted?: string; onLime?: boolean; children?: ReactNode }) {
+export function SectionHead({ label, text, muted, children }: { label: string; text: string; muted?: string; children?: ReactNode }) {
   return (
     <div className="grid gap-x-10 gap-y-7 lg:grid-cols-12">
-      <Label className={`self-start lg:col-span-3 lg:pt-4 ${onLime ? "text-ink [&_.slash]:text-ink" : "text-soft"}`}>{label}</Label>
+      <Label className="self-start text-soft lg:col-span-3 lg:pt-4">{label}</Label>
       <div className="lg:col-span-9">
-        <Title text={text} muted={muted} mutedClass={onLime ? "text-[#5c7612]" : undefined} className={`max-w-[17ch] text-[clamp(2.3rem,5.6vw,5.2rem)] ${onLime ? "text-ink" : "text-white"}`} />
+        <Title text={text} muted={muted} className="max-w-[17ch] text-[clamp(2.3rem,5.6vw,5.2rem)] text-white" />
         {children}
       </div>
     </div>
@@ -222,15 +221,15 @@ export function FaqSection({ faqs, muted = "answered", text = "Questions,", onCo
   );
 }
 
-export function ProcessSection() {
+export function ProcessSection({ className = "bg-panel" }: { className?: string }) {
   return (
-    <section className="on-lime bg-brand py-24 md:py-36">
+    <section className={`py-24 md:py-36 ${className}`}>
       <Container>
-        <SectionHead onLime label="Process" text="How we’ll" muted="work together" />
+        <SectionHead label="Process" text="How we’ll" muted="work together" />
         <ol className="mt-14 grid gap-2 sm:grid-cols-2 md:mt-20 lg:grid-cols-5">
           {process.map((step, i) => (
             <Reveal as="li" key={step.title} delay={i * 90} className="flex">
-              <div className="step step-dark group flex min-h-[13.5rem] sm:min-h-[17rem] w-full flex-col p-6 text-white lg:min-h-[24rem]">
+              <div className="step group flex min-h-[13.5rem] sm:min-h-[17rem] w-full flex-col p-6 text-white lg:min-h-[24rem]">
                 <span aria-hidden="true" className="flex gap-[0.42em] text-[2rem] text-brand transition-colors duration-300 group-hover:text-ink">
                   {Array.from({ length: i + 1 }, (_, n) => <span key={n} className="slash" />)}
                 </span>
@@ -245,16 +244,16 @@ export function ProcessSection() {
   );
 }
 
-export function CtaBand({ text = "Have a project in mind?", body = "Tell me what you’re building. I’ll reply within 24 hours with ideas and the package that fits.", to = "/contact" }: { text?: string; body?: string; to?: string }) {
+export function CtaBand({ text = "Have a project", muted = "in mind?", body = "Tell me what you’re building. I’ll reply within 24 hours with ideas and the package that fits.", to = "/contact" }: { text?: string; muted?: string; body?: string; to?: string }) {
   return (
-    <section className="on-lime relative overflow-hidden bg-brand py-24 text-ink md:py-32">
-      <span aria-hidden="true" className="absolute -top-40 right-[12%] hidden h-[34rem] w-32 rotate-[32deg] rounded-full bg-[#b9e23c] md:block" />
-      <span aria-hidden="true" className="absolute right-[2%] top-24 hidden h-[34rem] w-32 rotate-[32deg] rounded-full bg-[#b9e23c] md:block" />
+    <section className="glow relative overflow-hidden py-24 text-white md:py-32">
+      <span aria-hidden="true" className="bar -top-40 right-[12%] hidden h-[34rem] w-32 md:block" />
+      <span aria-hidden="true" className="bar right-[2%] top-24 hidden h-[34rem] w-32 md:block" />
       <Container className="relative">
-        <Title text={text} className="max-w-[12ch] text-[clamp(2.6rem,7.4vw,7rem)] text-ink" />
+        <Title text={text} muted={muted} mutedClass="text-brand" className="max-w-[12ch] text-[clamp(2.6rem,7.4vw,7rem)] text-white" />
         <div className="mt-12 flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-[42ch] text-lg font-medium leading-relaxed">{body}</p>
-          <Button to={to} look="lime">Start a project</Button>
+          <p className="max-w-[42ch] text-lg leading-relaxed text-soft">{body}</p>
+          <Button to={to}>Start a project</Button>
         </div>
       </Container>
     </section>

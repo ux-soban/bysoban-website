@@ -22,7 +22,7 @@ export function HomePage() {
       </div>
       <PortfolioSection />
       <div id="services" className="bg-panel"><ServicesSection /></div>
-      <ProcessSection />
+      <ProcessSection className="bg-ink" />
       <PricingSection onSelectPackage={setSelectedPackage} />
       <FaqSection faqs={homeFaqs} />
       <ContactSection selectedPackage={selectedPackage} onPackageChange={setSelectedPackage} />
