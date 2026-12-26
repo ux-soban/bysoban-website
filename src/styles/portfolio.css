@@ -200,6 +200,249 @@ html {
   background-position: -1px -1px;
 }
 
+/* The design canvas beside the portrait. Everything is sized in em from .kit,
+   and the cursor positions below follow from those sizes. */
+.kit {
+  --t: 12s;
+  position: absolute;
+  z-index: 2;
+  right: 2.5rem;
+  top: 20%;
+  width: 17em;
+  height: 22.3em;
+  font-size: clamp(13px, min(1.2vw, 2svh), 20px);
+  transform: translateX(calc(var(--px) * -0.5));
+}
+
+.kit-frame {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12.4em;
+  outline: 1.5px solid #c8f04e;
+}
+
+.kit-name {
+  position: absolute;
+  bottom: calc(100% + 0.5em);
+  left: 0;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: #c8f04e;
+}
+
+.kit-frame > b {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  background: #fff;
+  border: 1.5px solid #c8f04e;
+}
+
+.kit-frame > b:nth-of-type(1) { top: 0; left: 0; }
+.kit-frame > b:nth-of-type(2) { top: 0; right: 0; }
+.kit-frame > b:nth-of-type(3) { bottom: 0; left: 0; }
+.kit-frame > b:nth-of-type(4) { bottom: 0; right: 0; }
+
+.kit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3em;
+  height: 100%;
+  padding: 1.3em;
+  background: #181818;
+  color: #fff;
+  animation: kit-radius var(--t) infinite, kit-fill var(--t) infinite;
+}
+
+.kit-chip {
+  padding: 0.3em 0.8em;
+  font-size: 0.8em;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+}
+
+.kit-bars {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-inline: 1em;
+}
+
+.kit-bars i {
+  width: 1.05em;
+  border-radius: 99px;
+  background: #444;
+  transform: skewX(-14deg);
+  transform-origin: bottom;
+  animation: kit-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, kit-bar var(--t) infinite;
+}
+
+.kit-bars i:nth-child(5) {
+  background: #c8f04e;
+  animation-name: kit-grow, kit-peak;
+}
+
+.kit-panel {
+  position: absolute;
+  top: 13.5em;
+  left: -2em;
+  width: 12.2em;
+  padding: 1.1em;
+  background: #181818;
+  color: #c4c4c4;
+}
+
+.kit-panel p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.2em;
+  font-weight: 500;
+}
+
+.kit-track {
+  position: relative;
+  width: 5.6em;
+  height: 0.25em;
+  border-radius: 99px;
+  background: #3d3d3d;
+}
+
+.kit-track i {
+  position: absolute;
+  top: 50%;
+  left: 15%;
+  width: 1em;
+  height: 1em;
+  margin: -0.5em;
+  border-radius: 99px;
+  background: #c8f04e;
+  animation: kit-knob var(--t) infinite;
+}
+
+.kit-switch {
+  width: 2.4em;
+  height: 1.3em;
+  padding: 0.2em;
+  border-radius: 99px;
+  background: #3d3d3d;
+  animation: kit-switch var(--t) infinite;
+}
+
+.kit-switch i {
+  display: block;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 99px;
+  background: #fff;
+  animation: kit-flip var(--t) infinite;
+}
+
+.kit-dot {
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: 99px;
+  box-shadow: 0 0 0 1px #3d3d3d;
+}
+
+.kit-type {
+  position: absolute;
+  top: 13.5em;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 5.8em;
+  height: 8.8em;
+  padding: 0.9em;
+  background: #c8f04e;
+  color: #080808;
+}
+
+.kit-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(12.6em, 10em);
+  animation: kit-cursor var(--t) cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+
+.kit-cursor span {
+  position: absolute;
+  top: 1.35em;
+  left: 1.2em;
+  padding: 0.25em 0.7em;
+  font-size: 0.8em;
+  font-weight: 700;
+  background: #fff;
+  color: #080808;
+}
+
+@keyframes kit-cursor {
+  0%, 6% { transform: translate(12.6em, 10em); }
+  14%, 17% { transform: translate(4.2em, 17.8em); }
+  29%, 33% { transform: translate(8.2em, 17.8em); }
+  39%, 41% { transform: translate(7.9em, 15.7em); }
+  42% { transform: translate(7.9em, 15.7em) scale(0.82); }
+  43%, 48% { transform: translate(7.9em, 15.7em); }
+  56%, 70% { transform: translate(12.6em, 10em); }
+  76%, 78% { transform: translate(7.9em, 15.7em); }
+  79% { transform: translate(7.9em, 15.7em) scale(0.82); }
+  80%, 81% { transform: translate(7.9em, 15.7em); }
+  85%, 86% { transform: translate(8.2em, 17.8em); }
+  94% { transform: translate(4.2em, 17.8em); }
+  100% { transform: translate(12.6em, 10em); }
+}
+
+@keyframes kit-knob {
+  0%, 17% { left: 15%; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  29%, 86% { left: 86%; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  94%, 100% { left: 15%; }
+}
+
+@keyframes kit-radius {
+  0%, 17% { border-radius: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  29%, 86% { border-radius: 2.6em; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  94%, 100% { border-radius: 0; }
+}
+
+@keyframes kit-fill {
+  0%, 42% { background: #181818; color: #fff; }
+  45%, 79% { background: #c8f04e; color: #080808; }
+  82%, 100% { background: #181818; color: #fff; }
+}
+
+@keyframes kit-bar {
+  0%, 42% { background: #444; }
+  45%, 79% { background: #a3c93a; }
+  82%, 100% { background: #444; }
+}
+
+@keyframes kit-peak {
+  0%, 42% { background: #c8f04e; }
+  45%, 79% { background: #080808; }
+  82%, 100% { background: #c8f04e; }
+}
+
+@keyframes kit-switch {
+  0%, 42% { background: #3d3d3d; }
+  44%, 79% { background: #c8f04e; }
+  81%, 100% { background: #3d3d3d; }
+}
+
+@keyframes kit-flip {
+  0%, 42% { transform: none; background: #fff; }
+  44%, 79% { transform: translateX(1.1em); background: #080808; }
+  81%, 100% { transform: none; background: #fff; }
+}
+
+@keyframes kit-grow {
+  from { height: 0; }
+}
+
 /* ---------- Pieces ---------- */
 @keyframes marquee-scroll {
   to { transform: translateX(-50%); }

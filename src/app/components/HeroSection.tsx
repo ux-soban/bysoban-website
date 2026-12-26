@@ -1,8 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Link } from "react-router";
-import { projects } from "../../content/projects";
+import { useEffect, useRef, type CSSProperties } from "react";
 import cutout from "../../images/soban-cutout.webp";
-import { ArrowTile } from "./site/ui";
+import { HeroKit } from "./HeroKit";
 
 const NAME = ["Soban", "Saeed"];
 
@@ -24,8 +22,6 @@ function Name() {
 
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
-  const [shown, setShown] = useState(0);
-  const project = projects[shown];
 
   // The portrait shifts gently with the mouse, and the lime lettering stays locked to it.
   useEffect(() => {
@@ -46,12 +42,6 @@ export function HeroSection() {
       el.removeEventListener("pointermove", move);
       cancelAnimationFrame(frame);
     };
-  }, []);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setShown((n) => (n + 1) % projects.length), 2600);
-    return () => clearInterval(id);
   }, []);
 
   return (
@@ -76,31 +66,7 @@ export function HeroSection() {
         </p>
       </div>
 
-      <div className="absolute z-10 right-10 top-[21%] hidden w-[clamp(9rem,min(17vw,26svh),17rem)] flex-col gap-3 lg:flex">
-        <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="Open on Behance" className="sharpen block rotate-3 bg-white p-2.5 transition-transform duration-500 hover:rotate-0" style={{ animationDelay: "700ms" }}>
-          <div className="relative aspect-[5/6] overflow-hidden bg-ink">
-            {projects.map((p, i) => (
-              <img key={p.slug} src={p.crop ?? p.image} alt="" loading={i ? "lazy" : "eager"} className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${i === shown ? "opacity-100" : "opacity-0"}`} />
-            ))}
-          </div>
-          <span className="mt-2.5 flex justify-between gap-2 text-[0.85rem] font-bold text-ink">
-            {project.name}
-            <span className="font-medium text-[#555]">Behance</span>
-          </span>
-          <span className="sr-only">Opens in a new tab</span>
-        </a>
-      </div>
-
-      <Link to="/contact" className="group sharpen absolute z-10 left-5 top-[12.75rem] sm:top-[17rem] flex items-center gap-3 bg-[#1c1c1c] p-1.5 text-white lg:left-auto lg:right-10 lg:top-auto lg:bottom-[calc(var(--name)*0.9+1.5rem)] lg:gap-4 lg:p-2" style={{ animationDelay: "800ms" }}>
-        <span className="hidden h-14 w-14 overflow-hidden bg-[#3a4720] lg:block">
-          <img src={cutout} alt="" className="w-[150%] max-w-none -translate-x-[18%]" />
-        </span>
-        <span className="pl-2 text-[0.9rem] font-bold leading-tight lg:pl-0 lg:pr-6">
-          Let’s talk
-          <span className="mt-1 hidden font-medium text-soft lg:block">Open for new projects</span>
-        </span>
-        <ArrowTile className="h-9 w-9 self-end bg-brand text-ink" />
-      </Link>
+      <HeroKit />
     </section>
   );
 }
