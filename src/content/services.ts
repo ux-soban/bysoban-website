@@ -47,7 +47,7 @@ export const services: Service[] = [
       "An organized Figma source file for handover",
     ],
     workTitle: "Data-heavy screens I’ve designed",
-    projects: ["1invest", "v2gconnect"],
+    projects: ["anew", "v2gconnect"],
     faqs: [
       { q: "Can you redesign a SaaS product that’s already live?", a: "Yes. I start by going through the current product and the problems you’re seeing, then agree with you on which flows to redesign first. You don’t have to change everything at once." },
       { q: "Will my developers be able to work from the files?", a: "Yes. You get an organized Figma source file with components, styles and the main states of each screen, so your team can inspect and build from it." },

@@ -39,7 +39,7 @@ const rows: Row[] = [
   ["realtora", "Realtora", "Website", "Real estate website", "#5ba7a4", "Filterable listings, detailed property pages and easy ways to reach an agent."],
   ["brokerage-space", "Brokerage Space", "Website", "SaaS website for brokers", "#2b8a8a", "A landing page for an all-in-one platform covering transactions, CRM and CMS for real estate brokers."],
   ["kubefinance", "KubeFinance", "Mobile app", "Business finance app", "#8b46f5", "Balances, payment links, transactions and loyalty points for small businesses."],
-  ["anew", "Anew", "Dashboard", "Divorce planning dashboard", "#1c7a4a", "Finances, court filings and support groups brought together in one calm workspace."],
+  ["anew", "Anew", "Dashboard", "Divorce planning dashboard", "#1c7a4a", "Finances, court filings and support groups brought together in one calm workspace.", { crop: "anew-a" }],
   ["kugula", "Kugula", "Mobile app", "Marketplace app", "#e11d3a", "Cars, homes, electronics and jobs in one marketplace, with uploads and order updates."],
   ["brokerspc-john", "BrokerSpc John", "Website", "Luxury realtor website", "#c8f04e", "A dark, editorial site for a realtor with a curated collection of homes.", { isDark: true }],
   ["space-visualizer", "Space Visualizer", "Website", "Interior design SaaS website", "#3b82f6", "A landing page for a tool that lets people restyle a room before buying anything."],
