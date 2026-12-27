@@ -149,7 +149,7 @@ export function AboutCanvas({ photo = false, link = true, head = true }: { photo
             <Pointer name="You" className="is-you" />
           </div>
         </div>
-        {link && <div className="mt-10"><Button to="/about" look="quiet">More about me</Button></div>}
+        {link && <div className="mt-10 flex justify-center"><Button to="/about" look="quiet">More about me</Button></div>}
       </Container>
     </section>
   );

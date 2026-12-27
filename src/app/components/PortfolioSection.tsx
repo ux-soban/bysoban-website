@@ -9,7 +9,7 @@ export function PortfolioSection() {
       <Container>
         <SectionHead label="Selected work" text="Projects," muted="from clinics to crypto" />
         <div className="mt-14 md:mt-20"><WorkGrid projects={featured} detailed columns={3} /></div>
-        <div className="mt-14 lg:mt-20"><Button to="/portfolio">See the full portfolio</Button></div>
+        <div className="mt-14 flex justify-center lg:mt-20"><Button to="/portfolio">See the full portfolio</Button></div>
       </Container>
     </section>
   );

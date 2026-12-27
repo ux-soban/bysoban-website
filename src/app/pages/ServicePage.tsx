@@ -62,7 +62,7 @@ export function ServicePage() {
         <Container>
           <SectionHead label="Work" text={service.workTitle} />
           <div className="mt-14 md:mt-20"><WorkGrid projects={work} columns={work.length === 3 ? 3 : 2} /></div>
-          <div className="mt-12"><Button to="/portfolio" look="quiet">See the full portfolio</Button></div>
+          <div className="mt-12 flex justify-center"><Button to="/portfolio" look="quiet">See the full portfolio</Button></div>
         </Container>
       </section>
 
