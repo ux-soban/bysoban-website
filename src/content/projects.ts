@@ -9,10 +9,10 @@ export type Project = {
   kind: string;
   type: ProjectType;
   summary: string;
-  /** Glow behind the screens on dark tiles. */
+  /** Glow behind the screens, in the project's own color. */
   accent: string;
-  /** Dark designs always sit on a lime tile, so they stand out. */
-  onLime: boolean;
+  /** Dark designs get a stronger glow, so their edges stay clear. */
+  isDark: boolean;
   /** The screens, cut out in two layers so the front one can lift on hover. */
   back: string;
   front: string;
@@ -28,27 +28,27 @@ const PROFILE = "https://www.behance.net/sobansaeed";
 /** Behance case study of each project: slug → https://www.behance.net/gallery/… */
 const links: Record<string, string> = {};
 
-type Row = [slug: string, name: string, type: ProjectType, kind: string, accent: string, summary: string, extra?: { onLime?: boolean; crop?: string }];
+type Row = [slug: string, name: string, type: ProjectType, kind: string, accent: string, summary: string, extra?: { isDark?: boolean; crop?: string }];
 
 const rows: Row[] = [
   ["spinesync", "SpineSync", "Website", "Chiropractic website", "#4d6b5f", "A calm clinic website with treatment pages, a podcast and an appointment button always in reach.", { crop: "chiropractic-a" }],
   ["1invest", "1Invest", "Mobile app", "Stock trading app", "#3878fb", "Stocks and crypto in one bright app, with a portfolio view, live-style charts and simple buy and sell flows.", { crop: "invest-a" }],
   ["shoplify", "Shoplify", "Mobile app", "E-commerce app", "#d0a63c", "The full shopping journey, from discovering a look to reviewing the cart and checking out.", { crop: "shoplify-a" }],
   ["eco-heera", "Eco Heera", "Website", "Lab-grown diamond store", "#00957d", "An online store for a sustainable diamond brand, with categories, a ring builder and an editorial story.", { crop: "ecohera-a" }],
-  ["xly", "XLY", "Mobile app", "Crypto betting app", "#35c06f", "Sign-in, a Bitcoin wallet and full bet history for a crypto sports betting platform.", { onLime: true, crop: "xly-a" }],
+  ["xly", "XLY", "Mobile app", "Crypto betting app", "#35c06f", "Sign-in, a Bitcoin wallet and full bet history for a crypto sports betting platform.", { isDark: true }],
   ["realtora", "Realtora", "Website", "Real estate website", "#5ba7a4", "Filterable listings, detailed property pages and easy ways to reach an agent."],
   ["brokerage-space", "Brokerage Space", "Website", "SaaS website for brokers", "#2b8a8a", "A landing page for an all-in-one platform covering transactions, CRM and CMS for real estate brokers."],
   ["kubefinance", "KubeFinance", "Mobile app", "Business finance app", "#8b46f5", "Balances, payment links, transactions and loyalty points for small businesses."],
   ["anew", "Anew", "Dashboard", "Divorce planning dashboard", "#1c7a4a", "Finances, court filings and support groups brought together in one calm workspace."],
   ["kugula", "Kugula", "Mobile app", "Marketplace app", "#e11d3a", "Cars, homes, electronics and jobs in one marketplace, with uploads and order updates."],
-  ["brokerspc-john", "BrokerSpc John", "Website", "Luxury realtor website", "#c8f04e", "A dark, editorial site for a realtor with a curated collection of homes.", { onLime: true }],
+  ["brokerspc-john", "BrokerSpc John", "Website", "Luxury realtor website", "#c8f04e", "A dark, editorial site for a realtor with a curated collection of homes.", { isDark: true }],
   ["space-visualizer", "Space Visualizer", "Website", "Interior design SaaS website", "#3b82f6", "A landing page for a tool that lets people restyle a room before buying anything."],
   ["fooders", "Fooders", "Mobile app", "Home food app", "#ffa62b", "Finds home cooks, caterers and food events nearby, with ordering built in."],
-  ["v2gconnect", "V2Gconnect", "Dashboard", "EV energy dashboard", "#2fae4a", "Shows EV owners their energy use, carbon footprint and what they earn by selling power back to the grid."],
+  ["v2gconnect", "V2Gconnect", "Dashboard", "EV energy dashboard", "#2fae4a", "Shows EV owners their energy use, carbon footprint and what they earn by selling power back to the grid.", { crop: "v2gconnect-a" }],
   ["ethan-realty", "Ethan Realty", "Website", "Realtor website", "#6f9a4e", "A light, photo-led site for a realtor, with listings by type and client stories."],
   ["ranch-addict", "Ranch Addict", "Mobile app", "Restaurant review app", "#f2432f", "Find restaurants on a map, browse the menu and leave a rating."],
   ["smoengi", "Smoengi", "Website", "Skincare store", "#7d9f63", "A fresh online store for natural beauty and skincare products."],
-  ["brokerspc", "BrokerSpc", "Website", "Property website", "#ffb938", "A dark property site that puts large photography and featured estates first.", { onLime: true }],
+  ["brokerspc", "BrokerSpc", "Website", "Property website", "#ffb938", "A dark property site that puts large photography and featured estates first.", { isDark: true }],
   ["lemonade", "Lemonade", "Mobile app", "Drink ordering app", "#ffa62b", "Pick a flavor, customize it, pay and follow the delivery."],
   ["property-hub", "Property Hub", "Website", "Real estate website", "#6aa9e6", "Rent or buy search right in the header, with clear property details below."],
   ["skincare-routine", "Skincare Routine", "Mobile app", "Skincare app", "#8fc262", "Builds morning and evening routines, tracks each step and suggests products."],
@@ -59,7 +59,7 @@ const rows: Row[] = [
 
 export const projects: Project[] = rows.map(([slug, name, type, kind, accent, summary, extra]) => ({
   slug, name, type, kind, accent, summary,
-  onLime: !!extra?.onLime,
+  isDark: !!extra?.isDark,
   back: art[`../images/portfolio/${slug}-back.webp`],
   front: art[`../images/portfolio/${slug}-front.webp`],
   crop: extra?.crop && crops[`../images/work/${extra.crop}.webp`],

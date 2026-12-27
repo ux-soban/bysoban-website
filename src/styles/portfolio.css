@@ -91,7 +91,7 @@ html {
 }
 
 /* ---------- Project tiles ---------- */
-/* Every tile has the same shape and holds the whole mockup. Lime and dark alternate like a checkerboard. */
+/* Every tile has the same shape and holds the whole mockup on dark glass, lit by the project's own color. */
 .shot {
   --tile: radial-gradient(circle at 62% 38%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 68%), #14160f;
   --bar: rgba(255, 255, 255, 0.045);
@@ -126,36 +126,14 @@ html {
   transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.is-lime .shot { --tile: #c8f04e; --bar: #b7e035; }
-
-@media (max-width: 639px) {
-  .shot-grid > :nth-child(odd) .shot { --tile: #c8f04e; --bar: #b7e035; }
-}
-@media (min-width: 640px) {
-  .shot-grid:not(.has-three) > :nth-child(4n + 1) .shot,
-  .shot-grid:not(.has-three) > :nth-child(4n) .shot { --tile: #c8f04e; --bar: #b7e035; }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  .shot-grid.has-three > :nth-child(4n + 1) .shot,
-  .shot-grid.has-three > :nth-child(4n) .shot { --tile: #c8f04e; --bar: #b7e035; }
-}
-@media (min-width: 1024px) {
-  .shot-grid.has-three > :nth-child(odd) .shot { --tile: #c8f04e; --bar: #b7e035; }
+/* Dark designs get a stronger light behind them, so their edges stay clear */
+.shot.is-dark {
+  --tile: radial-gradient(circle at 56% 44%, color-mix(in srgb, var(--accent) 78%, transparent), color-mix(in srgb, var(--accent) 22%, transparent) 52%, transparent 82%), #14160f;
 }
 
 @media (hover: hover) {
   .group:hover .shot img { transform: scale(1.015); }
   .group:hover .shot img + img { transform: translateY(-1.6%) scale(1.045); }
-}
-
-/* Version D: every tile is dark glass, lit by the project's own color. */
-.glass .shot {
-  --tile: radial-gradient(circle at 62% 38%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 68%), #14160f !important;
-  --bar: rgba(255, 255, 255, 0.045) !important;
-}
-/* Dark designs get a stronger light behind them, so their edges stay clear */
-.glass .shot.is-dark-design {
-  --tile: radial-gradient(circle at 56% 44%, color-mix(in srgb, var(--accent) 78%, transparent), color-mix(in srgb, var(--accent) 22%, transparent) 52%, transparent 82%), #14160f !important;
 }
 
 .shot-filter {
@@ -563,7 +541,6 @@ html {
   .wipe,
   .canvas *,
   .canvas-cursor,
-  .hero-text *,
   .hero * {
     animation: none !important;
   }
@@ -794,71 +771,4 @@ html {
 /* The intro takes a fourth line on the narrowest phones */
 @media (max-width: 380px) {
   .hero { --photo: min(var(--tall) - 6.2rem - var(--title) * 2 - 9.4rem, 128vw); }
-}
-
-/* ---------- Hero, version B: relit close-up ---------- */
-.is-studio .hero-glow {
-  background:
-    radial-gradient(circle calc(var(--photo) * 0.45) at 50% calc(100% - var(--photo) * 0.54), #c8f04e 99.4%, transparent),
-    radial-gradient(ellipse 50vmax 55% at 50% 66%, rgba(200, 240, 78, 0.3), transparent 74%);
-}
-.is-studio .orbit { bottom: calc(var(--photo) * 0.4); font-size: calc(var(--photo) * 0.039); }
-.is-studio .orbit-back { opacity: 0.9; }
-
-/* ---------- Hero, version C: type and moving lines ---------- */
-.hero-text {
-  --type: min(14.6vw, 13svh);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  min-height: clamp(660px, 100svh, 1150px);
-  padding: 8rem 1.25rem 2rem;
-  background: #080808;
-  color: #fff;
-}
-.strands { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-text-in { position: relative; width: max-content; max-width: 100%; margin-inline: auto; }
-.hero-text h1 { font-size: var(--type); font-weight: 800; line-height: 0.9; letter-spacing: -0.06em; text-transform: uppercase; }
-.hero-text .lift { white-space: nowrap; }
-.hero-text .is-last { padding-right: 0.05em; text-align: right; color: #c8f04e; }
-
-.untangle {
-  position: absolute;
-  bottom: calc(var(--type) * 0.09);
-  left: calc(var(--type) * 0.05);
-  width: calc(var(--type) * 1.75);
-  height: calc(var(--type) * 0.72);
-  padding: calc(var(--type) * 0.07);
-  border-radius: 99rem;
-  background: #2a2e20;
-  cursor: pointer;
-  transition: background-color 0.5s;
-}
-.untangle > i {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.1em;
-  width: calc(var(--type) * 0.58);
-  height: 100%;
-  border-radius: 99rem;
-  background: #fff;
-  font-size: calc(var(--type) * 0.24);
-  color: #080808;
-  transition: transform 0.7s cubic-bezier(0.5, 1.5, 0.5, 1), background-color 0.5s;
-}
-.is-simple .untangle { background: #c8f04e; }
-.is-simple .untangle > i { transform: translateX(calc(var(--type) * 1.03)); background: #080808; color: #c8f04e; }
-
-.hero-text-foot { position: relative; display: flex; flex-wrap: wrap; gap: 1.6rem 2rem; margin-top: auto; }
-.hero-text-foot p { flex: 1 1 8rem; line-height: 1.45; color: #b4b4b4; }
-.hero-text-foot strong { display: block; font-size: 1.3rem; letter-spacing: -0.03em; color: #fff; }
-.hero-text-foot .hero-text-intro { flex-basis: 100%; font-size: 1.05rem; line-height: 1.6; color: #d4d4d4; }
-
-@media (min-width: 1024px) {
-  .hero-text { --type: min(14vw, 21.5svh, 15rem); padding: 7rem 5.5vw 2.4rem; }
-  .hero-text-foot { flex-wrap: nowrap; align-items: end; gap: 4rem; }
-  .hero-text-foot p { flex: 0 1 13rem; }
-  .hero-text-foot .hero-text-intro { flex: 0 1 27rem; margin-right: auto; }
 }

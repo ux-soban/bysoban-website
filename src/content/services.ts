@@ -47,7 +47,7 @@ export const services: Service[] = [
       "An organized Figma source file for handover",
     ],
     workTitle: "Data-heavy screens I’ve designed",
-    projects: ["1invest", "xly"],
+    projects: ["1invest", "v2gconnect"],
     faqs: [
       { q: "Can you redesign a SaaS product that’s already live?", a: "Yes. I start by going through the current product and the problems you’re seeing, then agree with you on which flows to redesign first. You don’t have to change everything at once." },
       { q: "Will my developers be able to work from the files?", a: "Yes. You get an organized Figma source file with components, styles and the main states of each screen, so your team can inspect and build from it." },
@@ -84,7 +84,7 @@ export const services: Service[] = [
       "An organized Figma source file for handover",
     ],
     workTitle: "Apps I’ve designed",
-    projects: ["shoplify", "1invest", "xly"],
+    projects: ["shoplify", "1invest", "kubefinance"],
     faqs: [
       { q: "Do you design for both iOS and Android?", a: "Yes. We can design one shared interface that works on both, or adjust key patterns for each platform. I’ll recommend an option based on how your app will be built." },
       { q: "Can I try the app before it’s developed?", a: "Yes. I build a clickable Figma prototype you can open on your phone, share with your team or show to investors." },
@@ -92,7 +92,7 @@ export const services: Service[] = [
     ],
     metaTitle: "Mobile App UI/UX Designer for iOS & Android | BySoban",
     metaDescription:
-      "Mobile app design for iOS and Android: user flows, polished screens and clickable prototypes. See trading, shopping and betting app designs.",
+      "Mobile app design for iOS and Android: user flows, polished screens and clickable prototypes. See trading, shopping and finance app designs.",
   },
   {
     slug: "website-design",

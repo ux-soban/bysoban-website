@@ -1,4 +1,3 @@
-import { variant } from "../variant";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
 import logoImg from "../../mylogo.png";
@@ -62,7 +61,7 @@ export function Root() {
     `font-semibold transition-opacity hover:opacity-100 ${isActive(to, a) ? "text-brand" : "opacity-80"}`;
 
   return (
-    <div className={`site min-h-screen w-full bg-ink ${variant() === "d" ? "glass" : ""}`}>
+    <div className="site min-h-screen w-full bg-ink">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-ink focus:px-5 focus:py-3 focus:font-bold focus:text-brand">
         Skip to content
       </a>

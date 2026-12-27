@@ -1,11 +1,9 @@
 import portrait from "../../images/soban-orbit.webp";
-import studio from "../../images/soban-studio.webp";
-import { variant } from "../variant";
 import { Orbit } from "./HeroOrbit";
 
 export function HeroSection() {
   return (
-    <section className={`hero ${variant() === "b" ? "is-studio" : ""} relative overflow-hidden bg-ink text-white`}>
+    <section className="hero relative overflow-hidden bg-ink text-white">
       <div aria-hidden="true" className="hero-glow" />
 
       <div className="relative z-10 px-5 text-center">
@@ -19,7 +17,7 @@ export function HeroSection() {
       </div>
 
       <Orbit side="back" />
-      <img src={variant() === "b" ? studio : portrait} alt="Soban Saeed, UI/UX designer" width={960} height={1240} {...{ fetchpriority: "high" }} className="hero-portrait sharpen" />
+      <img src={portrait} alt="Soban Saeed, UI/UX designer" width={960} height={1240} {...{ fetchpriority: "high" }} className="hero-portrait sharpen" />
       <Orbit side="front" />
       <div aria-hidden="true" className="hero-fade" />
 

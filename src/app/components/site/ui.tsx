@@ -129,11 +129,11 @@ export function SlashArt({ images, id }: { images: [string, string]; id: string 
 
 type Heading = "h2" | "h3";
 
-/** The whole mockup on a brand-colored tile, never cropped. */
+/** The whole mockup on dark glass, lit by the project's own color. Never cropped. */
 export function Shot({ project, eager = false, className = "" }: { project: Project; eager?: boolean; className?: string }) {
   const load = { loading: eager ? "eager" : "lazy", decoding: "async" } as const;
   return (
-    <div className={`shot ${project.onLime ? "is-dark-design" : ""} ${className}`} style={{ "--accent": project.accent } as CSSProperties}>
+    <div className={`shot ${project.isDark ? "is-dark" : ""} ${className}`} style={{ "--accent": project.accent } as CSSProperties}>
       <img src={project.back} alt="" {...load} />
       <img src={project.front} alt={`${project.name}, ${project.kind.toLowerCase()} design by Soban Saeed`} {...load} />
     </div>
@@ -143,7 +143,7 @@ export function Shot({ project, eager = false, className = "" }: { project: Proj
 /** Project tile with its name. Opens the project on Behance. */
 export function ProjectCard({ project, eager = false, heading: Tag = "h3", detailed = false }: { project: Project; eager?: boolean; heading?: Heading; detailed?: boolean }) {
   return (
-    <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="Open on Behance" className={`shot-card group flex h-full flex-col ${project.onLime ? "is-lime" : ""}`}>
+    <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="Open on Behance" className="shot-card group flex h-full flex-col">
       <Shot project={project} eager={eager} />
       <div className="flex flex-1 items-start justify-between gap-4 pt-4 pb-2">
         <div>
@@ -158,10 +158,10 @@ export function ProjectCard({ project, eager = false, heading: Tag = "h3", detai
   );
 }
 
-/** Even grid: every tile is the same size, with lime and dark tiles alternating. */
+/** Even grid: every tile is the same size. */
 export function WorkGrid({ projects, heading, detailed = false, columns = 2 }: { projects: Project[]; heading?: Heading; detailed?: boolean; columns?: 2 | 3 }) {
   return (
-    <div className={`shot-grid grid gap-x-4 gap-y-9 sm:grid-cols-2 md:gap-x-5 md:gap-y-12 ${columns === 3 ? "has-three lg:grid-cols-3" : ""}`}>
+    <div className={`shot-grid grid gap-x-4 gap-y-9 sm:grid-cols-2 md:gap-x-5 md:gap-y-12 ${columns === 3 ? "lg:grid-cols-3" : ""}`}>
       {projects.map((p, i) => (
         <Reveal key={p.slug} delay={(i % columns) * 90}>
           <ProjectCard project={p} heading={heading} detailed={detailed} eager={heading === "h2" && i < 1} />
