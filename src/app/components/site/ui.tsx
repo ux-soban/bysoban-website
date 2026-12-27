@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import type { Faq } from "../../../content/services";
 import { process } from "../../../content/services";
 import type { Project } from "../../../content/projects";
-import { Reveal, Title } from "./motion";
+import { Lit, Reveal, Title } from "./motion";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-[min(84rem,calc(100%-2.5rem))] md:w-[min(84rem,calc(100%-5rem))] ${className}`}>{children}</div>;
@@ -212,13 +212,13 @@ export function ProcessSection() {
         <ol className="mt-14 grid gap-2 sm:grid-cols-2 md:mt-20 lg:grid-cols-5">
           {process.map((step, i) => (
             <Reveal as="li" key={step.title} delay={i * 90} className="flex">
-              <div className="step step-dark group flex min-h-[13.5rem] sm:min-h-[17rem] w-full flex-col p-6 text-white lg:min-h-[24rem]">
+              <Lit className="step step-dark group flex min-h-[13.5rem] sm:min-h-[17rem] w-full flex-col p-6 text-white lg:min-h-[24rem]">
                 <span aria-hidden="true" className="flex gap-[0.42em] text-[2rem] text-brand transition-colors duration-300 group-hover:text-ink">
                   {Array.from({ length: i + 1 }, (_, n) => <span key={n} className="slash" />)}
                 </span>
                 <h3 className="mt-auto pt-10 text-[1.45rem] font-bold uppercase leading-none tracking-[-0.045em]">{step.title}</h3>
                 <p className="mt-4 text-[0.95rem] leading-relaxed text-soft transition-colors duration-300 group-hover:text-ink lg:min-h-[8.2em]">{step.body}</p>
-              </div>
+              </Lit>
             </Reveal>
           ))}
         </ol>

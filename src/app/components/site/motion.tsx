@@ -60,15 +60,12 @@ export function Title({ text, muted, as: Tag = "h2", className = "", mutedClass 
   );
 }
 
-const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 /** Calls back with how far the element has travelled through the viewport (0 to 1). */
 function useTravel<T extends HTMLElement>(onMove: (el: T, t: number) => void) {
   const ref = useRef<T>(null);
   const cb = useRef(onMove);
   cb.current = onMove;
   useEffect(() => {
-    if (calm()) return;
     let frame = 0;
     const run = () => {
       frame = 0;
@@ -89,6 +86,25 @@ function useTravel<T extends HTMLElement>(onMove: (el: T, t: number) => void) {
     };
   }, []);
   return ref;
+}
+
+/**
+ * Touch screens have no hover, so scrolling does its job there: the box gets the class "lit" at the middle of the screen.
+ * With "stay" it remains lit once it has been scrolled past.
+ */
+export function Lit({ children, className = "", stay = false }: { children: ReactNode; className?: string; stay?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches) return;
+    const el = ref.current!;
+    const seen = new IntersectionObserver(
+      ([e]) => el.classList.toggle("lit", stay ? e.intersectionRatio >= 0.5 : e.isIntersecting),
+      stay ? { rootMargin: "9999px 0px -42% 0px", threshold: 0.5 } : { rootMargin: "-50% 0px -50% 0px" },
+    );
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [stay]);
+  return <div ref={ref} className={className}>{children}</div>;
 }
 
 /** Paragraph that lights up word by word as it is scrolled past. */

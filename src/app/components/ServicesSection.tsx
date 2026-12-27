@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { getProject } from "../../content/projects";
 import { services } from "../../content/services";
-import { Reveal } from "./site/motion";
+import { Lit, Reveal } from "./site/motion";
 import { ArrowTile, Container, SectionHead, Shot } from "./site/ui";
 
 /** Numbered service rows; used on the home page and the services overview. */
@@ -26,10 +26,10 @@ export function ServiceRows({ heading: Heading = "h3" }: { heading?: "h2" | "h3"
                   ))}
                 </ul>
               </div>
-              <div className="relative self-center lg:col-span-4 lg:col-start-9">
+              <Lit stay className="relative self-center lg:col-span-4 lg:col-start-9">
                 <Shot project={front} />
-                <div aria-hidden="true" className="absolute inset-0 transition-[clip-path] duration-700 ease-out [clip-path:polygon(0_0,0_0,-40%_100%,-40%_100%)] group-hover:[clip-path:polygon(0_0,140%_0,100%_100%,-40%_100%)]"><Shot project={back} eager /></div>
-              </div>
+                <div aria-hidden="true" className="swap absolute inset-0 transition-[clip-path] duration-700 ease-out [clip-path:polygon(0_0,0_0,-40%_100%,-40%_100%)] group-hover:[clip-path:polygon(0_0,140%_0,100%_100%,-40%_100%)]"><Shot project={back} eager /></div>
+              </Lit>
             </Link>
           </Reveal>
         );

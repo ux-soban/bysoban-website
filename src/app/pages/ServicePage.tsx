@@ -2,7 +2,7 @@ import { useParams } from "react-router";
 import { getProject } from "../../content/projects";
 import { getService } from "../../content/services";
 import { plans } from "../components/PricingSection";
-import { Reveal, Statement, Title } from "../components/site/motion";
+import { Lit, Reveal, Statement, Title } from "../components/site/motion";
 import { Breadcrumbs, Button, Container, CtaBand, FaqSection, ProcessSection, WorkGrid, SectionHead, SlashArt } from "../components/site/ui";
 import { NotFoundPage } from "./NotFoundPage";
 
@@ -48,10 +48,10 @@ export function ServicePage() {
           <dl className="mt-14 grid gap-2 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
             {service.designs.map((d, i) => (
               <Reveal key={d.title} delay={(i % 3) * 80} className="flex">
-                <div className="step group flex min-h-56 w-full flex-col justify-between p-7 text-white">
+                <Lit className="step group flex min-h-56 w-full flex-col justify-between p-7 text-white">
                   <dt className="text-[1.5rem] font-bold uppercase leading-none tracking-[-0.045em]">{d.title}</dt>
                   <dd className="mt-10 leading-relaxed text-soft transition-colors duration-300 group-hover:text-ink">{d.body}</dd>
-                </div>
+                </Lit>
               </Reveal>
             ))}
           </dl>

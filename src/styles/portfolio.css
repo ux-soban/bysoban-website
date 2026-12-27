@@ -390,6 +390,11 @@ html {
   transition: background-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s;
 }
 
+/* Touch screens: scrolling to the middle of the screen does what hovering does with a mouse */
+.step.lit { background-size: 100% 100%; }
+.step.lit, .step.lit > * { color: #080808; }
+.lit > .swap { clip-path: polygon(0 0, 140% 0, 100% 100%, -40% 100%); }
+
 .step-dark {
   background-color: #080808;
   background-image: linear-gradient(#fff, #fff);
@@ -870,3 +875,13 @@ html {
 .sec { padding-block: var(--sec); }
 .sec-join { padding-top: 0; }
 .site .sec-join[id] { scroll-margin-top: 8rem; }
+
+/* Reduce Motion on a touch screen: the same changes as soft fades, without anything sliding */
+@media (prefers-reduced-motion: reduce) and (hover: none) {
+  .swap { clip-path: none; opacity: 0; transition-property: opacity; }
+  .lit > .swap { clip-path: none; opacity: 1; }
+  .step { background-image: none; transition-property: background-color, color; }
+  .step.lit { background-color: #c8f04e; }
+  .step-dark.lit { background-color: #fff; }
+  .site .swap, .site .step, .site .step > * { transition-duration: 0.5s !important; }
+}
