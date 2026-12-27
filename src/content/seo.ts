@@ -38,7 +38,7 @@ const person = {
   knowsAbout: ["UI Design", "UX Design", "SaaS Design", "Mobile App Design", "Website Design", "Wireframing", "Prototyping", "Usability Testing", "Design Systems", "Figma"],
   sameAs: [
     "https://www.behance.net/sobansaeed",
-    "https://www.linkedin.com/in/soban-butt-1bbb5b246",
+    "https://www.linkedin.com/in/soban-saeed-1bbb5b246",
     "https://instagram.com/ux.soban",
     "https://x.com/ux_soban",
   ],
