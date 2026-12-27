@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { fiverrRating, reviewColumns, type Review } from "../../content/reviews";
-import { social } from "../../content/social";
-import { ArrowTile, Container, SectionHead } from "./site/ui";
-
-const fiverr = social.find((s) => s.name === "Fiverr")!.href;
+import { reviewColumns, type Review } from "../../content/reviews";
+import { Container, SectionHead } from "./site/ui";
 
 const Row = () => (
   <span className="flex gap-1">
@@ -15,14 +12,11 @@ const Row = () => (
   </span>
 );
 
-/** Five stars, filled exactly as far as the score. */
 function Stars({ score }: { score: number }) {
-  // Each star is 16px wide with a 4px gap after it.
-  const filled = Math.floor(score) * 20 + (score % 1) * 16;
   return (
     <span role="img" aria-label={`${score} out of 5 stars`} className="review-stars">
       <Row />
-      <span style={{ width: filled }}><Row /></span>
+      <span style={{ width: score * 20 }}><Row /></span>
     </span>
   );
 }
@@ -104,18 +98,6 @@ export function ReviewsSection() {
         >
           {reviewColumns.map((column, c) => (
             <div key={c} className="review-column">
-              {c === 1 && (
-                <a href={fiverr} target="_blank" rel="noopener noreferrer" className="review-score group">
-                  <span className="flex items-start justify-between">
-                    <strong>{fiverrRating.score}</strong>
-                    <ArrowTile />
-                  </span>
-                  <span className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <Stars score={fiverrRating.score} />
-                    <span>{fiverrRating.count} reviews on Fiverr</span>
-                  </span>
-                </a>
-              )}
               {column.map((r) => <ReviewCard key={r.name} review={r} lit={(hovered || lit) === r.name} />)}
             </div>
           ))}

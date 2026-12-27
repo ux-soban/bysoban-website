@@ -1,8 +1,5 @@
 export type Review = { name: string; country: string; score: number; text: string };
 
-/** Overall rating shown on the Fiverr profile (checked December 2026). */
-export const fiverrRating = { score: 4.8, count: 89 };
-
 /** Word-for-word excerpts from real Fiverr reviews, one list per column of the wall. */
 export const reviewColumns: Review[][] = [
   [

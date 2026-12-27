@@ -541,7 +541,7 @@ html {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
-  margin-top: 7rem;
+  margin-top: 5rem;
   padding-bottom: 3rem;
   outline-offset: 0.75rem;
 }
@@ -551,9 +551,9 @@ html {
   gap: 0.75rem;
   transform: translateY(calc(var(--slide, 0) * -4rem));
 }
-/* The middle column sits higher and travels the other way. */
+/* The middle column has one card less, so it sits lower. It travels the other way. */
 .review-column:nth-child(2) {
-  margin-top: -3rem;
+  margin-top: 7rem;
   transform: translateY(calc(var(--slide, 0) * 7rem));
 }
 .review {
@@ -620,21 +620,6 @@ html {
 .review.is-lit .review-initial { background: #080808; color: #c8f04e; }
 .review-stars { position: relative; display: inline-flex; color: var(--star-off, #4a4a4a); transition: color 0.45s; }
 .review-stars > span + span { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: var(--star, #c8f04e); transition: color 0.45s; }
-.review-score {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #a3a3a3;
-}
-.review-score strong {
-  font-size: clamp(5rem, 8.5vw, 8.5rem);
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.07em;
-  color: #fff;
-}
 
 @media (max-width: 899px) {
   /* A row to swipe through, running to the edge of the screen */
@@ -649,14 +634,12 @@ html {
   }
   .review-wall::-webkit-scrollbar { display: none; }
   .review-column { display: contents; }
-  .review,
-  .review-score {
+  .review {
     flex: 0 0 min(21rem, 80vw);
     min-height: 25rem;
     padding: 1.5rem;
     scroll-snap-align: center;
   }
-  .review-score { order: -1; }
 }
 @media (min-width: 768px) and (max-width: 899px) {
   .review-wall { --edge: 2.5rem; }
