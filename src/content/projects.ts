@@ -18,12 +18,9 @@ export type Project = {
   front: string;
   /** Close-up used inside the slanted bars on service pages. */
   crop?: string;
-  /** Behance page the project opens. */
+  /** Behance case study the project opens. */
   link: string;
 };
-
-/** Used until a project has its own case study URL in `links`. */
-const PROFILE = "https://www.behance.net/sobansaeed";
 
 /** Behance case study of each project: slug → https://www.behance.net/gallery/… */
 const links: Record<string, string> = {
@@ -45,6 +42,12 @@ const links: Record<string, string> = {
   "ranch-addict": "https://www.behance.net/gallery/258368739/DineRate-Restaurant-Review-Mobile-App-Design",
   "smoengi": "https://www.behance.net/gallery/258201491/SMOENGI-Cosmetics-Beauty-E-Commerce-Website-Design",
   "brokerspc": "https://www.behance.net/gallery/258209601/Doe-Realty-Group-Real-Estate-Agent-Website-Design",
+  "lemonade": "https://www.behance.net/gallery/258368005/Lemona-Lemonade-Beverage-Selling-Mobile-App-Design",
+  "property-hub": "https://www.behance.net/gallery/258367461/Global-Property-Hub-Real-Estate-Website-Design",
+  "skincare-routine": "https://www.behance.net/gallery/258368905/Glowy-Smart-Skincare-Routine-Tracking-Mobile-App",
+  "ideal-home": "https://www.behance.net/gallery/258210971/Lumina-Living-Real-Estate-Website-UIUX-Design",
+  "a3get": "https://www.behance.net/gallery/258366271/Top-3-Developers-Tech-Enterprise-Website-Design",
+  "strategic-property": "https://www.behance.net/gallery/258367021/PrimeNest-Realty-Property-Consultancy-Website-Design",
 };
 
 type Row = [slug: string, name: string, type: ProjectType, kind: string, accent: string, summary: string, extra?: { isDark?: boolean; crop?: string }];
@@ -68,12 +71,12 @@ const rows: Row[] = [
   ["ranch-addict", "DineRate", "Mobile app", "Restaurant review mobile app", "#f2432f", "Find restaurants on a map, browse the menu and leave a rating."],
   ["smoengi", "SMOENGI", "Website", "Cosmetics & beauty e-commerce website", "#7d9f63", "A fresh online store for natural beauty and skincare products."],
   ["brokerspc", "Doe Realty Group", "Website", "Real estate agent website", "#ffb938", "A dark property site that puts large photography and featured estates first.", { isDark: true }],
-  ["lemonade", "Lemonade", "Mobile app", "Drink ordering app", "#ffa62b", "Pick a flavor, customize it, pay and follow the delivery."],
-  ["property-hub", "Property Hub", "Website", "Real estate website", "#6aa9e6", "Rent or buy search right in the header, with clear property details below."],
-  ["skincare-routine", "Skincare Routine", "Mobile app", "Skincare app", "#8fc262", "Builds morning and evening routines, tracks each step and suggests products."],
-  ["ideal-home", "Ideal Home", "Website", "Real estate website", "#a5dc6a", "Search by location, type and price, with neighborhoods shown on a map."],
-  ["a3get", "a3get", "Website", "Development agency website", "#1f9a3a", "A clean site for a development agency, built around trust and a quick way to chat."],
-  ["strategic-property", "Strategic Property", "Website", "Property investment website", "#b8941f", "Presents a property investment company through its track record and collection."],
+  ["lemonade", "Lemona", "Mobile app", "Lemonade & beverage selling mobile app", "#ffa62b", "Pick a flavor, customize it, pay and follow the delivery."],
+  ["property-hub", "Global Property Hub", "Website", "Real estate website", "#6aa9e6", "Rent or buy search right in the header, with clear property details below."],
+  ["skincare-routine", "Glowy", "Mobile app", "Smart skincare & routine tracking mobile app", "#8fc262", "Builds morning and evening routines, tracks each step and suggests products."],
+  ["ideal-home", "Lumina Living", "Website", "Real estate website", "#a5dc6a", "Search by location, type and price, with neighborhoods shown on a map."],
+  ["a3get", "Top 3% Developers", "Website", "Tech & enterprise website", "#1f9a3a", "A clean site for a development agency, built around trust and a quick way to chat."],
+  ["strategic-property", "PrimeNest Realty", "Website", "Property consultancy website", "#b8941f", "Presents a property investment company through its track record and collection."],
 ];
 
 export const projects: Project[] = rows.map(([slug, name, type, kind, accent, summary, extra]) => ({
@@ -82,7 +85,7 @@ export const projects: Project[] = rows.map(([slug, name, type, kind, accent, su
   back: art[`../images/portfolio/${slug}-back.webp`],
   front: art[`../images/portfolio/${slug}-front.webp`],
   crop: extra?.crop && crops[`../images/work/${extra.crop}.webp`],
-  link: links[slug] ?? PROFILE,
+  link: links[slug],
 }));
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug)!;
