@@ -1,5 +1,4 @@
 const art = import.meta.glob<string>("../images/portfolio/*.webp", { eager: true, import: "default" });
-const crops = import.meta.glob<string>("../images/work/*.webp", { eager: true, import: "default" });
 
 export type ProjectType = "Website" | "Mobile app" | "Dashboard";
 
@@ -16,8 +15,6 @@ export type Project = {
   /** The screens, cut out in two layers so the front one can lift on hover. */
   back: string;
   front: string;
-  /** Close-up used inside the slanted bars on service pages. */
-  crop?: string;
   /** Behance case study the project opens. */
   link: string;
 };
@@ -50,23 +47,23 @@ const links: Record<string, string> = {
   "strategic-property": "https://www.behance.net/gallery/258367021/PrimeNest-Realty-Property-Consultancy-Website-Design",
 };
 
-type Row = [slug: string, name: string, type: ProjectType, kind: string, accent: string, summary: string, extra?: { isDark?: boolean; crop?: string }];
+type Row = [slug: string, name: string, type: ProjectType, kind: string, accent: string, summary: string, extra?: { isDark?: boolean }];
 
 const rows: Row[] = [
-  ["spinesync", "Chiromier", "Website", "Chiropractic & holistic healing website", "#4d6b5f", "A calm clinic website with treatment pages, a podcast and an appointment button always in reach.", { crop: "chiropractic-a" }],
-  ["1invest", "1Invest", "Mobile app", "Stocks & trading mobile app", "#3878fb", "Stocks and crypto in one bright app, with a portfolio view, live-style charts and simple buy and sell flows.", { crop: "invest-a" }],
-  ["shoplify", "Shoplify", "Mobile app", "E-commerce mobile app", "#d0a63c", "The full shopping journey, from discovering a look to reviewing the cart and checking out.", { crop: "shoplify-a" }],
-  ["eco-heera", "EcoHeera", "Website", "Lab-grown diamonds & jewelry website", "#00957d", "An online store for a sustainable diamond brand, with categories, a ring builder and an editorial story.", { crop: "ecohera-a" }],
+  ["spinesync", "Chiromier", "Website", "Chiropractic & holistic healing website", "#4d6b5f", "A calm clinic website with treatment pages, a podcast and an appointment button always in reach."],
+  ["1invest", "1Invest", "Mobile app", "Stocks & trading mobile app", "#3878fb", "Stocks and crypto in one bright app, with a portfolio view, live-style charts and simple buy and sell flows."],
+  ["shoplify", "Shoplify", "Mobile app", "E-commerce mobile app", "#d0a63c", "The full shopping journey, from discovering a look to reviewing the cart and checking out."],
+  ["eco-heera", "EcoHeera", "Website", "Lab-grown diamonds & jewelry website", "#00957d", "An online store for a sustainable diamond brand, with categories, a ring builder and an editorial story."],
   ["xly", "XLY", "Mobile app", "Crypto betting mobile app", "#35c06f", "Sign-in, a Bitcoin wallet and full bet history for a crypto sports betting platform.", { isDark: true }],
   ["realtora", "EstateCraft", "Website", "Real estate website", "#5ba7a4", "Filterable listings, detailed property pages and easy ways to reach an agent."],
   ["brokerage-space", "Brokerage Space", "Website", "Real estate automation platform", "#2b8a8a", "A landing page for an all-in-one platform covering transactions, CRM and CMS for real estate brokers."],
   ["kubefinance", "Kube", "Mobile app", "Merchants & fintech mobile app", "#8b46f5", "Balances, payment links, transactions and loyalty points for small businesses."],
-  ["anew", "Anew Legal", "Dashboard", "Legal tech platform", "#1c7a4a", "Finances, court filings and support groups brought together in one calm workspace.", { crop: "anew-a" }],
+  ["anew", "Anew Legal", "Dashboard", "Legal tech platform", "#1c7a4a", "Finances, court filings and support groups brought together in one calm workspace."],
   ["kugula", "Kugula", "Mobile app", "E-commerce & marketplace mobile app", "#e11d3a", "Cars, homes, electronics and jobs in one marketplace, with uploads and order updates."],
   ["brokerspc-john", "John Estate Advisory", "Website", "Real estate agent dark website", "#c8f04e", "A dark, editorial site for a realtor with a curated collection of homes.", { isDark: true }],
   ["space-visualizer", "Space Visualizer", "Website", "AI interior design landing page", "#3b82f6", "A landing page for a tool that lets people restyle a room before buying anything."],
   ["fooders", "PLAPLA", "Mobile app", "Food delivery & culinary mobile app", "#ffa62b", "Finds home cooks, caterers and food events nearby, with ordering built in."],
-  ["v2gconnect", "EcoCharge", "Dashboard", "EV charging energy platform", "#2fae4a", "Shows EV owners their energy use, carbon footprint and what they earn by selling power back to the grid.", { crop: "v2gconnect-a" }],
+  ["v2gconnect", "EcoCharge", "Dashboard", "EV charging energy platform", "#2fae4a", "Shows EV owners their energy use, carbon footprint and what they earn by selling power back to the grid."],
   ["ethan-realty", "John Estate Advisory", "Website", "Real estate agent website", "#6f9a4e", "A light, photo-led site for a realtor, with listings by type and client stories."],
   ["ranch-addict", "DineRate", "Mobile app", "Restaurant review mobile app", "#f2432f", "Find restaurants on a map, browse the menu and leave a rating."],
   ["smoengi", "SMOENGI", "Website", "Cosmetics & beauty e-commerce website", "#7d9f63", "A fresh online store for natural beauty and skincare products."],
@@ -84,7 +81,6 @@ export const projects: Project[] = rows.map(([slug, name, type, kind, accent, su
   isDark: !!extra?.isDark,
   back: art[`../images/portfolio/${slug}-back.webp`],
   front: art[`../images/portfolio/${slug}-front.webp`],
-  crop: extra?.crop && crops[`../images/work/${extra.crop}.webp`],
   link: links[slug],
 }));
 

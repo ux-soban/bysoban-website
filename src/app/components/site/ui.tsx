@@ -104,29 +104,6 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-/** The two slanted bars from the BySoban logo, used as windows onto project work. */
-export function SlashArt({ images, id }: { images: [string, string]; id: string }) {
-  const bars = [
-    { x: 150, y: 20, h: 400, image: images[0] },
-    { x: 318, y: 96, h: 400, image: images[1] },
-  ];
-  return (
-    <svg viewBox="-28 30 566 456" className="h-auto w-full" aria-hidden="true">
-      <defs>
-        {bars.map((b, i) => (
-          <clipPath key={i} id={`${id}-${i}`}>
-            <rect x={b.x} y={b.y} width="138" height={b.h} rx="69" transform={`rotate(32 ${b.x + 69} ${b.y + b.h / 2})`} />
-          </clipPath>
-        ))}
-      </defs>
-      <rect x="34" y="250" width="54" height="210" rx="27" fill="#C8F04E" transform="rotate(32 61 355)" />
-      {bars.map((b, i) => (
-        <image key={i} href={b.image} x={b.x - 130} y={b.y} width="398" height={b.h} preserveAspectRatio="xMidYMin slice" clipPath={`url(#${id}-${i})`} />
-      ))}
-    </svg>
-  );
-}
-
 type Heading = "h2" | "h3";
 
 /** The whole mockup on dark glass, lit by the project's own color. Never cropped. */

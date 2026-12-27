@@ -2,8 +2,9 @@ import { useParams } from "react-router";
 import { getProject } from "../../content/projects";
 import { getService } from "../../content/services";
 import { plans } from "../components/PricingSection";
+import { ServiceScene } from "../components/ServiceScene";
 import { Lit, Reveal, Statement, Title } from "../components/site/motion";
-import { Breadcrumbs, Button, Container, CtaBand, FaqSection, ProcessSection, WorkGrid, SectionHead, SlashArt } from "../components/site/ui";
+import { Breadcrumbs, Button, Container, CtaBand, FaqSection, ProcessSection, WorkGrid, SectionHead } from "../components/site/ui";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function ServicePage() {
@@ -27,7 +28,7 @@ export function ServicePage() {
               </div>
             </div>
             <Reveal className="mx-auto w-full max-w-[440px] lg:col-span-5 lg:max-w-none">
-              <SlashArt id={service.slug} images={[work[0].crop!, work[1].crop!]} />
+              <ServiceScene slug={service.slug} />
             </Reveal>
           </div>
         </Container>
