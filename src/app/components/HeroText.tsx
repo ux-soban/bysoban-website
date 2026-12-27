@@ -11,8 +11,9 @@ function Strands({ simple }: { simple: boolean }) {
 
   useEffect(() => {
     const canvas = ref.current!, ctx = canvas.getContext("2d")!;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, rest = 0, frame = 0, on = true, tidy = still ? 1 : 0, time = 0, last = 0;
+    // Phones set to "Reduce Motion" get the same lines at a calmer pace, without the bend under the finger.
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, pace = calm ? 0.55 : 1;
+    let w = 0, h = 0, rest = 0, frame = 0, on = true, tidy = 0, time = 0, last = 0;
     const mouse = { x: -999, y: -999, pull: 0 };
 
     const draw = () => {
@@ -43,20 +44,25 @@ function Strands({ simple }: { simple: boolean }) {
       }
     };
     const step = (now: number) => {
-      const gap = Math.min(0.05, (now - last) / 1000);
+      const gap = Math.min(0.05, (now - last) / 1000) * pace;
       last = now;
+      place();
       time += gap;
       tidy += (goal.current - tidy) * Math.min(1, gap * 1.7);
       mouse.pull *= 0.985;
       draw();
       frame = on ? requestAnimationFrame(step) : 0;
     };
+    // On phones the straight lines rest halfway between the headline and the text below it.
+    // Checked on every frame: both can still move after the first measurement, while the page settles.
+    const place = () => {
+      const [r, head, foot] = [...canvas.parentElement!.children].map((e) => e.getBoundingClientRect());
+      rest = w < 700 ? (head.bottom + foot.top) / 2 - r.top : h * 0.785;
+    };
     const size = () => {
       const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
       w = r.width; h = r.height;
-      // On phones the straight lines rest halfway between the headline and the text below it.
-      const [head, foot] = [...canvas.parentElement!.children].slice(1).map((e) => e.getBoundingClientRect());
-      rest = w < 700 ? (head.bottom + foot.top) / 2 - r.top : h * 0.785;
+      place();
       canvas.width = w * d; canvas.height = h * d;
       ctx.setTransform(d, 0, 0, d, 0, 0);
       draw();
@@ -69,10 +75,10 @@ function Strands({ simple }: { simple: boolean }) {
     resized.observe(canvas);
     const seen = new IntersectionObserver(([e]) => {
       on = e.isIntersecting;
-      if (on && !frame && !still) { last = performance.now(); frame = requestAnimationFrame(step); }
+      if (on && !frame) { last = performance.now(); frame = requestAnimationFrame(step); }
     });
     seen.observe(canvas);
-    if (!still) canvas.parentElement!.addEventListener("pointermove", move, { passive: true });
+    if (!calm) canvas.parentElement!.addEventListener("pointermove", move, { passive: true });
     const box = canvas.parentElement!;
     return () => {
       on = false;
@@ -90,7 +96,6 @@ export function HeroText() {
   const [simple, setSimple] = useState(false);
   const mine = useRef(false);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setSimple(true);
     let id = 0;
     const flip = (next: boolean) => { if (mine.current) return; setSimple(next); id = window.setTimeout(() => flip(!next), next ? 6500 : 3800); };
     id = window.setTimeout(() => flip(true), 2200);
