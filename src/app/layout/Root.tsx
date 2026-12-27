@@ -1,81 +1,135 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
 import logoImg from "../../mylogo.png";
-import { Outlet, Link, useLocation } from "react-router";
+import { NOT_FOUND_TITLE, SITE, pages } from "../../content/seo";
+import { EMAIL, social } from "../../content/social";
 import { Footer } from "../components/Footer";
+import { Cursor } from "../components/site/motion";
+
+const links = [
+  { name: "Portfolio", to: "/portfolio" },
+  { name: "Services", to: "/services" },
+  { name: "About", to: "/about" },
+  { name: "Pricing", to: "/#pricing" },
+];
 
 export function Root() {
-  const location = useLocation();
-  const isHome = location.pathname === "/";
+  const { pathname, hash, key } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const firstPath = useRef(pathname);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const navigated = useRef(false);
+  if (pathname !== firstPath.current) navigated.current = true;
 
-  const navHref = (section: string) =>
-    isHome ? `#${section}` : `/#${section}`;
+  // Page metadata is in the prerendered HTML; keep it in step on in-app navigation.
+  useEffect(() => {
+    const meta = pages[pathname];
+    document.title = meta?.title ?? NOT_FOUND_TITLE;
+    if (!meta) return;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", SITE + pathname);
+  }, [pathname]);
+
+  useEffect(() => setOpen(false), [key]);
+
+  // The header is clear over the top of the home page hero, solid everywhere else.
+  useEffect(() => {
+    const read = () => setScrolled(scrollY > 30);
+    read();
+    addEventListener("scroll", read, { passive: true });
+    return () => removeEventListener("scroll", read);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    document.body.style.overflow = "hidden";
+    addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const isActive = (to: string, active: boolean) => (to.includes("#") ? pathname === "/" && hash === to.slice(1) : active);
+  const linkClass = (to: string) => ({ isActive: a }: { isActive: boolean }) =>
+    `font-semibold transition-opacity hover:opacity-100 ${isActive(to, a) ? "text-brand" : "opacity-80"}`;
 
   return (
-    <div
-      className="min-h-screen w-full"
-      style={{ backgroundColor: "#080808", fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-    >
-      {/* Sticky nav */}
-      <nav
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 border-b border-white/5"
-        style={{
-          backgroundColor: "rgba(8,8,8,0.85)",
-          backdropFilter: "blur(16px)",
-        }}
+    <div className="site min-h-screen w-full bg-ink">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-ink focus:px-5 focus:py-3 focus:font-bold focus:text-brand">
+        Skip to content
+      </a>
+
+      <div
+        className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${open || (pathname === "/" && !scrolled) ? "bg-transparent" : "bg-ink"}`}
       >
-        <Link
-          to="/"
-          style={{ textDecoration: "none" }}
-        >
-          <img
-            src={logoImg}
-            alt="BySoban"
-            style={{ height: "32px", width: "auto", display: "block" }}
-          />
-        </Link>
-
-        <div className="hidden md:flex items-center gap-8">
-          {["Work", "Services", "About", "Pricing", "Contact"].map((item) => (
-            <a
-              key={item}
-              href={navHref(item.toLowerCase())}
-              style={{
-                color: "#888888",
-                fontSize: "0.85rem",
-                fontWeight: 500,
-                textDecoration: "none",
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color = "#ffffff";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color = "#888888";
-              }}
-            >
-              {item}
-            </a>
-          ))}
+        <div className="mx-auto grid h-[72px] grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[1fr_auto_1fr] md:px-10">
+          <Link to="/" aria-label="BySoban home" className="justify-self-start">
+            <img src={logoImg} alt="BySoban" width={97} height={32} className="block h-8 w-auto" />
+          </Link>
+          <nav aria-label="Main" className={`hidden items-center gap-10 transition-opacity md:flex ${open ? "invisible opacity-0" : ""}`}>
+            {links.map((l) => <NavLink key={l.to} to={l.to} className={linkClass(l.to)}>{l.name}</NavLink>)}
+          </nav>
+          <button
+            ref={toggle}
+            type="button"
+            aria-expanded={open}
+            aria-controls="menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(!open)}
+            className="-mr-2 flex h-12 w-14 cursor-pointer flex-col items-center justify-center gap-[9px] justify-self-end"
+          >
+            <span className={`h-[2.5px] w-9 bg-current transition-transform duration-300 ${open ? "translate-y-[5.75px] rotate-45" : ""}`} />
+            <span className={`h-[2.5px] w-9 bg-current transition-transform duration-300 ${open ? "-translate-y-[5.75px] -rotate-45" : ""}`} />
+          </button>
         </div>
+      </div>
 
-        <a
-          href={navHref("contact")}
-          className="px-5 py-2 rounded-full transition-all duration-200 hover:opacity-90"
-          style={{
-            backgroundColor: "#C8F04E",
-            color: "#080808",
-            fontSize: "0.82rem",
-            fontWeight: 700,
-          }}
-        >
-          Let's Talk
-        </a>
-      </nav>
+      <div id="menu" className={`menu fixed inset-0 z-40 overflow-y-auto bg-card ${open ? "open" : ""}`}>
+        <div className="grid min-h-full gap-12 px-5 pb-10 pt-28 md:px-10 lg:grid-cols-[1fr_22rem] lg:items-end lg:gap-20">
+          <nav aria-label="Menu">
+            <ul>
+              {[{ name: "Home", to: "/" }, ...links, { name: "Contact", to: "/contact" }].map((l) => (
+                <li key={l.to} className="border-b border-line">
+                  <Link to={l.to} onClick={() => setOpen(false)} className="group title flex items-center justify-between py-3 text-[clamp(2.4rem,min(8vw,11svh),6rem)] text-white transition-colors hover:text-brand">
+                    <span className="transition-transform duration-300 group-hover:translate-x-4">{l.name}</span>
+                    <svg className="h-6 w-6 transition-transform duration-300 group-hover:rotate-90 md:h-8 md:w-8" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 1v18M1 10h18" stroke="currentColor" strokeWidth="1.4" /></svg>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="space-y-7 lg:pb-4">
+            <div>
+              <p className="text-soft">Email</p>
+              <a href={`mailto:${EMAIL}`} className="mt-1 block break-all text-lg font-semibold text-white hover:text-brand">{EMAIL}</a>
+            </div>
+            <div>
+              <p className="text-soft">Availability</p>
+              <p className="mt-1 text-lg font-semibold text-white">Open for new projects</p>
+            </div>
+            <ul className="flex flex-wrap gap-x-6 gap-y-3">
+              {social.map((s) => <li key={s.name}><a href={s.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-brand">{s.name}</a></li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
 
-      <main>
-        <Outlet />
+      {navigated.current && <div key={pathname} className="wipe" aria-hidden="true" />}
+
+      <main id="main">
+        <Outlet key={pathname} />
       </main>
 
       <Footer />
+      <Cursor />
+      <ScrollRestoration />
     </div>
   );
 }

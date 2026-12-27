@@ -1,40 +1,34 @@
 import { useState } from "react";
-import { HeroSection } from "../components/HeroSection";
-import { MarqueeStrip } from "../components/MarqueeStrip";
-import { ServicesSection } from "../components/ServicesSection";
-import { AboutSection } from "../components/AboutSection";
-import { PricingSection } from "../components/PricingSection";
-import { PortfolioSection } from "../components/PortfolioSection";
+import { AboutCanvas } from "../components/AboutCanvas";
+import { StatementSection } from "../components/AboutSection";
 import { ContactSection } from "../components/ContactSection";
+import { HeroText } from "../components/HeroText";
+import { MarqueeStrip } from "../components/MarqueeStrip";
+import { PortfolioSection } from "../components/PortfolioSection";
+import { PricingSection } from "../components/PricingSection";
+import { ReviewsSection } from "../components/ReviewsSection";
+import { ServicesSection } from "../components/ServicesSection";
+import { FaqSection, ProcessSection } from "../components/site/ui";
+import { homeFaqs } from "../../content/services";
 
 export function HomePage() {
   const [selectedPackage, setSelectedPackage] = useState("");
 
   return (
     <>
-      <div id="home">
-        <HeroSection />
-      </div>
-
-      <div className="mt-16">
-        <MarqueeStrip />
-      </div>
-
-      <div id="services">
-        <ServicesSection />
-      </div>
-
+      <div id="home"><HeroText /></div>
+      <MarqueeStrip />
       <div id="about">
-        <AboutSection />
+        <StatementSection />
+        <AboutCanvas photo />
       </div>
-
-      <PricingSection onSelectPackage={setSelectedPackage} />
       <PortfolioSection />
-
-      <ContactSection
-        selectedPackage={selectedPackage}
-        onPackageChange={setSelectedPackage}
-      />
+      <div id="services" className="bg-panel"><ServicesSection /></div>
+      <ProcessSection />
+      <ReviewsSection />
+      <PricingSection onSelectPackage={setSelectedPackage} />
+      <FaqSection faqs={homeFaqs} />
+      <ContactSection selectedPackage={selectedPackage} onPackageChange={setSelectedPackage} />
     </>
   );
 }

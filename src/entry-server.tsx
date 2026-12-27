@@ -4,7 +4,7 @@ import {
   createStaticRouter,
   StaticRouterProvider,
 } from "react-router";
-export { projects } from "./app/components/PortfolioSection";
+export { SITE, headHtml, pageImages, pages } from "./content/seo";
 import { routes } from "./app/routes";
 
 // Renders a route to HTML at build time so crawlers get the full page content.
