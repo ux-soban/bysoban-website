@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AboutCanvas } from "../components/AboutCanvas";
 import { StatementSection } from "../components/AboutSection";
 import { ContactSection } from "../components/ContactSection";
-import { HeroSection } from "../components/HeroSection";
+import { HeroText } from "../components/HeroText";
 import { MarqueeStrip } from "../components/MarqueeStrip";
 import { PortfolioSection } from "../components/PortfolioSection";
 import { PricingSection } from "../components/PricingSection";
@@ -16,11 +16,11 @@ export function HomePage() {
 
   return (
     <>
-      <div id="home"><HeroSection /></div>
+      <div id="home"><HeroText /></div>
       <MarqueeStrip />
       <div id="about">
         <StatementSection />
-        <AboutCanvas />
+        <AboutCanvas photo />
       </div>
       <PortfolioSection />
       <div id="services" className="bg-panel"><ServicesSection /></div>
