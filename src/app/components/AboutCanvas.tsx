@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as Press, type ReactNode } from "react";
 import cutout from "../../images/soban-about.webp";
-import { Reveal } from "./site/motion";
+import { isStill, isTouch, Reveal } from "./site/motion";
 import { Button, Container, SectionHead } from "./site/ui";
-
-const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** One object on the canvas. Pick it up with the mouse to move it, like in a design tool. */
 function Piece({ className, tag, delay = 0, children }: { className: string; tag: string; delay?: number; children: ReactNode }) {
@@ -49,7 +47,7 @@ function Rewrite() {
   const [picked, setPicked] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    if (calm()) return;
+    if (isStill()) return;
     let timer = 0, live = false;
     const wait = (ms: number) => new Promise<void>((r) => (timer = window.setTimeout(r, ms)));
     const type = async (text: string) => {
@@ -100,6 +98,21 @@ const flow = ["Research", "Wireframe", "Prototype", "Test"];
 
 /** About section drawn as a design file: every fact is an object on the canvas. */
 export function AboutCanvas({ photo = false, link = true, head = true }: { photo?: boolean; link?: boolean; head?: boolean }) {
+  const area = useRef<HTMLDivElement>(null);
+  // Touch screens: the piece in the middle of the screen gets selected, and Soban's cursor travels to it.
+  useEffect(() => {
+    if (!isTouch()) return;
+    const box = area.current!;
+    const seen = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
+      const el = target as HTMLElement;
+      el.classList.toggle("lit", isIntersecting);
+      if (!isIntersecting) return;
+      box.style.setProperty("--x", `${el.offsetLeft + el.offsetWidth - 74}px`);
+      box.style.setProperty("--y", `${Math.min(el.offsetTop + el.offsetHeight - 5, box.offsetHeight - 42)}px`);
+    }), { rootMargin: "-50% 0px -50% 0px" });
+    box.querySelectorAll(".piece").forEach((el) => seen.observe(el));
+    return () => seen.disconnect();
+  }, []);
   return (
     <section className={`sec ${head ? "" : "sec-join"}`}>
       <Container>
@@ -111,7 +124,7 @@ export function AboutCanvas({ photo = false, link = true, head = true }: { photo
             <span className="ml-auto hidden text-soft lg:block">Go on, move things around</span>
           </div>
 
-          <div className="canvas-area">
+          <div ref={area} className="canvas-area">
             <Piece className="is-belief" tag="Belief">
               <p className="title">I design<br />{" "}to <Rewrite /></p>
             </Piece>

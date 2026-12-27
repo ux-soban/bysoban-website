@@ -18,7 +18,7 @@ function GetInTouch() {
     <div className="relative py-[8vw]">
       <span aria-hidden="true" className="absolute left-[37%] top-[4%] h-[78%] w-[8vw] rotate-[32deg] rounded-full bg-[#1b2010]" />
       <span aria-hidden="true" className="absolute left-[53%] top-[18%] h-[78%] w-[8vw] rotate-[32deg] rounded-full bg-[#1b2010]" />
-      <Link to="/contact" className="relative mx-auto block w-fit whitespace-nowrap text-[15.2vw] font-bold leading-none tracking-[-0.07em] text-white transition-colors duration-300 [word-spacing:0.1em] hover:text-brand">
+      <Link to="/contact" className="big-link relative mx-auto block w-fit whitespace-nowrap text-[15.2vw] font-bold leading-none tracking-[-0.07em] text-white transition-colors duration-300 [word-spacing:0.1em] hover:text-brand">
         Get in touch
       </Link>
     </div>

@@ -135,6 +135,30 @@ html {
   .group:hover .shot img { transform: scale(1.015); }
   .group:hover .shot img + img { transform: translateY(-1.6%) scale(1.045); }
 }
+.group.lit .shot img { transform: scale(1.015); }
+.group.lit .shot img + img { transform: translateY(-1.6%) scale(1.045); }
+
+/* Second project of a service, uncovered by a slanted edge */
+.swap { clip-path: polygon(0 0, 0 0, -40% 100%, -40% 100%); transition: clip-path 0.7s ease-out; }
+@media (hover: hover) { .group:hover .swap { clip-path: polygon(0 0, 140% 0, 100% 100%, -40% 100%); } }
+
+/* Touch screens: the label that follows the mouse on a computer sits on the picture instead */
+.touch [data-tag]::after {
+  content: attr(data-tag);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 0.55rem 0.85rem;
+  background: #c8f04e;
+  color: #080808;
+  font-weight: 700;
+  font-size: 0.8rem;
+  transform: scale(0);
+  transform-origin: 0 100%;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.touch .lit > [data-tag]::after { transform: none; }
 
 .shot-filter {
   padding: 0.7rem 1.15rem;
@@ -144,7 +168,7 @@ html {
   transition: background-color 0.3s, color 0.3s;
 }
 .shot-filter span { margin-left: 0.3rem; opacity: 0.6; }
-.shot-filter:hover { background: #2c2c2c; }
+.touch .shot-filter:active, html:not(.touch) .shot-filter:hover { background: #2c2c2c; }
 .shot-filter[aria-pressed='true'] { background: #c8f04e; color: #080808; }
 
 /* ---------- About canvas ---------- */
@@ -200,7 +224,7 @@ html {
 .piece-edge i:nth-child(2) { right: -5px; top: -5px; }
 .piece-edge i:nth-child(3) { left: -5px; bottom: -5px; }
 .piece-edge i:nth-child(4) { right: -5px; bottom: -5px; }
-.piece:hover .piece-edge, .piece.held .piece-edge, .is-belief .piece-edge { opacity: 1; }
+html:not(.touch) .piece:hover .piece-edge, .piece.lit .piece-edge, .piece.held .piece-edge, .is-belief .piece-edge { opacity: 1; }
 
 .is-belief .title { padding: 1.1rem 1rem 1.3rem; font-size: clamp(2.6rem, 12.4vw, 5rem); line-height: 0.92; }
 .is-belief .title > span > span { display: inline-block; min-height: 1em; }
@@ -242,6 +266,22 @@ html {
 .is-place p:last-child { margin-top: 0.4rem; }
 
 .canvas-cursor { display: none; }
+
+@media (max-width: 1023px) {
+  .touch .canvas-cursor.is-soban {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    top: 0;
+    display: block;
+    font-size: 0.78rem;
+    color: #5f7d00;
+    transform: translate(var(--x, 60vw), var(--y, -4rem));
+    transition: transform 0.75s cubic-bezier(0.3, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+  .touch .canvas-cursor.is-soban b { position: absolute; left: 14px; top: 16px; padding: 0.2em 0.65em; border-radius: 0.2rem 0.8rem 0.8rem 0.8rem; background: #5f7d00; color: #fff; }
+}
 
 @media (min-width: 640px) and (max-width: 1023px) {
   .canvas-area { gap: 2.8rem 1.4rem; padding: 3rem 2rem 2rem; }
@@ -326,6 +366,8 @@ html {
 .animate-marquee {
   animation: marquee-scroll 40s linear infinite;
 }
+/* Safari lets "balance" on .title undo the no-wrap */
+.animate-marquee .title { text-wrap: nowrap; }
 
 .slash {
   display: inline-block;
@@ -351,11 +393,15 @@ html {
   transform: translate(-220%, 220%);
 }
 
-.group:hover .btn-arrow svg:first-child {
+html:not(.touch) .group:hover .btn-arrow svg:first-child,
+.touch .group:active .btn-arrow svg:first-child,
+.group.lit .btn-arrow svg:first-child {
   transform: translate(220%, -220%);
 }
 
-.group:hover .btn-arrow svg + svg {
+html:not(.touch) .group:hover .btn-arrow svg + svg,
+.touch .group:active .btn-arrow svg + svg,
+.group.lit .btn-arrow svg + svg {
   transform: none;
 }
 
@@ -569,7 +615,7 @@ html {
   .fly-list { gap: 4svh; padding: 0 5vw 56svh; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
   .animate-marquee,
   .wipe,
   .canvas *,
@@ -876,12 +922,20 @@ html {
 .sec-join { padding-top: 0; }
 .site .sec-join[id] { scroll-margin-top: 8rem; }
 
-/* Reduce Motion on a touch screen: the same changes as soft fades, without anything sliding */
+/* Reduce Motion on a touch screen: everything still answers, as fades and small moves. Nothing big slides or zooms. */
 @media (prefers-reduced-motion: reduce) and (hover: none) {
-  .swap { clip-path: none; opacity: 0; transition-property: opacity; }
+  .js .rise { transform: none; }
+  .js .focus-in .word { filter: blur(6px); }
+  .js .focus-in.in .word { filter: none; }
+  .animate-marquee { animation-duration: 75s; }
+  .hero-text .lift > span { animation-name: sharpen; }
+  .wipe { animation-name: fade-out; }
+  .menu { clip-path: none; opacity: 0; transition: opacity 0.4s, visibility 0s 0.4s; }
+  .menu.open { opacity: 1; transition: opacity 0.4s; }
+  .swap { clip-path: none; opacity: 0; transition: opacity 0.5s; }
   .lit > .swap { clip-path: none; opacity: 1; }
-  .step { background-image: none; transition-property: background-color, color; }
+  .step { background-image: none; transition: background-color 0.5s, color 0.5s; }
   .step.lit { background-color: #c8f04e; }
   .step-dark.lit { background-color: #fff; }
-  .site .swap, .site .step, .site .step > * { transition-duration: 0.5s !important; }
 }
+@keyframes fade-out { to { opacity: 0; } }

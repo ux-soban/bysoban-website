@@ -28,7 +28,8 @@ export function ServiceRows({ heading: Heading = "h3" }: { heading?: "h2" | "h3"
               </div>
               <Lit stay className="relative self-center lg:col-span-4 lg:col-start-9">
                 <Shot project={front} />
-                <div aria-hidden="true" className="swap absolute inset-0 transition-[clip-path] duration-700 ease-out [clip-path:polygon(0_0,0_0,-40%_100%,-40%_100%)] group-hover:[clip-path:polygon(0_0,140%_0,100%_100%,-40%_100%)]"><Shot project={back} eager /></div>
+                <div aria-hidden="true" className="swap absolute inset-0"><Shot project={back} eager /></div>
+                <span className="absolute inset-0" aria-hidden="true" data-tag="See what’s included" />
               </Lit>
             </Link>
           </Reveal>

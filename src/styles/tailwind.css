@@ -2,3 +2,6 @@
 @source '../**/*.{js,ts,jsx,tsx}';
 
 @import 'tw-animate-css';
+
+/* Mouse: hovering. Touch: scrolling to it (the "lit" class, see useTouchLight) or pressing it. */
+@custom-variant hover (&:is(html:not(.touch) *:hover, .lit, .touch *:active));

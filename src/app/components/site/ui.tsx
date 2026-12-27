@@ -144,7 +144,7 @@ export function Shot({ project, eager = false, className = "" }: { project: Proj
 export function ProjectCard({ project, eager = false, heading: Tag = "h3", detailed = false }: { project: Project; eager?: boolean; heading?: Heading; detailed?: boolean }) {
   return (
     <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="Open on Behance" className="shot-card group flex h-full flex-col">
-      <Shot project={project} eager={eager} />
+      <div className="relative" data-tag="Open on Behance"><Shot project={project} eager={eager} /></div>
       <div className="flex flex-1 items-start justify-between gap-4 pt-4 pb-2">
         <div>
           <Tag className="text-[1.35rem] font-bold uppercase leading-tight tracking-[-0.04em] text-white transition-colors duration-300 group-hover:text-brand">{project.name}</Tag>

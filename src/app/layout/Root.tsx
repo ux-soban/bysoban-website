@@ -4,7 +4,7 @@ import logoImg from "../../mylogo.png";
 import { NOT_FOUND_TITLE, SITE, pages } from "../../content/seo";
 import { EMAIL, social } from "../../content/social";
 import { Footer } from "../components/Footer";
-import { Cursor } from "../components/site/motion";
+import { Cursor, useTouchLight } from "../components/site/motion";
 
 const links = [
   { name: "Portfolio", to: "/portfolio" },
@@ -30,6 +30,8 @@ export function Root() {
     document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", SITE + pathname);
   }, [pathname]);
+
+  useTouchLight(pathname, open);
 
   useEffect(() => setOpen(false), [key]);
 

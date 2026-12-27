@@ -6,6 +6,17 @@ import { useEffect, useRef, type ElementType, type ReactNode } from "react";
  */
 let observer: IntersectionObserver | undefined;
 
+/** A screen without a mouse. Scrolling and pressing do there what hovering does on a computer. */
+export const isTouch = () => window.matchMedia("(hover: none)").matches;
+/** Computers set to "Reduce Motion" stand still. Phones with that setting get calmer versions, see the end of portfolio.css. */
+export const isStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches && !isTouch();
+
+if (typeof document !== "undefined" && isTouch()) {
+  document.documentElement.classList.add("touch");
+  // Safari on iPhone only shows pressed styles when the page listens for touches.
+  document.addEventListener("touchstart", () => {}, { passive: true });
+}
+
 function watch(el: Element) {
   observer ??= new IntersectionObserver(
     (entries) =>
@@ -95,7 +106,7 @@ function useTravel<T extends HTMLElement>(onMove: (el: T, t: number) => void) {
 export function Lit({ children, className = "", stay = false }: { children: ReactNode; className?: string; stay?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!window.matchMedia("(hover: none)").matches) return;
+    if (!isTouch()) return;
     const el = ref.current!;
     const seen = new IntersectionObserver(
       ([e]) => el.classList.toggle("lit", stay ? e.intersectionRatio >= 0.5 : e.isIntersecting),
@@ -105,6 +116,38 @@ export function Lit({ children, className = "", stay = false }: { children: Reac
     return () => seen.disconnect();
   }, [stay]);
   return <div ref={ref} className={className}>{children}</div>;
+}
+
+/** Lights the elements one after the other, each for a moment. */
+function sweep(els: Element[], wait = 0) {
+  const timers = els.flatMap((el, i) => [
+    window.setTimeout(() => el.classList.add("lit"), wait + i * 130),
+    window.setTimeout(() => el.classList.remove("lit"), wait + i * 130 + 420),
+  ]);
+  return () => { timers.forEach(clearTimeout); els.forEach((el) => el.classList.remove("lit")); };
+}
+
+/** Plays the hover effects of a page on touch screens, as its parts are scrolled into place. */
+export function useTouchLight(page: string, menuOpen: boolean) {
+  useEffect(() => {
+    if (!isTouch()) return;
+    const toggle = (margin: string) =>
+      new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: margin });
+    const find = (q: string) => [...document.querySelectorAll(q)];
+    // Cards and rows: the one in the middle of the screen. Buttons: while they are well in view.
+    const middle = toggle("-50% 0px -50% 0px"), inView = toggle("-22% 0px -22% 0px"), end = toggle("0px 0px -14% 0px");
+    find("main .shot-card, main li > a.group, main summary").forEach((el) => middle.observe(el));
+    find("main .group:has(> .btn-arrow)").forEach((el) => inView.observe(el));
+    find("footer .big-link").forEach((el) => end.observe(el));
+    const links = find("footer a.group");
+    let stop = () => {};
+    const row = new IntersectionObserver(([e]) => { stop(); if (e.isIntersecting) stop = sweep(links, 150); }, { rootMargin: "0px 0px -18% 0px" });
+    if (links[0]) row.observe(links[0].closest("ul")!);
+    return () => { [middle, inView, end, row].forEach((o) => o.disconnect()); stop(); };
+  }, [page]);
+  useEffect(() => {
+    if (menuOpen && isTouch()) return sweep([...document.querySelectorAll("#menu a.group")], 380);
+  }, [menuOpen]);
 }
 
 /** Paragraph that lights up word by word as it is scrolled past. */

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { isTouch } from "./site/motion";
 
 const STRANDS = 22, POINTS = 150;
 const ease = (a: number, b: number, v: number) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -11,10 +12,11 @@ function Strands({ simple }: { simple: boolean }) {
 
   useEffect(() => {
     const canvas = ref.current!, ctx = canvas.getContext("2d")!;
-    // Phones set to "Reduce Motion" get the same lines at a calmer pace, without the bend under the finger.
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, pace = calm ? 0.55 : 1;
+    // Phones set to "Reduce Motion" get the same lines at a calmer pace.
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, pace = calm ? 0.55 : 1, touch = isTouch();
     let w = 0, h = 0, rest = 0, frame = 0, on = true, tidy = 0, time = 0, last = 0;
     const mouse = { x: -999, y: -999, pull: 0 };
+    let finger = 0;
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
@@ -49,7 +51,8 @@ function Strands({ simple }: { simple: boolean }) {
       place();
       time += gap;
       tidy += (goal.current - tidy) * Math.min(1, gap * 1.7);
-      mouse.pull *= 0.985;
+      if (touch) { mouse.pull += (finger - mouse.pull) * 0.09; finger *= 0.97; }
+      else mouse.pull *= 0.985;
       draw();
       frame = on ? requestAnimationFrame(step) : 0;
     };
@@ -71,6 +74,11 @@ function Strands({ simple }: { simple: boolean }) {
       const r = canvas.getBoundingClientRect();
       mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.pull = 1;
     };
+    // A finger bends the lines too, also while it scrolls the page.
+    const drag = (e: TouchEvent) => {
+      const r = canvas.getBoundingClientRect(), t = e.touches[0];
+      mouse.x = t.clientX - r.left; mouse.y = t.clientY - r.top; finger = 1;
+    };
     const resized = new ResizeObserver(size);
     resized.observe(canvas);
     const seen = new IntersectionObserver(([e]) => {
@@ -78,14 +86,17 @@ function Strands({ simple }: { simple: boolean }) {
       if (on && !frame) { last = performance.now(); frame = requestAnimationFrame(step); }
     });
     seen.observe(canvas);
-    if (!calm) canvas.parentElement!.addEventListener("pointermove", move, { passive: true });
     const box = canvas.parentElement!;
+    if (touch) { box.addEventListener("touchstart", drag, { passive: true }); box.addEventListener("touchmove", drag, { passive: true }); }
+    else if (!calm) box.addEventListener("pointermove", move, { passive: true });
     return () => {
       on = false;
       cancelAnimationFrame(frame);
       resized.disconnect();
       seen.disconnect();
       box.removeEventListener("pointermove", move);
+      box.removeEventListener("touchstart", drag);
+      box.removeEventListener("touchmove", drag);
     };
   }, []);
   return <canvas ref={ref} aria-hidden="true" className="strands" />;

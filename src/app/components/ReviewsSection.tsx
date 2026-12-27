@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from "react";
+import { isStill } from "./site/motion";
 import { reviews, type Review } from "../../content/reviews";
 
 /** The logo's two slanted bars, used as a quotation mark. */
@@ -40,7 +41,9 @@ const title = ["Easy to", "work with,", "clients say"];
 export function ReviewsSection() {
   const box = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isStill()) return;
+    // Phones set to "Reduce Motion": the cards turn a little, but don't drift.
+    const drift = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1;
     const el = box.current!;
     const cards = [...el.querySelectorAll<HTMLElement>(".fly-card")];
     let frame = 0;
@@ -53,7 +56,7 @@ export function ReviewsSection() {
       cards.forEach((card, i) => {
         const p = (card.parentElement!.getBoundingClientRect().top + card.offsetHeight / 2) / innerHeight - 0.5;
         const c = Math.min(1, Math.max(-1, p));
-        card.style.transform = `translateY(${(c * paths[i][2] * innerHeight).toFixed(1)}px) rotate(${(c * tilt * paths[i][1]).toFixed(2)}deg)`;
+        card.style.transform = `translateY(${(c * paths[i][2] * innerHeight * drift).toFixed(1)}px) rotate(${(c * tilt * paths[i][1]).toFixed(2)}deg)`;
       });
     };
     const queue = () => (frame ||= requestAnimationFrame(update));
