@@ -11,8 +11,8 @@ export function ServiceRows({ heading: Heading = "h3" }: { heading?: "h2" | "h3"
       {services.map((s, i) => {
         const [front, back] = s.projects.map(getProject);
         return (
-          <Reveal as="li" key={s.slug} className="border-b border-line">
-            <Link to={`/services/${s.slug}`} data-cursor="See what’s included" className="group grid gap-8 py-10 lg:grid-cols-12 lg:gap-6 lg:py-14">
+          <Reveal as="li" key={s.slug} className="border-b border-line last:border-b-0">
+            <Link to={`/services/${s.slug}`} data-cursor="See what’s included" className="group grid gap-8 py-10 lg:grid-cols-12 lg:gap-6 lg:py-14 [li:last-child>&]:pb-0">
               <span className="font-semibold text-soft lg:col-span-1 lg:pt-2">0{i + 1}</span>
               <div className="lg:col-span-6">
                 <Heading className="title flex items-start justify-between gap-6 text-[clamp(1.9rem,3.6vw,3.4rem)] text-white transition-colors duration-300 group-hover:text-brand">
