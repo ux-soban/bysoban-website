@@ -19,6 +19,8 @@
 @keyframes bob { from { transform: translateY(-0.45em) rotate(var(--r, 0deg)); } to { transform: translateY(0.45em) rotate(calc(var(--r, 0deg) * -0.4)); } }
 
 /* Web app */
+.stage.saas { height: 28.3em; }
+.saas .stage-bars i { height: 25em; }
 .tile {
   position: absolute;
   padding: 1.2em;
@@ -53,13 +55,6 @@
 .t-tasks ul { margin-top: 0.8em; }
 .t-tasks li i { flex: none; width: 1.4em; height: 1.4em; padding: 0.2em; border: 1.5px solid #5d5d5d; color: transparent; transition: background 0.25s, color 0.25s, border-color 0.25s; }
 .is-tidy .t-tasks li i { background: #c8f04e; border-color: #c8f04e; color: #080808; transition-delay: calc(1s + var(--n) * 0.4s); }
-.sorter { position: absolute; left: 50%; bottom: 0; display: flex; align-items: center; gap: 1em; padding: 0.6em 1em; font-size: 1.3em; font-weight: 700; white-space: nowrap; cursor: pointer; transform: translateX(-50%); }
-.sorter > span { color: #757575; transition: color 0.3s; }
-.sorter > span.on { color: #fff; }
-.sorter > i { width: 4em; height: 2.1em; padding: 0.25em; border-radius: 9em; background: #333; transition: background 0.3s; }
-.sorter > i > i { display: block; width: 1.6em; height: 1.6em; border-radius: 9em; background: #fff; transition: transform 0.45s var(--snap), background 0.3s; }
-.is-tidy .sorter > i { background: #c8f04e; }
-.is-tidy .sorter > i > i { background: #080808; transform: translateX(1.9em); }
 
 /* Mobile app */
 .handset { position: absolute; left: 9.4em; top: 0.6em; width: 16em; height: 33.4em; padding: 0.55em; border-radius: 2.9em; background: #2b2b2b; box-shadow: 0 0 0 1px #444, 0 2em 5em rgba(0, 0, 0, 0.6); transform: rotate(-4deg); }

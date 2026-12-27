@@ -10,12 +10,10 @@ import { isStill, isTouch } from "./site/motion";
 function useSteps(ref: RefObject<HTMLElement | null>, times: number[]) {
   const end = times.length - 1;
   const [step, setStep] = useState(end);
-  const held = useRef(false);
   useEffect(() => {
     if (isStill()) return;
     let timer = 0;
     const go = (n: number) => {
-      if (held.current) return;
       setStep(n);
       timer = window.setTimeout(() => go(n === end ? 0 : n + 1), times[n]);
     };
@@ -23,9 +21,7 @@ function useSteps(ref: RefObject<HTMLElement | null>, times: number[]) {
     seen.observe(ref.current!);
     return () => { seen.disconnect(); clearTimeout(timer); };
   }, []);
-  /** Stops the loop and shows the given step. */
-  const hold = (n: number) => { held.current = true; setStep(n); };
-  return [step, hold] as const;
+  return step;
 }
 
 /** Room for a scene. Loose parts lean towards the mouse, or drift a little while a phone scrolls. */
@@ -60,8 +56,7 @@ const tasks = ["Invite your team", "Connect your data", "Set up billing"];
 
 function SaasScene() {
   const box = useRef<HTMLDivElement>(null);
-  const [step, hold] = useSteps(box, [1900, 5200]);
-  const tidy = step === 1;
+  const tidy = useSteps(box, [1900, 5200]) === 1;
   return (
     <Stage name={`saas ${tidy ? "is-tidy" : ""}`} box={box}>
       <div aria-hidden="true">
@@ -86,11 +81,6 @@ function SaasScene() {
           <ul>{tasks.map((t, i) => <li key={t} style={at({ "--n": i })}><i><Check /></i>{t}</li>)}</ul>
         </div>
       </div>
-      <button type="button" role="switch" aria-checked={tidy} aria-label="Tidy up the dashboard" onClick={() => hold(tidy ? 0 : 1)} className="sorter">
-        <span className={tidy ? "" : "on"}>Complex</span>
-        <i><i /></i>
-        <span className={tidy ? "on" : ""}>Simple</span>
-      </button>
     </Stage>
   );
 }
@@ -105,7 +95,7 @@ const flow = ["Browse", "Choose", "Pay", "Done"];
 
 function AppScene() {
   const box = useRef<HTMLDivElement>(null);
-  const [step] = useSteps(box, [2300, 2300, 2500, 3400]);
+  const step = useSteps(box, [2300, 2300, 2500, 3400]);
   return (
     <Stage name={`app at-${step}`} box={box}>
       <div aria-hidden="true">
@@ -159,7 +149,7 @@ function MiniPage({ plain = false }: { plain?: boolean }) {
 
 function SiteScene() {
   const box = useRef<HTMLDivElement>(null);
-  const [step] = useSteps(box, [1500, 1900, 1100, 4600]);
+  const step = useSteps(box, [1500, 1900, 1100, 4600]);
   return (
     <Stage name={`web at-${step}`} box={box}>
       <div aria-hidden="true">
