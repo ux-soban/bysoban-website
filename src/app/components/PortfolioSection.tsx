@@ -5,7 +5,7 @@ const featured = ["spinesync", "1invest", "shoplify", "eco-heera", "kubefinance"
 
 export function PortfolioSection() {
   return (
-    <section id="work" className="py-24 md:py-36">
+    <section id="work" className="sec sec-join">
       <Container>
         <SectionHead label="Selected work" text="Projects," muted="from clinics to crypto" />
         <div className="mt-14 md:mt-20"><WorkGrid projects={featured} detailed columns={3} /></div>

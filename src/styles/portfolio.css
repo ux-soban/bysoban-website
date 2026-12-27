@@ -544,11 +544,11 @@ html {
 .review-by .slash { font-size: 0.85rem; }
 
 /* The headline stays pinned while the cards float up over it */
-.fly { --t: 0; }
-.fly-title { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100svh; margin-bottom: -22svh; text-align: center; font-size: min(15.6vw, 25svh); line-height: 0.88; white-space: nowrap; }
+.fly { --t: 0; --size: min(15.6vw, 25svh); --tall: calc(var(--size) * 2.64 + var(--sec) * 2); }
+.fly-title { position: sticky; top: calc(50svh - var(--tall) / 2); display: flex; flex-direction: column; justify-content: center; height: var(--tall); text-align: center; font-size: var(--size); line-height: 0.88; white-space: nowrap; }
 .fly-title > span { color: color-mix(in srgb, var(--lit, #fff) calc(clamp(0, var(--t) * 3.4 - var(--i) * 0.9, 1) * 100%), #2b2d26); }
 .fly-title > :last-child { --lit: #c8f04e; }
-.fly-list { position: relative; display: grid; gap: 14svh; padding: 0 1.25rem 34svh; }
+.fly-list { position: relative; display: grid; gap: 14svh; margin-top: calc(var(--sec) * -0.5); padding: 0 1.25rem calc(var(--tall) - var(--sec) + 1.5rem); }
 .fly-list > li { width: min(25rem, 80%); margin-left: calc((100% - min(25rem, 80%)) * var(--x)); }
 .fly-card { display: flex; flex-direction: column; padding: 1.75rem; box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.55); will-change: transform; }
 .fly-card .quote-mark { font-size: 2.3rem; }
@@ -560,8 +560,8 @@ html {
 .fly-card.is-dark { background: #1b1e12; color: #fff; }
 .fly-card.is-dark .is-key { color: #c8f04e; }
 @media (min-width: 768px) {
-  .fly-title { font-size: min(14.5vw, 27svh); }
-  .fly-list { gap: 4svh; padding-inline: 5vw; }
+  .fly { --size: min(14.5vw, 27svh); }
+  .fly-list { gap: 4svh; padding: 0 5vw 56svh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -863,3 +863,10 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .fly { --t: 1; }
 }
+
+/* One gap for the whole site. Two neighbours with the same background share it: the second one joins. */
+:root { --sec: 4.5rem; }
+@media (min-width: 768px) { :root { --sec: 7rem; } }
+.sec { padding-block: var(--sec); }
+.sec-join { padding-top: 0; }
+.site .sec-join[id] { scroll-margin-top: 8rem; }

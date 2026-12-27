@@ -27,7 +27,7 @@ export function HomePage() {
       <ProcessSection />
       <ReviewsSection />
       <PricingSection onSelectPackage={setSelectedPackage} />
-      <FaqSection faqs={homeFaqs} />
+      <FaqSection join faqs={homeFaqs} />
       <ContactSection selectedPackage={selectedPackage} onPackageChange={setSelectedPackage} />
     </>
   );

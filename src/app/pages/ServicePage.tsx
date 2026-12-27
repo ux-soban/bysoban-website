@@ -14,7 +14,7 @@ export function ServicePage() {
 
   return (
     <>
-      <header className="overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
+      <header className="overflow-hidden pt-32 pb-(--sec) md:pt-40">
         <Container>
           <Breadcrumbs items={[{ name: "Services", to: "/services" }, { name: service.name }]} />
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -33,7 +33,7 @@ export function ServicePage() {
         </Container>
       </header>
 
-      <section className="border-t border-line py-24 md:py-36">
+      <section className="sec sec-join">
         <Container>
           <Statement as="h2" text={service.fitTitle} className="max-w-[18ch] text-[clamp(2.1rem,5.6vw,5.2rem)] text-white" />
           <div className="mt-10 grid lg:grid-cols-12">
@@ -42,7 +42,7 @@ export function ServicePage() {
         </Container>
       </section>
 
-      <section className="bg-panel py-24 md:py-36">
+      <section className="bg-panel sec">
         <Container>
           <SectionHead label="Included" text="What I can" muted="design for you" />
           <dl className="mt-14 grid gap-2 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
@@ -58,7 +58,7 @@ export function ServicePage() {
         </Container>
       </section>
 
-      <section className="py-24 md:py-36">
+      <section className="sec">
         <Container>
           <SectionHead label="Work" text={service.workTitle} />
           <div className="mt-14 md:mt-20"><WorkGrid projects={work} columns={work.length === 3 ? 3 : 2} /></div>
@@ -68,7 +68,7 @@ export function ServicePage() {
 
       <ProcessSection />
 
-      <section className="py-24 md:py-36">
+      <section className="sec">
         <Container className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <Title text="What you’ll" muted="receive" className="text-[clamp(2.3rem,4.4vw,4.2rem)] text-white" />
@@ -99,7 +99,7 @@ export function ServicePage() {
         </Container>
       </section>
 
-      <div className="border-t border-line"><FaqSection faqs={service.faqs} text="Good" muted="to know" /></div>
+      <FaqSection join faqs={service.faqs} text="Good" muted="to know" />
       <CtaBand to={contact} />
     </>
   );

@@ -28,7 +28,7 @@ function GetInTouch() {
 export function Footer() {
   return (
     <footer className="overflow-hidden bg-ink">
-      <Container className="pt-16 md:pt-24">
+      <Container className="pt-(--sec)">
         <ul className="grid grid-cols-2 gap-x-6 border-t border-line sm:grid-cols-3 lg:grid-cols-5">
           {social.map((s) => (
             <li key={s.name}>

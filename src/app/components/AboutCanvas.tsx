@@ -101,7 +101,7 @@ const flow = ["Research", "Wireframe", "Prototype", "Test"];
 /** About section drawn as a design file: every fact is an object on the canvas. */
 export function AboutCanvas({ photo = false, link = true, head = true }: { photo?: boolean; link?: boolean; head?: boolean }) {
   return (
-    <section className={head ? "py-24 md:py-36" : "pb-24 md:pb-36"}>
+    <section className={`sec ${head ? "" : "sec-join"}`}>
       <Container>
         {head ? <SectionHead label="About" text="Me, laid out" muted="like a design file" /> : <h2 className="sr-only">About Soban at a glance</h2>}
         <div className={`canvas ${head ? "mt-14 md:mt-20" : ""} ${photo ? "has-photo" : ""}`}>

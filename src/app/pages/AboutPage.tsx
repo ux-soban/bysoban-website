@@ -25,7 +25,7 @@ export function AboutPage() {
 
       <ProcessSection />
 
-      <section className="py-24 md:py-36">
+      <section className="sec">
         <Container>
           <SectionHead label="Beliefs" text="What I believe" muted="about design" />
           <ul className="mt-14 border-t border-line md:mt-20">

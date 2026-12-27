@@ -55,7 +55,7 @@ const HIDDEN = ["1 month support", "User testing session", "Priority delivery"];
 
 export function PricingSection({ onSelectPackage }: { onSelectPackage: (pkg: string) => void }) {
   return (
-    <section id="pricing" className="bg-ink py-24 md:py-36">
+    <section id="pricing" className="sec sec-join bg-ink">
       <Container>
         <SectionHead label="Pricing" text="Simple plans," muted="clear prices">
           <p className="mt-8 max-w-[48ch] text-lg leading-relaxed text-soft">Pay once per project. Pick the package that fits your number of screens, and I’ll take it from there.</p>

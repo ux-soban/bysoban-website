@@ -40,7 +40,7 @@ export function ServiceRows({ heading: Heading = "h3" }: { heading?: "h2" | "h3"
 
 export function ServicesSection() {
   return (
-    <section className="py-24 md:py-36">
+    <section className="sec">
       <Container>
         <SectionHead label="Services" text="Design services" muted="for products people use" />
         <div className="mt-14 md:mt-20"><ServiceRows /></div>

@@ -165,7 +165,7 @@ export function ContactSection({ selectedPackage, onPackageChange, projectType, 
   };
 
   return (
-    <section id="contact" className={asPage ? "pt-28 pb-10 md:pt-36" : "bg-ink pb-24 md:pb-36"}>
+    <section id="contact" className={asPage ? "pt-28 md:pt-36" : "bg-ink"}>
       <Container>
         <div className="on-lime relative overflow-hidden bg-brand p-3 md:p-6">
           <span aria-hidden="true" className="absolute -top-32 left-[2%] h-[46rem] w-40 rotate-[32deg] rounded-full bg-[#b9e23c]" />

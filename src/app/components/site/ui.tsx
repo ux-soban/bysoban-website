@@ -171,9 +171,9 @@ export function WorkGrid({ projects, heading, detailed = false, columns = 2 }: {
   );
 }
 
-export function FaqSection({ faqs, muted = "answered", text = "Questions,", onContactPage = false }: { faqs: Faq[]; text?: string; muted?: string; onContactPage?: boolean }) {
+export function FaqSection({ faqs, muted = "answered", text = "Questions,", onContactPage = false, join = false }: { faqs: Faq[]; text?: string; muted?: string; onContactPage?: boolean; /** Follows a section with the same background. */ join?: boolean }) {
   return (
-    <section id="faq" className="py-24 md:py-36">
+    <section id="faq" className={`sec ${join ? "sec-join" : ""} ${onContactPage ? "pb-0!" : ""}`}>
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
@@ -206,7 +206,7 @@ export function FaqSection({ faqs, muted = "answered", text = "Questions,", onCo
 
 export function ProcessSection() {
   return (
-    <section className="on-lime bg-brand py-24 md:py-36">
+    <section className="on-lime sec bg-brand">
       <Container>
         <SectionHead onLime label="Process" text="How we’ll" muted="work together" />
         <ol className="mt-14 grid gap-2 sm:grid-cols-2 md:mt-20 lg:grid-cols-5">
@@ -229,7 +229,7 @@ export function ProcessSection() {
 
 export function CtaBand({ text = "Have a project in mind?", body = "Tell me what you’re building. I’ll reply within 24 hours with ideas and the package that fits.", to = "/contact" }: { text?: string; body?: string; to?: string }) {
   return (
-    <section className="on-lime relative overflow-hidden bg-brand py-24 text-ink md:py-32">
+    <section className="on-lime relative sec overflow-hidden bg-brand text-ink">
       <span aria-hidden="true" className="absolute -top-40 right-[12%] hidden h-[34rem] w-32 rotate-[32deg] rounded-full bg-[#b9e23c] md:block" />
       <span aria-hidden="true" className="absolute right-[2%] top-24 hidden h-[34rem] w-32 rotate-[32deg] rounded-full bg-[#b9e23c] md:block" />
       <Container className="relative">

@@ -11,7 +11,7 @@ export function ServicesPage() {
         muted="for products people use"
         intro="Three things I design, start to finish. Research, wireframes and a clickable prototype are part of how I work on each of them."
       />
-      <Container className="pb-24 md:pb-36"><ServiceRows heading="h2" /></Container>
+      <Container className="pb-(--sec)"><ServiceRows heading="h2" /></Container>
       <ProcessSection />
       <FaqSection faqs={homeFaqs} />
       <CtaBand />

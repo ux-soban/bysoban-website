@@ -15,7 +15,7 @@ export function PortfolioPage() {
         muted="up close"
         intro="Websites, mobile apps and dashboards for property, finance, health and retail. Pick any project to open it on Behance."
       />
-      <Container className="pb-28 md:pb-44">
+      <Container className="pb-(--sec)">
         <div role="group" aria-label="Show projects by type" className="mb-10 flex flex-wrap gap-2 md:mb-14">
           {filters.map(([name, value]) => (
             <button key={name} type="button" aria-pressed={type === value} onClick={() => setType(value)} className="shot-filter">
