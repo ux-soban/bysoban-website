@@ -26,21 +26,32 @@ export type Project = {
 const PROFILE = "https://www.behance.net/sobansaeed";
 
 /** Behance case study of each project: slug → https://www.behance.net/gallery/… */
-const links: Record<string, string> = {};
+const links: Record<string, string> = {
+  "spinesync": "https://www.behance.net/gallery/258319807/Chiromier-Chiropractic-Holistic-Healing-Website",
+  "1invest": "https://www.behance.net/gallery/258304781/1lnvest-Stocks-Trading-Mobile-App-UIUX-Design",
+  "shoplify": "https://www.behance.net/gallery/258320443/Shoplify-E-Commerce-Mobile-App-UIUX-Design",
+  "eco-heera": "https://www.behance.net/gallery/258368399/EcoHeera-Lab-Grown-Diamonds-Jewelry-Website-Design",
+  "xly": "https://www.behance.net/gallery/258201965/XLY-Mobile-App-Design",
+  "realtora": "https://www.behance.net/gallery/258369097/EstateCraft-Real-Estate-Website-UIUX-Design",
+  "brokerage-space": "https://www.behance.net/gallery/258320681/Brokerage-Space-Real-Estate-Automation-Platform",
+  "kubefinance": "https://www.behance.net/gallery/258366081/Kube-Merchants-FinTech-Mobile-App-UIUX-Design",
+  "anew": "https://www.behance.net/gallery/258360419/Anew-Legal-Legal-Tech-Platform-UIUX-Design",
+  "kugula": "https://www.behance.net/gallery/258367339/Kugula-E-Commerce-Marketplace-Mobile-App-Design",
+};
 
 type Row = [slug: string, name: string, type: ProjectType, kind: string, accent: string, summary: string, extra?: { isDark?: boolean; crop?: string }];
 
 const rows: Row[] = [
-  ["spinesync", "SpineSync", "Website", "Chiropractic website", "#4d6b5f", "A calm clinic website with treatment pages, a podcast and an appointment button always in reach.", { crop: "chiropractic-a" }],
-  ["1invest", "1Invest", "Mobile app", "Stock trading app", "#3878fb", "Stocks and crypto in one bright app, with a portfolio view, live-style charts and simple buy and sell flows.", { crop: "invest-a" }],
-  ["shoplify", "Shoplify", "Mobile app", "E-commerce app", "#d0a63c", "The full shopping journey, from discovering a look to reviewing the cart and checking out.", { crop: "shoplify-a" }],
-  ["eco-heera", "Eco Heera", "Website", "Lab-grown diamond store", "#00957d", "An online store for a sustainable diamond brand, with categories, a ring builder and an editorial story.", { crop: "ecohera-a" }],
-  ["xly", "XLY", "Mobile app", "Crypto betting app", "#35c06f", "Sign-in, a Bitcoin wallet and full bet history for a crypto sports betting platform.", { isDark: true }],
-  ["realtora", "Realtora", "Website", "Real estate website", "#5ba7a4", "Filterable listings, detailed property pages and easy ways to reach an agent."],
-  ["brokerage-space", "Brokerage Space", "Website", "SaaS website for brokers", "#2b8a8a", "A landing page for an all-in-one platform covering transactions, CRM and CMS for real estate brokers."],
-  ["kubefinance", "KubeFinance", "Mobile app", "Business finance app", "#8b46f5", "Balances, payment links, transactions and loyalty points for small businesses."],
-  ["anew", "Anew", "Dashboard", "Divorce planning dashboard", "#1c7a4a", "Finances, court filings and support groups brought together in one calm workspace.", { crop: "anew-a" }],
-  ["kugula", "Kugula", "Mobile app", "Marketplace app", "#e11d3a", "Cars, homes, electronics and jobs in one marketplace, with uploads and order updates."],
+  ["spinesync", "Chiromier", "Website", "Chiropractic & holistic healing website", "#4d6b5f", "A calm clinic website with treatment pages, a podcast and an appointment button always in reach.", { crop: "chiropractic-a" }],
+  ["1invest", "1Invest", "Mobile app", "Stocks & trading mobile app", "#3878fb", "Stocks and crypto in one bright app, with a portfolio view, live-style charts and simple buy and sell flows.", { crop: "invest-a" }],
+  ["shoplify", "Shoplify", "Mobile app", "E-commerce mobile app", "#d0a63c", "The full shopping journey, from discovering a look to reviewing the cart and checking out.", { crop: "shoplify-a" }],
+  ["eco-heera", "EcoHeera", "Website", "Lab-grown diamonds & jewelry website", "#00957d", "An online store for a sustainable diamond brand, with categories, a ring builder and an editorial story.", { crop: "ecohera-a" }],
+  ["xly", "XLY", "Mobile app", "Crypto betting mobile app", "#35c06f", "Sign-in, a Bitcoin wallet and full bet history for a crypto sports betting platform.", { isDark: true }],
+  ["realtora", "EstateCraft", "Website", "Real estate website", "#5ba7a4", "Filterable listings, detailed property pages and easy ways to reach an agent."],
+  ["brokerage-space", "Brokerage Space", "Website", "Real estate automation platform", "#2b8a8a", "A landing page for an all-in-one platform covering transactions, CRM and CMS for real estate brokers."],
+  ["kubefinance", "Kube", "Mobile app", "Merchants & fintech mobile app", "#8b46f5", "Balances, payment links, transactions and loyalty points for small businesses."],
+  ["anew", "Anew Legal", "Dashboard", "Legal tech platform", "#1c7a4a", "Finances, court filings and support groups brought together in one calm workspace.", { crop: "anew-a" }],
+  ["kugula", "Kugula", "Mobile app", "E-commerce & marketplace mobile app", "#e11d3a", "Cars, homes, electronics and jobs in one marketplace, with uploads and order updates."],
   ["brokerspc-john", "BrokerSpc John", "Website", "Luxury realtor website", "#c8f04e", "A dark, editorial site for a realtor with a curated collection of homes.", { isDark: true }],
   ["space-visualizer", "Space Visualizer", "Website", "Interior design SaaS website", "#3b82f6", "A landing page for a tool that lets people restyle a room before buying anything."],
   ["fooders", "Fooders", "Mobile app", "Home food app", "#ffa62b", "Finds home cooks, caterers and food events nearby, with ordering built in."],
