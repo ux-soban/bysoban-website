@@ -148,6 +148,16 @@ html {
   .group:hover .shot img + img { transform: translateY(-1.6%) scale(1.045); }
 }
 
+/* Version D: every tile is dark glass, lit by the project's own color. */
+.glass .shot {
+  --tile: radial-gradient(circle at 62% 38%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 68%), #14160f !important;
+  --bar: rgba(255, 255, 255, 0.045) !important;
+}
+/* Dark designs get a stronger light behind them, so their edges stay clear */
+.glass .shot.is-dark-design {
+  --tile: radial-gradient(circle at 56% 44%, color-mix(in srgb, var(--accent) 78%, transparent), color-mix(in srgb, var(--accent) 22%, transparent) 52%, transparent 82%), #14160f !important;
+}
+
 .shot-filter {
   padding: 0.7rem 1.15rem;
   background: #1f1f1f;

@@ -133,7 +133,7 @@ type Heading = "h2" | "h3";
 export function Shot({ project, eager = false, className = "" }: { project: Project; eager?: boolean; className?: string }) {
   const load = { loading: eager ? "eager" : "lazy", decoding: "async" } as const;
   return (
-    <div className={`shot ${className}`} style={{ "--accent": project.accent } as CSSProperties}>
+    <div className={`shot ${project.onLime ? "is-dark-design" : ""} ${className}`} style={{ "--accent": project.accent } as CSSProperties}>
       <img src={project.back} alt="" {...load} />
       <img src={project.front} alt={`${project.name}, ${project.kind.toLowerCase()} design by Soban Saeed`} {...load} />
     </div>
