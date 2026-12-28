@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { services } from "../../content/services";
-import { social } from "../../content/social";
+import { social, whatsapp } from "../../content/social";
 import { Container } from "./site/ui";
 
 const pageLinks = [
@@ -29,8 +29,8 @@ export function Footer() {
   return (
     <footer className="overflow-hidden bg-ink">
       <Container className="pt-(--sec)">
-        <ul className="grid grid-cols-2 gap-x-6 border-t border-line sm:grid-cols-3 lg:grid-cols-5">
-          {social.map((s) => (
+        <ul className="grid grid-cols-2 gap-x-6 border-t border-line sm:grid-cols-3 lg:grid-cols-6">
+          {[...social, whatsapp].map((s) => (
             <li key={s.name}>
               <a href={s.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between py-5 font-semibold text-white transition-colors hover:text-brand lg:justify-start lg:gap-3">
                 {s.name}
