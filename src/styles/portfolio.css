@@ -173,6 +173,7 @@ html {
 
 /* ---------- About canvas ---------- */
 .canvas {
+  --pop: #c8f04e; --on-pop: #080808; --edge: #080808; --tip: #080808;
   border: 1px solid #2d2f27;
   border-radius: 1rem;
   overflow: hidden;
@@ -207,19 +208,19 @@ html {
   font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
-  color: #55603a;
+  color: #5c5c5c;
 }
 
 .piece-edge {
   position: absolute;
   z-index: 1;
   inset: 0;
-  border: 1.5px solid #5f7d00;
+  border: 1.5px solid var(--edge);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s;
 }
-.piece-edge i { position: absolute; width: 9px; height: 9px; border: 1.5px solid #5f7d00; background: #fff; }
+.piece-edge i { position: absolute; width: 9px; height: 9px; border: 1.5px solid var(--edge); background: #fff; }
 .piece-edge i:nth-child(1) { left: -5px; top: -5px; }
 .piece-edge i:nth-child(2) { right: -5px; top: -5px; }
 .piece-edge i:nth-child(3) { left: -5px; bottom: -5px; }
@@ -249,14 +250,14 @@ html:not(.touch) .piece:hover .piece-edge, .piece.lit .piece-edge, .piece.held .
 
 .is-skills .rise { background: #fff; }
 .is-skills li { display: flex; align-items: center; gap: 0.6rem; padding-block: 0.24rem; font-size: 0.95rem; font-weight: 600; }
-.is-skills .slash { color: #8fb512; }
+.is-skills .slash { color: var(--edge); }
 
 .is-flow .rise { padding: 0; }
 .is-flow ol { display: flex; justify-content: space-between; position: relative; }
-.is-flow ol::before { content: ''; position: absolute; inset: 50% 0 auto; height: 2px; background: repeating-linear-gradient(90deg, #5f7d00 0 7px, transparent 7px 13px); background-size: 13px 2px; animation: flow 0.9s linear infinite; }
+.is-flow ol::before { content: ''; position: absolute; inset: 50% 0 auto; height: 2px; background: repeating-linear-gradient(90deg, var(--edge) 0 7px, transparent 7px 13px); background-size: 13px 2px; animation: flow 0.9s linear infinite; }
 @keyframes flow { to { background-position: 13px 0; } }
 .is-flow li { position: relative; padding: 0.7em 1em; background: #080808; font-size: clamp(0.74rem, 3.1vw, 0.95rem); font-weight: 600; color: #fff; }
-.is-flow li:nth-child(3) { background: #5f7d00; }
+.is-flow li:nth-child(3) { background: var(--pop); color: var(--on-pop); }
 
 .is-reply { grid-column: 1 / -1; }
 .is-reply .rise { border-radius: 1.3rem 1.3rem 1.3rem 0; background: #fff; box-shadow: 0 0.6rem 1.6rem rgba(40, 50, 10, 0.14); }
@@ -266,6 +267,7 @@ html:not(.touch) .piece:hover .piece-edge, .piece.lit .piece-edge, .piece.held .
 .is-place p:last-child { margin-top: 0.4rem; }
 
 .canvas-cursor { display: none; }
+.canvas-cursor.is-soban path { stroke: var(--tip); }
 
 @media (max-width: 1023px) {
   .touch .canvas-cursor.is-soban {
@@ -275,12 +277,12 @@ html:not(.touch) .piece:hover .piece-edge, .piece.lit .piece-edge, .piece.held .
     top: 0;
     display: block;
     font-size: 0.78rem;
-    color: #5f7d00;
+    color: var(--pop);
     transform: translate(var(--x, 60vw), var(--y, -4rem));
     transition: transform 0.75s cubic-bezier(0.3, 0.8, 0.2, 1);
     pointer-events: none;
   }
-  .touch .canvas-cursor.is-soban b { position: absolute; left: 14px; top: 16px; padding: 0.2em 0.65em; border-radius: 0.2rem 0.8rem 0.8rem 0.8rem; background: #5f7d00; color: #fff; }
+  .touch .canvas-cursor.is-soban b { position: absolute; left: 14px; top: 16px; padding: 0.2em 0.65em; border-radius: 0.2rem 0.8rem 0.8rem 0.8rem; background: var(--pop); color: var(--on-pop); }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -339,8 +341,8 @@ html:not(.touch) .piece:hover .piece-edge, .piece.lit .piece-edge, .piece.held .
     pointer-events: none;
   }
   .canvas-cursor b { position: absolute; left: 15px; top: 17px; padding: 0.28em 0.7em; border-radius: 0.25rem 0.9rem 0.9rem 0.9rem; white-space: nowrap; }
-  .canvas-cursor.is-soban { color: #5f7d00; animation: roam-a 15s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
-  .canvas-cursor.is-soban b { background: #5f7d00; color: #fff; }
+  .canvas-cursor.is-soban { color: var(--pop); animation: roam-a 15s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+  .canvas-cursor.is-soban b { background: var(--pop); color: var(--on-pop); }
   .canvas-cursor.is-you { color: #080808; animation: roam-b 19s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
   .canvas-cursor.is-you b { background: #080808; color: #fff; }
 }
