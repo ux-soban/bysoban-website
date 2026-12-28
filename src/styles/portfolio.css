@@ -250,7 +250,7 @@ html:not(.touch) .piece:hover .piece-edge, .piece.lit .piece-edge, .piece.held .
 
 .is-skills .rise { background: #fff; }
 .is-skills li { display: flex; align-items: center; gap: 0.6rem; padding-block: 0.24rem; font-size: 0.95rem; font-weight: 600; }
-.is-skills .slash { color: var(--edge); }
+.is-skills .slash { color: #8fb512; }
 
 .is-flow .rise { padding: 0; }
 .is-flow ol { display: flex; justify-content: space-between; position: relative; }
