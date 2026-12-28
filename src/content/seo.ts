@@ -35,7 +35,7 @@ const person = {
   url: `${SITE}/`,
   jobTitle: "UI/UX Designer",
   address: { "@type": "PostalAddress", addressCountry: "PK" },
-  knowsAbout: ["UI Design", "UX Design", "SaaS Design", "Mobile App Design", "Website Design", "Wireframing", "Prototyping", "Usability Testing", "Design Systems", "Figma"],
+  knowsAbout: ["UI Design", "UX Design", "SaaS Design", "Mobile App Design", "Website Design", "Web Development", "Wireframing", "Prototyping", "Usability Testing", "Design Systems", "Figma"],
   sameAs: [
     "https://www.behance.net/sobansaeed",
     "https://www.linkedin.com/in/soban-saeed-1bbb5b246",

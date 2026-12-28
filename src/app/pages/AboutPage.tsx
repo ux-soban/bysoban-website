@@ -15,7 +15,7 @@ export function AboutPage() {
         crumbs={[{ name: "About" }]}
         text="I’m Soban, a UI/UX designer who"
         muted="designs to solve"
-        intro="For 4+ years I’ve designed digital products where looks and function pull in the same direction, from SaaS platforms and mobile apps to websites built to win customers. If you’re building something that matters to you, I’d like to hear about it."
+        intro="For 4+ years I’ve designed digital products where looks and function pull in the same direction, from SaaS platforms and mobile apps to websites built to win customers. My background is in software engineering, so I can build the websites I design too. If you’re building something that matters to you, I’d like to hear about it."
       >
         <Button to="/contact">Work with me</Button>
         <Button to="/portfolio" look="quiet">See my portfolio</Button>

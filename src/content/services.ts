@@ -12,6 +12,8 @@ export type Service = {
   fit: string;
   designs: { title: string; body: string }[];
   deliverables: string[];
+  /** Two ways to order: design only, or design and build. */
+  build?: { title: string; body: string; price: string; points: string[]; projectType: string }[];
   workTitle: string;
   projects: string[];
   faqs: Faq[];
@@ -98,10 +100,10 @@ export const services: Service[] = [
     slug: "website-design",
     name: "Website Design",
     projectType: "Website Design",
-    card: "Marketing sites, stores and landing pages that explain what you do and lead visitors to act.",
+    card: "Marketing sites, stores and landing pages that explain what you do and lead visitors to act. Design only, or designed and built.",
     h1: ["Website design that turns", "visitors into inquiries"],
     intro:
-      "I design websites for clinics, stores, property businesses and startups. Every page has a clear message, a clear next step and a look that belongs to your brand.",
+      "I design websites for clinics, stores, property businesses and startups. Every page has a clear message, a clear next step and a look that belongs to your brand. Take the design to your own developer, or have me build the site too.",
     fitTitle: "A good-looking site still has to explain itself.",
     fit: "Visitors decide quickly whether a site is for them. I work out what they need to know, in what order, and design each page around that. The result is a site that looks like your business and makes the next step obvious, whether that’s booking, buying or getting in touch.",
     designs: [
@@ -120,16 +122,21 @@ export const services: Service[] = [
       "Reusable components and styles",
       "An organized Figma source file for handover",
     ],
+    build: [
+      { title: "Design only", body: "For when you already have a developer. You get everything they need to build from.", price: "From $149", points: ["Desktop and mobile layouts", "A clickable Figma prototype", "An organized Figma source file"], projectType: "Website Design" },
+      { title: "Design and build", body: "For when you want one person from first sketch to finished site. I design it, then build it.", price: "Quoted per project", points: ["Everything in design only", "A working website for phones and desktops", "Page titles and descriptions for Google", "Put live on your own domain"], projectType: "Website Design & Build" },
+    ],
     workTitle: "Websites I’ve designed",
     projects: ["spinesync", "eco-heera", "realtora"],
     faqs: [
+      { q: "How do you build the websites?", a: "I design the site in Figma first. Once you’ve approved it, I build it with AI-assisted tools and my software engineering background, then test it on phones and desktops before it goes live." },
       { q: "Can you redesign my existing website?", a: "Yes. Send me the link and tell me what isn’t working. I’ll suggest what to keep, what to change and which package fits." },
       { q: "Will the design work on phones?", a: "Yes. Responsive design is part of every package, so you get layouts for desktop and mobile." },
       { q: "Do I need my content ready before we start?", a: "It helps, but it isn’t required. A rough outline of your services and goals is enough to plan the pages, and we can refine the wording as the design takes shape." },
     ],
     metaTitle: "Website Designer for Clinics, Stores & Startups | BySoban",
     metaDescription:
-      "Website design that explains what you do and leads visitors to act. See chiropractic, jewelry and real estate designs. Packages from $149.",
+      "Website design that leads visitors to act, with the build included if you need it. See clinic, jewelry and real estate designs. Design from $149.",
   },
 ];
 
@@ -147,7 +154,7 @@ export const homeFaqs: Faq[] = [
   { q: "What do I get at the end of a project?", a: "You get finished, responsive screens in an organized Figma source file. Growth and Premium also include a design system, so new pages stay consistent as you grow." },
   { q: "How long does a project take?", a: "Starter projects are delivered in 5 days and Growth projects in 10 days. For Premium projects, we agree on the timeline once I know the scope." },
   { q: "What does “unlimited revisions” mean?", a: "I keep refining the screens in your package until you’re happy with them. New screens or features that weren’t part of the original scope are quoted separately." },
-  { q: "Do you build the website or app too?", a: "My packages cover design. You receive a Figma file your developers can build from." },
+  { q: "Do you build the website or app too?", a: "I can build websites. The packages cover design, so I quote the build separately once we know what the site needs. For apps and SaaS products, you receive a Figma file your developers can build from." },
   { q: "Which package should I choose?", a: "Count your screens. Starter covers up to 5, Growth up to 15 and Premium up to 30. If you’re not sure, send me a short description and I’ll point you to the right one." },
   { q: "Do you work with clients outside Pakistan?", a: "Yes. I’m based in Pakistan and work with startups, agencies and founders around the world." },
 ];

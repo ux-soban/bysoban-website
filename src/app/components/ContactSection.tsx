@@ -52,6 +52,7 @@ type ContactProps = {
 const PROJECT_TYPES = [
   "Mobile App Design",
   "Website Design",
+  "Website Design & Build",
   "Web App & SaaS",
   "Wireframing",
   "Prototyping",

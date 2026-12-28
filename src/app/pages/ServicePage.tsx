@@ -59,7 +59,35 @@ export function ServicePage() {
         </Container>
       </section>
 
-      <section className="sec">
+      {service.build && (
+        <section className="sec">
+          <Container>
+            <SectionHead label="Build" text="Design only," muted="or design and build" />
+            <div className="mt-14 grid gap-2 md:mt-20 lg:grid-cols-2">
+              {service.build.map((b, i) => (
+                <Reveal key={b.title} delay={i * 80} className={`flex flex-col p-7 md:p-9 ${i ? "on-lime bg-brand text-ink" : "bg-card text-white"}`}>
+                  <h3 className="title text-[clamp(2rem,3.6vw,3.2rem)]">{b.title}</h3>
+                  <p className={`mt-5 max-w-[42ch] text-lg leading-relaxed ${i ? "font-medium" : "text-soft"}`}>{b.body}</p>
+                  <ul className={`mb-9 mt-9 border-t ${i ? "border-ink/25" : "border-line"}`}>
+                    {b.points.map((p) => (
+                      <li key={p} className={`flex items-center gap-4 border-b py-3.5 font-medium ${i ? "border-ink/25" : "border-line"}`}>
+                        <span aria-hidden="true" className={`slash ${i ? "" : "text-brand"}`} />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-5">
+                    <p className="text-xl font-bold tracking-[-0.03em]">{b.price}</p>
+                    <Button to={`/contact?type=${encodeURIComponent(b.projectType)}`} look={i ? "lime" : undefined}>{i ? "Get a quote" : "Start a design"}</Button>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      <section className={`sec ${service.build ? "sec-join" : ""}`}>
         <Container>
           <SectionHead label="Work" text={service.workTitle} />
           <div className="mt-14 md:mt-20"><WorkGrid projects={work} columns={work.length === 3 ? 3 : 2} /></div>
