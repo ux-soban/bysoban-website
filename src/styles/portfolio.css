@@ -239,7 +239,7 @@ html:not(.touch) .piece:hover .piece-edge, .piece.lit .piece-edge, .piece.held .
 }
 @keyframes caret { 50% { opacity: 0; } }
 
-.is-photo .rise { background: #c8f04e; }
+.is-photo .rise { background: #080808; }
 .is-photo img { display: block; width: 78%; height: 21rem; margin-inline: auto; padding-top: 1.6rem; object-fit: cover; object-position: top; pointer-events: none; }
 
 .is-years .rise, .is-place .rise, .is-reply .rise, .is-skills .rise, .is-flow .rise { padding: 1.15rem; line-height: 1.4; }
@@ -256,7 +256,7 @@ html:not(.touch) .piece:hover .piece-edge, .piece.lit .piece-edge, .piece.held .
 .is-flow ol::before { content: ''; position: absolute; inset: 50% 0 auto; height: 2px; background: repeating-linear-gradient(90deg, #5f7d00 0 7px, transparent 7px 13px); background-size: 13px 2px; animation: flow 0.9s linear infinite; }
 @keyframes flow { to { background-position: 13px 0; } }
 .is-flow li { position: relative; padding: 0.7em 1em; background: #080808; font-size: clamp(0.74rem, 3.1vw, 0.95rem); font-weight: 600; color: #fff; }
-.is-flow li:last-child { background: #5f7d00; }
+.is-flow li:nth-child(3) { background: #5f7d00; }
 
 .is-reply { grid-column: 1 / -1; }
 .is-reply .rise { border-radius: 1.3rem 1.3rem 1.3rem 0; background: #fff; box-shadow: 0 0.6rem 1.6rem rgba(40, 50, 10, 0.14); }
@@ -317,8 +317,8 @@ html:not(.touch) .piece:hover .piece-edge, .piece.lit .piece-edge, .piece.held .
   .has-photo .is-photo { right: 5%; top: 9%; width: 27%; }
   .has-photo .is-photo img { width: 100%; height: calc(var(--u) * 29); padding: calc(var(--u) * 2) calc(var(--u) * 1) 0; }
   .has-photo .is-years { right: 27%; top: 44%; width: 15%; z-index: 1; }
-  .has-photo .is-years .rise { padding: calc(var(--u) * 1.4); background: #080808; color: #fff; }
-  .has-photo .is-years .title { font-size: calc(var(--u) * 5.6); color: #c8f04e; }
+  .has-photo .is-years .rise { padding: calc(var(--u) * 1.4); }
+  .has-photo .is-years .title { font-size: calc(var(--u) * 5.6); }
   .has-photo .is-years p:last-child { font-size: 0.95em; }
   .has-photo .is-flow { top: 55%; width: 47%; }
   .has-photo .is-skills { left: auto; right: 5%; top: 74.5%; width: 27%; }
