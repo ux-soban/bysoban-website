@@ -46,16 +46,16 @@ export function ServicePage() {
       <section className="bg-panel sec">
         <Container>
           <SectionHead label="Included" text="What I can" muted="design for you" />
-          <dl className="mt-14 grid gap-2 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
+          <ul className="mt-14 grid gap-2 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
             {service.designs.map((d, i) => (
-              <Reveal key={d.title} delay={(i % 3) * 80} className="flex">
+              <Reveal as="li" key={d.title} delay={(i % 3) * 80} className="flex">
                 <Lit className="step group flex min-h-56 w-full flex-col justify-between p-7 text-white">
-                  <dt className="text-[1.5rem] font-bold uppercase leading-none tracking-[-0.045em]">{d.title}</dt>
-                  <dd className="mt-10 leading-relaxed text-soft transition-colors duration-300 group-hover:text-ink">{d.body}</dd>
+                  <h3 className="text-[1.5rem] font-bold uppercase leading-none tracking-[-0.045em]">{d.title}</h3>
+                  <p className="mt-10 leading-relaxed text-soft transition-colors duration-300 group-hover:text-ink">{d.body}</p>
                 </Lit>
               </Reveal>
             ))}
-          </dl>
+          </ul>
         </Container>
       </section>
 

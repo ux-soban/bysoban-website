@@ -68,7 +68,7 @@ export function Root() {
         Skip to content
       </a>
 
-      <div
+      <header
         className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${open || (pathname === "/" && !scrolled) ? "bg-transparent" : "bg-ink"}`}
       >
         <div className="mx-auto grid h-[72px] grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[1fr_auto_1fr] md:px-10">
@@ -91,7 +91,7 @@ export function Root() {
             <span className={`h-[2.5px] w-9 bg-current transition-transform duration-300 ${open ? "-translate-y-[5.75px] -rotate-45" : ""}`} />
           </button>
         </div>
-      </div>
+      </header>
 
       <div id="menu" className={`menu fixed inset-0 z-40 overflow-y-auto bg-card ${open ? "open" : ""}`}>
         <div className="grid min-h-full gap-12 px-5 pb-10 pt-28 md:px-10 lg:grid-cols-[1fr_22rem] lg:items-end lg:gap-20">

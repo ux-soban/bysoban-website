@@ -1,4 +1,4 @@
-import { cloneElement, useEffect, useId, useState, type ReactElement } from "react";
+import { cloneElement, useEffect, useId, useRef, useState, type FormEvent, type ReactElement } from "react";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { EMAIL } from "../../content/social";
@@ -60,6 +60,9 @@ const PROJECT_TYPES = [
   "Other",
 ];
 
+/** Same limit as api/contact.js. */
+const MAX_MESSAGE = 4000;
+
 export function ContactSection({ selectedPackage, onPackageChange, projectType, asPage }: ContactProps) {
   const [form, setForm] = useState({ name: "", email: "", whatsapp: "", timeline: "", projectType: "", package: selectedPackage ?? "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -94,9 +97,20 @@ export function ContactSection({ selectedPackage, onPackageChange, projectType, 
 
   useEffect(refreshMath, []);
 
-  const WEBHOOK_URL = "https://discord.com/api/webhooks/1484517915473608756/ZjZWcNryr7qnBxny6pQK8wXXpu8Cuim2qsD0_ulTMtXMLGj5FLrPToSofTJRriamE6ad";
+  const formRef = useRef<HTMLFormElement>(null);
+  const busy = useRef(false);
 
-  const handleSubmit = async () => {
+  // Take people to the first field that needs fixing.
+  useEffect(() => {
+    if (Object.values(errors).some(Boolean) && document.activeElement?.getAttribute("type") === "submit") {
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    }
+  }, [errors]);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (busy.current) return;
+    setStatus("idle");
     // Validate fields
     const newErrors: { name?: string; email?: string; message?: string; captcha?: string } = {};
     if (!form.name.trim()) newErrors.name = "Please enter your name";
@@ -105,6 +119,7 @@ export function ContactSection({ selectedPackage, onPackageChange, projectType, 
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       newErrors.email = "Please enter a valid email address";
     }
+    if (form.message.length > MAX_MESSAGE) newErrors.message = "Please keep your message under 4,000 characters";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -126,37 +141,25 @@ export function ContactSection({ selectedPackage, onPackageChange, projectType, 
     setErrors({});
     setMathError(false);
 
+    busy.current = true;
     setStatus("sending");
     try {
-      await fetch(WEBHOOK_URL, {
+      // The function in api/contact.js passes the message on and answers ok only once it was accepted.
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          embeds: [
-            {
-              title: "📩 New Lead from BySoban Portfolio",
-              color: 0xc8f04e,
-              fields: [
-                { name: "👤 Name", value: form.name, inline: true },
-                { name: "📧 Email", value: form.email, inline: true },
-                { name: " WhatsApp", value: form.whatsapp || "Not provided", inline: true },
-                { name: "⏱️ Timeline", value: form.timeline || "Not specified", inline: true },
-                { name: "🛠️ Project Type", value: form.projectType || "Not specified", inline: true },
-                { name: "📦 Package", value: form.package || "Not specified", inline: true },
-                { name: "💬 Message", value: form.message, inline: false },
-              ],
-              footer: { text: "BySoban Portfolio • Contact Form" },
-              timestamp: new Date().toISOString(),
-            },
-          ],
-        }),
+        body: JSON.stringify(form),
+        signal: AbortSignal.timeout(15000),
       });
+      if (!res.ok || (await res.json()).ok !== true) throw new Error("Message not accepted");
       setStatus("success");
       setForm({ name: "", email: "", whatsapp: "", timeline: "", projectType: "", package: "", message: "" });
       setMathAnswer("");
       refreshMath();
     } catch {
       setStatus("error");
+    } finally {
+      busy.current = false;
     }
   };
 
@@ -191,6 +194,8 @@ export function ContactSection({ selectedPackage, onPackageChange, projectType, 
             </div>
 
             <Reveal className="flex flex-col gap-5 bg-ink p-5 sm:p-8 lg:col-span-6">
+              {/* "contents" keeps the fields laid out by the box around the form. */}
+              <form ref={formRef} method="post" noValidate onSubmit={handleSubmit} className="contents">
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Name" error={errors.name}>
                   <input className="field" autoComplete="name" placeholder="Your name" value={form.name} onChange={(e) => set("name")(e.target.value)} />
@@ -241,10 +246,11 @@ export function ContactSection({ selectedPackage, onPackageChange, projectType, 
                 {status === "success" && <p className="font-semibold text-brand">Message sent. I’ll get back to you within 24 hours.</p>}
                 {status === "error" && <p className="font-semibold text-[#ff8f8f]">That didn’t send. Please try again or email me directly.</p>}
               </div>
-              <button type="button" onClick={handleSubmit} disabled={status === "sending"} className="group flex w-full cursor-pointer items-center justify-between bg-white p-1.5 pl-5 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-70">
+              <button type="submit" disabled={status === "sending"} className="group flex w-full cursor-pointer items-center justify-between bg-white p-1.5 pl-5 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-70">
                 {status === "sending" ? "Sending…" : "Send message"}
                 <ArrowTile className="h-11 w-11 bg-brand text-ink" />
               </button>
+              </form>
             </Reveal>
           </div>
         </div>

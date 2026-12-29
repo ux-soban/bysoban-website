@@ -1,5 +1,7 @@
 @import 'tailwindcss' source(none);
 @source '../**/*.{js,ts,jsx,tsx}';
+/* The site does not use the shadcn kit, so its classes stay out of the stylesheet. Remove this line if you start using it. */
+@source not '../app/components/ui';
 
 @import 'tw-animate-css';
 
