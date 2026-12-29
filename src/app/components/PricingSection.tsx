@@ -5,7 +5,7 @@ export const plans = [
   {
     id: "starter",
     name: "Starter",
-    price: "$149",
+    price: "$50",
     featured: false,
     features: [
       "1 design deliverable",
@@ -19,7 +19,7 @@ export const plans = [
   {
     id: "growth",
     name: "Growth",
-    price: "$349",
+    price: "$130",
     badge: "Most Popular",
     featured: true,
     features: [
@@ -35,7 +35,7 @@ export const plans = [
   {
     id: "premium",
     name: "Premium",
-    price: "$799",
+    price: "$250",
     featured: false,
     features: [
       "Up to 30 screens",

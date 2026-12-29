@@ -51,7 +51,7 @@ export const pages: Record<string, Meta> = Object.fromEntries([
     {
       title: "Soban Saeed | UI/UX Designer for SaaS, Mobile Apps & Websites",
       description:
-        "Explore Soban Saeed’s UI/UX design portfolio, from trading dashboards to mobile checkouts and booking websites. Compare design packages starting at $149.",
+        "Explore Soban Saeed’s UI/UX design portfolio, from trading dashboards to mobile checkouts and booking websites. Compare design packages starting at $50.",
       image: "/og-image.jpg",
       jsonLd: [
         { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "BySoban", publisher: PERSON },
@@ -63,7 +63,7 @@ export const pages: Record<string, Meta> = Object.fromEntries([
           serviceType: "UI/UX Design",
           areaServed: "Worldwide",
           provider: PERSON,
-          offers: [["Starter", "149"], ["Growth", "349"], ["Premium", "799"]].map(([name, price]) => ({
+          offers: [["Starter", "50"], ["Growth", "130"], ["Premium", "250"]].map(([name, price]) => ({
             "@type": "Offer", name, price, priceCurrency: "USD",
           })),
         },
@@ -71,7 +71,7 @@ export const pages: Record<string, Meta> = Object.fromEntries([
     },
   ] as [string, Meta],
   page("/services", "UI/UX Design Services: SaaS, Apps & Websites | BySoban",
-    "UI/UX design services by Soban Saeed: SaaS and web apps, mobile apps and websites, from wireframes to a build-ready Figma file. Packages from $149.",
+    "UI/UX design services by Soban Saeed: SaaS and web apps, mobile apps and websites, from wireframes to a build-ready Figma file. Packages from $50.",
     [{ name: "Services", path: "/services" }]),
   ...services.map((s) =>
     page(`/services/${s.slug}`, s.metaTitle, s.metaDescription,

@@ -57,7 +57,7 @@ export const services: Service[] = [
     ],
     metaTitle: "SaaS UI/UX Designer for Dashboards & Web Apps | BySoban",
     metaDescription:
-      "SaaS and web app design for startups and agencies: dashboards, onboarding and workflows, delivered as build-ready Figma files. Packages from $149.",
+      "SaaS and web app design for startups and agencies: dashboards, onboarding and workflows, delivered as build-ready Figma files. Packages from $50.",
   },
   {
     slug: "mobile-app-design",
@@ -123,7 +123,7 @@ export const services: Service[] = [
       "An organized Figma source file for handover",
     ],
     build: [
-      { title: "Design only", body: "For when you already have a developer. You get everything they need to build from.", price: "From $149", points: ["Desktop and mobile layouts", "A clickable Figma prototype", "An organized Figma source file"], projectType: "Website Design" },
+      { title: "Design only", body: "For when you already have a developer. You get everything they need to build from.", price: "From $50", points: ["Desktop and mobile layouts", "A clickable Figma prototype", "An organized Figma source file"], projectType: "Website Design" },
       { title: "Design and build", body: "For when you want one person from first sketch to finished site. I design it, then build it.", price: "Quoted per project", points: ["Everything in design only", "A working website for phones and desktops", "Page titles and descriptions for Google", "Put live on your own domain"], projectType: "Website Design & Build" },
     ],
     workTitle: "Websites I’ve designed",
@@ -136,7 +136,7 @@ export const services: Service[] = [
     ],
     metaTitle: "Website Designer for Clinics, Stores & Startups | BySoban",
     metaDescription:
-      "Website design that leads visitors to act, with the build included if you need it. See clinic, jewelry and real estate designs. Design from $149.",
+      "Website design that leads visitors to act, with the build included if you need it. See clinic, jewelry and real estate designs. Design from $50.",
   },
 ];
 
